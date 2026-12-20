@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 768" width="1365" height="768">
+  <!-- Conservative hand-traced subject exclusion, in the photograph's coordinates.
+       White excludes smoke. The safety dilation protects hair, glasses and clothing. -->
+  <defs><filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect width="1365" height="768" fill="black"/>
+  <ellipse filter="url(#edge)" cx="648" cy="163" rx="75" ry="88" fill="white"/>
+  <path filter="url(#edge)" fill="white" stroke="white" stroke-width="25" stroke-linejoin="round" d="M622 82 C646 79 680 82 695 99 C706 111 710 133 711 146 L721 163 L719 190 L709 208 L718 223 C740 242 794 257 818 278 C835 301 845 360 846 403 L844 453 C841 484 829 511 815 540 L801 575 L794 623 L788 688 L785 768 L534 768 L541 655 L546 614 L534 573 L529 537 L533 484 L542 435 L550 386 L560 337 L571 291 L578 267 L592 249 L622 232 L635 216 L613 207 L597 190 L589 171 L583 152 L588 125 L596 104 L606 91 Z"/>
+</svg>

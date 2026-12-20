@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+ <title>Conservative source-aligned exhibition matte; original portrait pixels are unchanged</title>
+ <defs><filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>
+ <rect width="1280" height="720" fill="black"/>
+ <path fill="white" stroke="white" stroke-width="3" stroke-linejoin="round" filter="url(#edge)" d="M497 720L494 669Q496 634 500 603L505 552Q507 519 514 485L520 440Q526 397 532 363L536 329Q541 296 554 281L581 263L594 254L586 242L571 228L562 211L551 203L546 194L545 184L551 173L550 157L546 140L546 123Q548 101 565 91Q583 79 607 77Q634 76 652 89Q669 107 673 136L676 158L677 181L673 202L664 224L658 241L684 252L719 271Q752 291 768 329Q787 368 790 408Q797 469 780 526L763 583L748 639L744 690L739 720Z"/>
+</svg>

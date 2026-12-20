@@ -1,0 +1,1 @@
+export function SliderNavigation({count,current=1}:{count:number;current?:number}){return <div className="slide-index" aria-label={`Slide ${current} of ${count}`}><span>{String(current).padStart(2,'0')}</span><i/><span>{String(count).padStart(2,'0')}</span></div>}

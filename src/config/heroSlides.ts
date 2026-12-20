@@ -1,0 +1,3 @@
+import {heroImage} from './heroImage';
+export interface HeroSlideModel { id:string; media:{type:'image'|'video';src:string;poster?:string;responsive?:boolean}; headline:string[]; label:string; description:string; category:string; position:string; mobilePosition:string; textColor:string; cta?:{label:string;href:string}; parallax:number }
+export const heroSlides:HeroSlideModel[]=[{id:'bongani',media:{type:'image',src:heroImage.master,responsive:true},headline:['Bongani','Nombamba.'],label:'DESIGN. CODE. CREATE.',description:'Digital Solutions Architect & Creative Technologist',category:'Personal portfolio',position:'center center',mobilePosition:'49% center',textColor:'#ffffff',parallax:18}];

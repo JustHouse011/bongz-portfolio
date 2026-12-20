@@ -1,0 +1,7 @@
+import {describe,it,expect} from 'vitest';
+import {handoverWindows,handoverProgress,handoverEnvelope,choreographyState} from './GoldenThreadDirector';
+describe('Golden Thread absolute choreography',()=>{
+ it('derives windows from layout and scales them with viewport and document coordinates',()=>{const a=[500,1400,2300,2900,4100,5300,7100],w=handoverWindows(a,900),scaled=handoverWindows(a.map(n=>n*2),1800),moved=handoverWindows(a.map(n=>n+257),900);w.forEach((v,i)=>{expect(scaled[i]).toEqual({start:v.start*2,end:v.end*2});expect(moved[i].start).toBeCloseTo(v.start+257);expect(moved[i].end).toBeCloseTo(v.end+257)});});
+ it('reconstructs every transition exactly after fast jumps and reversal, with zero settled strand opacity',()=>{for(const window of handoverWindows([450,1500,2200,3000,4400,5600,7500],900)){const values=[-1,0,.15,.5,.85,1,2],sample=(p:number)=>handoverProgress(window.start+p*(window.end-window.start),window);expect(values.map(sample)).toEqual(values.slice().reverse().map(sample).reverse());expect(sample(-1)).toBe(0);expect(sample(2)).toBe(1);expect(handoverEnvelope(0)).toBe(0);expect(handoverEnvelope(1)).toBe(0);expect(handoverEnvelope(.5)).toBe(1)}});
+ it('provides six conceptual states without a reset event',()=>{expect([[0,0],[.5,0],[1,0],[1,.25],[1,.75],[1,1]].map(([a,b])=>choreographyState(a,b))).toEqual(['entering','constructing','settled','dissolving','handing-over','exited'])});
+});

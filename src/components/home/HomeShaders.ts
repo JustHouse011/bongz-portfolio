@@ -1,0 +1,20 @@
+import {ShaderMaterial,Vector2,Vector4,Color,Texture,DoubleSide} from 'three';
+export const photoVertex=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+export function homeUniforms(){return{uTime:{value:0},uMouse:{value:new Vector2(-2000,-2000)},uPointerVelocity:{value:0},uScroll:{value:0},uScrollVelocity:{value:0},uSectionProgress:{value:0},uTransitionProgress:{value:0},uInteractionStrength:{value:0},uDisplacement:{value:0},uRippleStrength:{value:1},uBlueprintProgress:{value:0},uExplosionProgress:{value:0},uResolution:{value:new Vector2(1,1)},uBrandGold:{value:new Color('#FFB912')},uPhotoRect:{value:new Vector4()},uNextRect:{value:new Vector4()},uRipples:{value:Array.from({length:4},()=>new Vector4(-2000,-2000,-100,0))},uPortrait:{value:0},uKind:{value:0},uHasNext:{value:0},uImage:{value:new Texture()},uNext:{value:new Texture()},uBlueprint:{value:new Texture()},uPatch:{value:new Texture()},uDepthMap:{value:new Texture()},uMask:{value:new Texture()},uAspect:{value:1}};}
+export type HomeUniforms=ReturnType<typeof homeUniforms>;
+// Photographic UVs are purely affine cover coordinates. Time, pointer and scroll
+// never modify image samples: atmosphere/camera framing own the ambient movement.
+export function photographMaterial(uniforms:HomeUniforms,composite=false){return new ShaderMaterial({uniforms,transparent:composite,vertexShader:photoVertex,depthTest:false,depthWrite:false,fragmentShader:`
+ varying vec2 vUv;uniform sampler2D uImage,uNext;uniform vec2 uResolution;uniform vec4 uPhotoRect,uNextRect;uniform float uTransitionProgress,uHasNext;
+ vec2 sourceUV(vec2 pixel,vec4 rect){return vec2((pixel.x-rect.x)/rect.z,1.-(pixel.y-rect.y)/rect.w);}
+ void main(){vec2 pixel=vec2(vUv.x*uResolution.x,(1.-vUv.y)*uResolution.y),uv=sourceUV(pixel,uPhotoRect);vec3 photo=texture2D(uImage,clamp(uv,vec2(.001),vec2(.999))).rgb;
+ if(uHasNext>.5&&uTransitionProgress>.001){float feather=smoothstep(.12,.88,uTransitionProgress);float wave=sin((vUv.x+vUv.y)*18.)*.018;float blend=smoothstep(-.28,.28,feather+wave-.42);vec3 incoming=texture2D(uNext,clamp(sourceUV(pixel,uNextRect),vec2(.001),vec2(.999))).rgb;photo=mix(photo,incoming,blend);}
+ gl_FragColor=vec4(photo,1.);
+ #include <colorspace_fragment>
+ }`});}
+export function regionMaterial(uniforms:HomeUniforms){return new ShaderMaterial({uniforms:{...uniforms,uLayerOffset:{value:new Vector2()},uLayerCenter:{value:new Vector2()},uLayerTilt:{value:new Vector2()},uLayerAlpha:{value:0},uLayerDepth:{value:1}},side:DoubleSide,forceSinglePass:true,transparent:true,depthTest:false,depthWrite:false,vertexShader:`
+ uniform vec4 uPhotoRect;uniform vec2 uResolution,uLayerOffset,uLayerCenter,uLayerTilt;uniform float uLayerDepth,uTime,uExplosionProgress,uInteractionStrength;varying vec2 vUv,vPixel;
+ void main(){vUv=uv;vec2 p=vec2(uPhotoRect.x+position.x*uPhotoRect.z,uPhotoRect.y+position.y*uPhotoRect.w);vec2 centre=uPhotoRect.xy+uLayerCenter*uPhotoRect.zw;vec2 q=p-centre;float z=q.x*sin(uLayerTilt.y)+q.y*sin(uLayerTilt.x);q*=vec2(cos(uLayerTilt.y),cos(uLayerTilt.x));p=centre+q/(1.+z/1600.)+uLayerOffset;vPixel=p;gl_Position=vec4(p.x/uResolution.x*2.-1.,1.-p.y/uResolution.y*2.,0.,1.);}
+ `,fragmentShader:`uniform sampler2D uImage,uBlueprint;uniform float uLayerAlpha,uBlueprintProgress,uTransitionProgress,uHasNext;uniform vec2 uMouse,uResolution;uniform vec3 uBrandGold;varying vec2 vUv,vPixel;void main(){vec3 photo=texture2D(uImage,vUv).rgb;float lens=(1.-smoothstep(.12,.25,length((vPixel-uMouse)/uResolution.y)))*uBlueprintProgress;if(lens>.001){vec4 bp=texture2D(uBlueprint,vUv);photo=mix(photo,photo*.78,lens*.35);photo=mix(photo,uBrandGold,bp.a*lens*.94);}float alpha=uLayerAlpha;if(uHasNext>.5&&uTransitionProgress>.001){vec2 screenUV=vec2(vPixel.x/uResolution.x,1.-vPixel.y/uResolution.y);float edge=screenUV.x*.55+(1.-screenUV.y)*.45+sin(screenUV.y*43.2)*.025;alpha*=1.-smoothstep(edge-.22,edge+.22,uTransitionProgress*1.45-.18);}if(alpha<.001)discard;gl_FragColor=vec4(photo,alpha);
+ #include <colorspace_fragment>
+ }`});}

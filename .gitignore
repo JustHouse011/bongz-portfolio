@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+
+# Pictures, recordings and reports written by the tests
+/*.png
+/*.webm
+/artifacts/*
+!/artifacts/phase77/
+
+# Private documents never belong here
+*.docx
+*.pdf
+*.zip

@@ -1,0 +1,35 @@
+/* Scroll displacement, scale, pointer depth, and entrances own separate elements. */
+.parallax-background-clip{position:absolute;inset:0;overflow:clip;pointer-events:none}
+.parallax-background-scroll,.hero-scroll-media.parallax-background-scroll,.project-background-scroll.parallax-background-scroll{position:absolute;inset:calc(var(--parallax-overscan,18%) * -1) 0;transform-origin:center}
+/* Keep the portrait's eye line near the approved position. The initial hero only exits upwards. */
+.hero-scroll-media.parallax-background-scroll{top:calc(var(--parallax-overscan,18%) / -3);bottom:calc(var(--parallax-overscan,18%) * -1.666667)}
+.parallax-background-scale{position:absolute;inset:0;transform-origin:center}
+.hero-photo-fit{position:absolute;left:0;right:0;top:calc((100% - 100svh) / 6);height:100svh}
+.image-parallax.parallax-background-pointer,.project-background-pointer.parallax-background-pointer{position:absolute;inset:calc(var(--parallax-pointer-inset,38px) * -1)}
+.hero-footer{justify-content:flex-end}
+.scroll-indicator-position{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;z-index:4;pointer-events:none}
+.scroll-indicator-bounce{position:absolute;inset:0;animation:circle-bounce 2s ease-in-out infinite;pointer-events:none}
+.scroll-indicator{position:relative;display:flex;align-items:center;justify-content:center;width:60px;height:60px;min-height:60px;border:0;border-radius:50%;background:transparent;color:#fff;transition:color .35s;isolation:isolate;pointer-events:auto}
+.scroll-indicator-ring{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.65);border-radius:50%;transition:border-color .35s}
+.scroll-indicator:hover{color:var(--gold)}
+.scroll-indicator:hover .scroll-indicator-ring{border-color:var(--gold)}
+.scroll-indicator:focus-visible{outline:2px solid var(--gold);outline-offset:7px}
+.scroll-indicator-pulse{position:absolute;inset:-1px;border-radius:50%;border:1px solid #ffffff55;animation:circle-pulse 2.2s ease-out infinite;pointer-events:none}
+.scroll-indicator svg{animation:arrow-breathe 2s ease-in-out infinite;transition:opacity .3s}
+.scroll-indicator:hover svg{animation:none;opacity:1}
+.scroll-indicator-position[data-running="false"] *{animation-play-state:paused}
+.hero-interface-entrance{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-interface-entrance .footer-right{pointer-events:auto}
+@keyframes circle-bounce{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@keyframes circle-pulse{0%{transform:scale(1);opacity:.45}85%,100%{transform:scale(1.5);opacity:0}}
+@keyframes arrow-breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@media(max-width:600px){
+  .parallax-background-scroll,.hero-scroll-media.parallax-background-scroll,.project-background-scroll.parallax-background-scroll{inset:calc(var(--parallax-mobile-overscan,10%) * -1) 0}
+  .hero-scroll-media.parallax-background-scroll{top:calc(var(--parallax-mobile-overscan,10%) * -.3);bottom:calc(var(--parallax-mobile-overscan,10%) * -1.7)}
+  .hero-photo-fit{top:calc((100% - 100svh) * .15)}
+  .scroll-indicator-position{bottom:24px}
+  .scroll-indicator{width:46px;height:46px;min-height:46px}
+  .scroll-indicator svg{width:18px;height:18px}
+}
+@media(max-height:550px) and (orientation:landscape){.scroll-indicator-position{bottom:16px}.scroll-indicator{width:46px;height:46px;min-height:46px}}
+@media(prefers-reduced-motion:reduce){.scroll-indicator-bounce,.scroll-indicator-pulse,.scroll-indicator svg{animation:none}.scroll-indicator-pulse{display:none}.scroll-indicator:hover{color:var(--gold)}}

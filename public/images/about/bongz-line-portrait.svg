@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 924" fill="none" color="#FFB912" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="portrait-title portrait-description">
+  <title id="portrait-title">Bongani Nombamba — The Nerd Within</title>
+  <desc id="portrait-description">Hand-authored contour study of the supplied Bongz.jpg, retaining its tilted head and asymmetric sunglasses. Transparent interiors. Static likeness awaiting owner approval.</desc>
+  <metadata>Reference: Bongz.jpg, 924 × 924. Cubic Bézier contours authored in original photographic coordinates; no embedded raster, automatic edge tracing, halo, solid lenses or photographic shading.</metadata>
+  <g id="shoulders" stroke-width="1.5">
+    <path id="shoulder-left" d="M93 923C110 891 139 867 174 846C226 814 284 782 337 758C351 752 363 745 374 734"/>
+    <path id="shoulder-right" d="M615 728C636 747 674 756 713 781C754 805 790 839 816 870C829 887 832 906 829 923"/>
+  </g>
+  <g id="neck">
+    <path id="neck-left" d="M376 696C383 719 378 737 374 752C386 774 417 796 451 805"/>
+    <path id="neck-right" d="M617 659C612 690 606 719 615 742C608 768 589 788 563 799C529 813 490 816 451 805"/>
+    <path id="neck-base" d="M389 758C412 789 448 808 484 811" stroke-width="1.1"/>
+  </g>
+  <g id="head-contour">
+    <path id="temple-left" d="M327 445C325 461 323 482 319 498"/>
+    <path id="cheek-left" d="M330 553C341 581 351 609 365 636C376 658 382 674 395 689"/>
+    <path id="cheek-right" d="M624 548C623 581 619 607 609 638C603 659 593 681 580 699"/>
+    <path id="ear-outline" d="M635 474C645 464 653 478 650 495C657 514 652 545 643 562C637 574 630 575 624 568"/>
+    <path id="ear-fold" d="M638 490C645 492 645 502 638 512C632 520 634 532 638 538M629 550C637 552 642 543 642 535" stroke-width="1.2"/>
+  </g>
+  <g id="hairline" stroke-width="1.5">
+    <path id="hair-silhouette" d="M327 445C324 423 316 401 318 380L315 373L319 361L317 353L325 337C325 326 333 313 338 305L341 297L350 288L352 280L366 270L374 261L385 256L393 249L404 250L412 243L420 245L428 238L436 241L442 234L452 234L462 239L471 234L481 237L486 242L497 241L508 248L520 245L530 250L539 253L547 252L560 262L570 264L580 274L586 279C597 282 602 293 604 302C615 313 618 325 620 340C629 363 633 392 633 416L632 444"/>
+    <path id="forehead-hairline" d="M330 446C328 418 334 393 346 374C353 357 358 343 373 332C388 319 401 317 419 310C441 304 461 299 480 302C502 302 527 311 546 326C569 342 584 365 598 390C610 413 616 435 619 454"/>
+  </g>
+  <g id="eyebrows" stroke-width="1.35">
+    <path id="forehead-folds" d="M363 385C395 382 423 373 450 366C475 357 500 358 521 367M359 398C386 397 409 390 431 383" stroke-width=".95"/>
+    <path id="brow-left" d="M340 456C357 447 376 451 391 460C406 470 420 474 430 477M344 461C362 456 376 461 389 467"/>
+    <path id="brow-right" d="M495 451C508 434 526 426 545 424C559 421 574 426 584 434M506 448C524 434 543 432 557 433"/>
+    <path id="brow-folds" d="M438 438C444 426 449 412 455 407M465 403C466 419 461 438 457 449" stroke-width="1.05"/>
+  </g>
+  <g id="glasses" stroke-width="3">
+    <path id="frame-left" d="M311 499.8C329 492.6 351 489 374 490.8C399 489 420 493.5 441 498C451 501.6 459 499.8 467 496.2L473 506.1C463 515.1 459 528.6 455 542.1C449 561 432 574.5 407 577.2C379 581.7 350 576.3 334 561.9C325 552 323 535.8 317 525.9C310 519.6 307 509.7 311 499.8Z"/>
+    <path id="frame-right" d="M481 494.4C503 480 527 471 552 467.4C578 462.9 603 469.2 626 462.9L635 456.6L630 483.6C630 498.9 622 526.8 606 540.3C590 552 561 559.2 536 556.5C511 552.9 496 543.9 491 527.7L483 508.8Z"/>
+    <path id="rim-left" d="M320 506.1C341 498 363 497.1 383 498C411 497.1 436 503.4 457 507C456 526.8 452 547.5 437 558.3C422 570.9 400 573.6 379 571.8C351 570 336 555.6 331 540.3" stroke-width="1.4"/>
+    <path id="rim-right" d="M492 498.9C515 485.4 539 478.2 561 475.5C584 473.7 605 473.7 622 470.1C620 497.1 615 518.7 599 533.1C581 548.4 556 552.9 534 548.4" stroke-width="1.4"/>
+    <path id="temple-right" d="M626 462.9L631 453L636 449.4M311 500.7C305 502.5 307 509.7 312 513.3" stroke-width="2.3"/>
+  </g>
+  <g id="glasses-bridge" stroke-width="2.8">
+    <path id="bridge" d="M464 498C471 498.9 476 496.2 484 494.4M469 507C475 503.4 480 504.3 485 507"/>
+  </g>
+  <g id="nose" stroke-width="1.5">
+    <path id="nose-left" d="M463 507C462 531 454 552 448 568C441 582 437 596 446 602C454 609 461 599 470 601"/>
+    <path id="nose-right" d="M485 524C486 546 491 558 499 573C506 585 504 598 494 600C486 603 480 594 471 595"/>
+    <path id="nose-tip" d="M454 588C460 579 467 576 473 580C480 584 484 589 488 590" stroke-width="1.1"/>
+    <path id="nostrils" d="M448 596C451 590 459 590 462 596M478 594C483 587 492 588 496 595" stroke-width="1.8"/>
+  </g>
+  <g id="moustache" stroke-width="1.35">
+    <path id="moustache-left" d="M397 651C409 630 426 620 440 616C450 615 455 617 460 615M400 649C416 640 438 635 451 626"/>
+    <path id="moustache-right" d="M474 613C491 609 507 620 519 628C533 637 543 642 553 648M478 622C498 626 516 637 538 643"/>
+    <path id="philtrum" d="M462 606C461 617 458 625 456 634M475 607C479 620 480 628 484 635" stroke-width="1.05"/>
+  </g>
+  <g id="lips" stroke-width="1.55">
+    <path id="upper-lip" d="M404 663C421 650 433 647 447 643C458 641 466 637 476 638C490 635 502 641 511 645C524 648 535 649 548 653"/>
+    <path id="mouth" d="M404 663C428 661 451 654 475 653C503 652 520 649 548 653" stroke-width="2"/>
+    <path id="lower-lip" d="M405 666C421 680 439 691 462 694C481 697 500 690 518 678C531 667 540 659 548 653"/>
+    <path id="lower-lip-fold" d="M423 675C448 679 474 680 497 672" stroke-width="1"/>
+  </g>
+  <g id="beard" stroke-width="1.35">
+    <path id="soul-patch" d="M442 708C459 718 478 718 493 709M448 716C449 736 464 746 479 740C490 735 497 726 500 716"/>
+    <path id="beard-contour" d="M398 687C400 715 431 745 456 753C477 760 507 750 523 735C546 715 563 699 573 675"/>
+  </g>
+  <g id="jawline" stroke-width="1.65">
+    <path id="jaw" d="M395 689C411 719 436 742 462 748C490 756 516 746 538 729C555 715 568 703 580 686"/>
+  </g>
+</svg>

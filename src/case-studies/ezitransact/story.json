@@ -1,0 +1,1663 @@
+{
+ "meta": {
+  "title": "eZiTransact: one account for every way a shop gets paid",
+  "summary": "Cash in a safe, cards at the counter and payments online, brought into one merchant account for small, medium and informal businesses in South Africa.",
+  "hero": "The eZiTransact dashboard with four business figures, invoice and sales charts, and recent invoices"
+ },
+ "chapters": [
+  {
+   "id": "summary",
+   "n": "00",
+   "nav": "In one minute",
+   "title": "The one-minute version",
+   "tone": "black",
+   "blocks": [
+    {
+     "k": "p",
+     "text": "**The product.** eZiTransact gives a merchant one account and three ways to take money: eXpress, a smart safe for cash; ePay, a gateway for online payments; and ePOS, a card machine."
+    },
+    {
+     "k": "p",
+     "text": "**The problem.** Cash, card and online payments were handled in separate places. Signing up for them was hard. Cash was risky or slow to deal with."
+    },
+    {
+     "k": "p",
+     "text": "**My role.** I was the Senior UX/UI Designer. I designed the merchant portal, the phone screens, the website, the logo and the tile pattern, and worked with the developers who built the portal."
+    },
+    {
+     "k": "p",
+     "text": "**The approach.** I designed sign-up to start with the merchant’s goal, gave the product applications one shared shape, and kept money tasks beside the page the merchant was already on."
+    },
+    {
+     "k": "p",
+     "text": "**Where it stands.** The merchant portal was built and launched."
+    },
+    {
+     "k": "stats",
+     "items": [
+      {
+       "v": "1",
+       "l": "account for the whole business"
+      },
+      {
+       "v": "3",
+       "l": "products a merchant can add"
+      },
+      {
+       "v": "5",
+       "l": "ways to move money from one page"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "introduction",
+   "n": "01",
+   "nav": "Introduction",
+   "title": "Introduction",
+   "tone": "black",
+   "blocks": [
+    {
+     "k": "p",
+     "text": "A shop does not think in payment channels. A customer hands over a note, taps a card or pays from a phone, and to the person behind the counter it is all the same thing: today’s takings."
+    },
+    {
+     "k": "p",
+     "text": "Payment services rarely see it that way. Cash has its own process, cards have a machine, and online payments have a gateway. Each can come with its own forms, its own record and its own way of working. The merchant is left to join them up."
+    },
+    {
+     "k": "p",
+     "text": "eZiTransact set out to do that joining. My task was to design an account that was simple to open, clear to read and calm to move money in, for businesses that range from growing retailers to the spaza shop on the corner."
+    },
+    {
+     "k": "lead",
+     "text": "How can cash, cards and online payments feel like one business to a merchant who may be doing this for the first time?"
+    },
+    {
+     "k": "h",
+     "text": "Project profile"
+    },
+    {
+     "k": "profile",
+     "rows": [
+      [
+       "Product",
+       "eZiTransact merchant portal"
+      ],
+      [
+       "Industry",
+       "Payments and financial technology"
+      ],
+      [
+       "My role",
+       "Senior UX/UI Designer"
+      ],
+      [
+       "Designed for",
+       "My employer"
+      ],
+      [
+       "Audience",
+       "Small, medium and informal businesses in South Africa"
+      ],
+      [
+       "Scope",
+       "Account sign-up, product applications, dashboard, transaction history, money movement, phone screens, website, logo and tile pattern"
+      ],
+      [
+       "Platforms",
+       "Desktop and phone"
+      ],
+      [
+       "Status",
+       "Merchant portal built and launched"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "n": "02",
+   "nav": "The merchant",
+   "title": "The merchant’s world",
+   "tone": "cream",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "One of the first fields on the business form says a lot about who eZiTransact is for. Asked what kind of store they run, the first answer a merchant can give is “Spaza Shop”. Convenience stores, supermarkets and grocery stores follow."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "bizList"
+      }
+     ],
+     "caption": "Sign-up with the store type list open, starting with Spaza Shop"
+    },
+    {
+     "k": "p",
+     "text": "That range matters. A supermarket may have someone whose job is paperwork. In a spaza shop, the owner may also be the cashier, the buyer and the accountant. The same form has to work for both."
+    },
+    {
+     "k": "h",
+     "text": "One account, three products"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Product",
+      "What it brings to the business"
+     ],
+     "rows": [
+      [
+       "eXpress",
+       "A smart safe in the shop. Cash is counted on site and linked to the merchant’s account"
+      ],
+      [
+       "ePay",
+       "A gateway for accepting cards, bank transfers and vouchers online"
+      ],
+      [
+       "ePOS",
+       "A card machine for the counter"
+      ]
+     ]
+    },
+    {
+     "k": "p",
+     "text": "The products are different in almost every way. One is a heavy steel box, one is invisible and one fits in a hand. What they share is the merchant, so the merchant’s account became the centre of the design."
+    },
+    {
+     "k": "scene",
+     "name": "ecosystem"
+    },
+    {
+     "k": "lead",
+     "text": "The product is not the safe, the gateway or the card machine. It is the single place where they meet."
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "n": "03",
+   "nav": "My role",
+   "title": "My role",
+   "tone": "black",
+   "blocks": [
+    {
+     "k": "p",
+     "text": "I was the Senior UX/UI Designer on eZiTransact, employed by the company it was made for. I was responsible for how it looked and how it worked on screen."
+    },
+    {
+     "k": "list",
+     "items": [
+      "**Account sign-up**, from the first question to proving identity",
+      "**Product applications** for eXpress and ePay",
+      "**The dashboard and transaction history**",
+      "**Transact**, where merchants transfer, deposit, withdraw, request and pay by QR code",
+      "**The phone screens**, which I adapted from a UI kit to fit the brand and the product",
+      "**The website**",
+      "**The identity**: the logo and the tile pattern"
+     ]
+    },
+    {
+     "k": "p",
+     "text": "I worked with the developers who built the portal, and my responsibility was the design."
+    },
+    {
+     "k": "p",
+     "text": "Holding the identity, the website and the product together had a practical benefit. A merchant meets the same colours, shapes and tone on the website, on the sign-up form and on the dashboard after logging in. It feels like one company because one design runs through it."
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "n": "04",
+   "nav": "The problem",
+   "title": "Understanding the problem",
+   "tone": "navy",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "Three sources guided the work: conversations with merchants, what colleagues in sales or support were hearing, and a look at competing payment products."
+    },
+    {
+     "k": "p",
+     "text": "The design had to answer three problems."
+    },
+    {
+     "k": "h",
+     "text": "Services lived apart"
+    },
+    {
+     "k": "p",
+     "text": "Cash, card and online payments were handled in different places. To know how the business was doing, a merchant had to look in more than one of them and add it up."
+    },
+    {
+     "k": "p",
+     "text": "**What it asked of the design:** one account, one menu and one history."
+    },
+    {
+     "k": "h",
+     "text": "Signing up was hard"
+    },
+    {
+     "k": "p",
+     "text": "Payment providers have to know who they are dealing with. That means registration numbers, proof of address, bank letters and identity documents. None of it can be skipped, and for an informal business some of it may be unfamiliar."
+    },
+    {
+     "k": "stats",
+     "items": [
+      {
+       "v": "4",
+       "l": "kinds of document ePay lists before a merchant begins"
+      },
+      {
+       "v": "9",
+       "l": "documents named during the eXpress application"
+      }
+     ],
+     "note": "eXpress names six documents for the business and three for its owners."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "x4"
+      }
+     ],
+     "caption": "The eXpress application asking for business documents"
+    },
+    {
+     "k": "scene",
+     "name": "paper"
+    },
+    {
+     "k": "p",
+     "text": "**What it asked of the design:** show the size of the job early, break it into steps, and never make someone start again."
+    },
+    {
+     "k": "h",
+     "text": "Cash was risky or slow"
+    },
+    {
+     "k": "p",
+     "text": "Cash has to be counted, stored and taken to a bank. eXpress moves that work into the shop. On screen, the job was to make a serious piece of equipment something a merchant could compare and apply for online."
+    },
+    {
+     "k": "p",
+     "text": "**What it asked of the design:** explain the choice in plain facts, and connect the safe to the same account as everything else."
+    }
+   ]
+  },
+  {
+   "id": "structure",
+   "n": "05",
+   "nav": "Structure",
+   "title": "Structuring the product",
+   "tone": "navy",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "With three products and several ways to move money, the menu could easily have become a list of everything the company does. I organised it around what the merchant is doing."
+    },
+    {
+     "k": "scene",
+     "name": "menu"
+    },
+    {
+     "k": "p",
+     "text": "Two groupings do most of the work."
+    },
+    {
+     "k": "p",
+     "text": "**Products sit behind one menu item.** Order Devices opens to ePOS, ePay and eXpress. Adding a second product begins in the same place as adding the first."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "menu"
+      }
+     ],
+     "caption": "The Order Devices menu open on the dashboard, showing ePOS, ePay and eXpress"
+    },
+    {
+     "k": "p",
+     "text": "**Money sits behind another.** Transact gathers transfer, deposit, scan to pay, withdraw, request payment and history on one page. Each has a large picture card, a short label and an arrow."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "tr"
+      }
+     ],
+     "caption": "The Transact page with six picture cards"
+    },
+    {
+     "k": "p",
+     "text": "This study follows sign-up, the eXpress and ePay applications, the dashboard, history and Transact. Other items in the menu, such as Reports and Inventory Management, are outside it."
+    }
+   ]
+  },
+  {
+   "id": "onboarding",
+   "n": "06",
+   "nav": "Sign-up",
+   "title": "Opening the door",
+   "tone": "cream",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "Sign-up is where a payments company asks for trust before it has earned any. I wanted the first exchange to be about the merchant, not the paperwork."
+    },
+    {
+     "k": "decision",
+     "n": "01",
+     "title": "Ask for the goal before the paperwork",
+     "rows": [
+      {
+       "t": "Challenge",
+       "x": "Sign-up needs a lot of information, and forms feel cold when they open with it"
+      },
+      {
+       "t": "Requirement",
+       "x": "Merchants arrive with different needs, and the company needs to know which"
+      },
+      {
+       "t": "Approach",
+       "x": "Open with one question about the merchant’s aim, answered with one click"
+      },
+      {
+       "t": "Reasoning",
+       "x": "It is easy to answer, and it starts with the merchant, not the form"
+      },
+      {
+       "t": "Alternative",
+       "x": "Start directly with business details, which is shorter by one screen"
+      },
+      {
+       "t": "Trade-off",
+       "x": "One more step before the form begins"
+      },
+      {
+       "t": "Result",
+       "x": "Six plain answers and a single button"
+      },
+      {
+       "t": "Intended outcome",
+       "x": "A friendlier start, and a clear signal of what each merchant came for"
+      }
+     ],
+     "visual": {
+      "k": "scene",
+      "name": "question"
+     }
+    },
+    {
+     "k": "p",
+     "text": "The first question is “What’s your main goal with eZiTransact?” The six answers are written as situations: switching from a current supplier, new to card payments, or exploring cash and card together."
+    },
+    {
+     "k": "h",
+     "text": "A line of small steps"
+    },
+    {
+     "k": "p",
+     "text": "After the goal, sign-up moves through business details, address, a code sent to the phone, identity and a camera capture. A short track beside the form names the five stages, so the merchant can always see what is done and what is left."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "id"
+      }
+     ],
+     "caption": "Identity step, offering a South African ID or a passport"
+    },
+    {
+     "k": "p",
+     "text": "Identity is the most sensitive step, so it offers a choice. A merchant can use a South African ID or a passport. A merchant without a South African ID can still finish the step."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "cam"
+      }
+     ],
+     "caption": "Camera step for capturing the identity document"
+    },
+    {
+     "k": "decision",
+     "n": "02",
+     "title": "Let people stop and come back",
+     "rows": [
+      {
+       "t": "Challenge",
+       "x": "The right document is often not in the room when the form asks for it"
+      },
+      {
+       "t": "Requirement",
+       "x": "Complete, accurate details from people who are also running a shop"
+      },
+      {
+       "t": "Approach",
+       "x": "Offer Save For Later on the form steps, below the main buttons"
+      },
+      {
+       "t": "Reasoning",
+       "x": "An unfinished application is better than an abandoned one"
+      },
+      {
+       "t": "Alternative",
+       "x": "Expect the merchant to finish in one sitting"
+      },
+      {
+       "t": "Trade-off",
+       "x": "Saved sensitive details must be protected, and reminders may be needed"
+      },
+      {
+       "t": "Result",
+       "x": "One consistent line in the same place on each step"
+      },
+      {
+       "t": "Intended outcome",
+       "x": "Merchants can pause without losing their work"
+      }
+     ],
+     "visual": {
+      "k": "fig",
+      "layout": "full",
+      "items": [
+       {
+        "id": "ready"
+       }
+      ],
+      "caption": "Sign-up complete: You’re All Set!"
+     }
+    },
+    {
+     "k": "p",
+     "text": "Beneath almost every form is a quiet line: “Need more time? Save for later.”"
+    }
+   ]
+  },
+  {
+   "id": "applications",
+   "n": "07",
+   "nav": "Applications",
+   "title": "Applying for a product",
+   "tone": "navy",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "A merchant who has an account can apply for eXpress or ePay. These are the longest journeys in the portal, and the ones where a design can do most to help."
+    },
+    {
+     "k": "decision",
+     "n": "03",
+     "title": "Say what is needed before starting",
+     "rows": [
+      {
+       "t": "Challenge",
+       "x": "Merchants can discover a missing document halfway through a form"
+      },
+      {
+       "t": "Requirement",
+       "x": "Registration, address, bank and trading proof are all needed for approval"
+      },
+      {
+       "t": "Approach",
+       "x": "List the four kinds of document on the first screen, before any field"
+      },
+      {
+       "t": "Reasoning",
+       "x": "A merchant can gather everything first, or decide to come back"
+      },
+      {
+       "t": "Alternative",
+       "x": "Ask for each document only when its step arrives"
+      },
+      {
+       "t": "Trade-off",
+       "x": "The list may put some people off before they begin"
+      },
+      {
+       "t": "Result",
+       "x": "A welcome screen with a short list and one button"
+      },
+      {
+       "t": "Intended outcome",
+       "x": "Fewer surprises and fewer unfinished applications"
+      }
+     ],
+     "visual": {
+      "k": "fig",
+      "layout": "full",
+      "items": [
+       {
+        "id": "eWelcome"
+       }
+      ],
+      "caption": "The ePay welcome screen, listing what the merchant will need"
+     }
+    },
+    {
+     "k": "decision",
+     "n": "04",
+     "title": "Keep one shape for every application",
+     "rows": [
+      {
+       "t": "Challenge",
+       "x": "Two long applications could feel like two different companies"
+      },
+      {
+       "t": "Requirement",
+       "x": "Merchants may apply for more than one product over time"
+      },
+      {
+       "t": "Approach",
+       "x": "One page layout, one progress track and one set of form controls"
+      },
+      {
+       "t": "Reasoning",
+       "x": "What a merchant learns in the first application helps with the second"
+      },
+      {
+       "t": "Alternative",
+       "x": "Design each application around its own product"
+      },
+      {
+       "t": "Trade-off",
+       "x": "A shared layout leaves less room to show what is special about each product"
+      },
+      {
+       "t": "Result",
+       "x": "Two applications that differ in content, not in behaviour"
+      },
+      {
+       "t": "Intended outcome",
+       "x": "Familiarity for merchants, and fewer patterns to build and maintain"
+      }
+     ],
+     "visual": {
+      "k": "scene",
+      "name": "shape"
+     }
+    },
+    {
+     "k": "p",
+     "text": "The two applications ask for different things. eXpress concentrates on the business and its owners. ePay needs the bank account, trading activity and the payment types the merchant wants to accept. Their pages are built the same way."
+    },
+    {
+     "k": "list",
+     "items": [
+      "**Progress at the top.** Five steps, with completed ones ticked.",
+      "**The form on the left.** One subject at a time, in a narrow column that is easy to scan.",
+      "**A picture on the right.** The product or a merchant, framed by the brand tiles.",
+      "**The same buttons.** Previous, then Next, in the same place under the form."
+     ]
+    },
+    {
+     "k": "h",
+     "text": "Choosing a safe"
+    },
+    {
+     "k": "p",
+     "text": "eXpress begins with a choice between two safes. The cards compare the same facts in the same order: how many banknotes each holds, up to what value, its size and how fast it counts."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "safe"
+      }
+     ],
+     "caption": "Choosing between eZiSafe and The Boss Safe"
+    },
+    {
+     "k": "h",
+     "text": "A proper ending"
+    },
+    {
+     "k": "p",
+     "text": "ePay closes with a review. The merchant sees each part of the application, with an edit button beside it, then confirms and signs. The final screen says what happens next: a compliance team will review the application within two to three business days."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "e8"
+      }
+     ],
+     "caption": "ePay review, with each section ticked and editable"
+    },
+    {
+     "k": "lead",
+     "text": "The end of a form is the start of a wait. Saying how long that wait will be is part of the design."
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "n": "08",
+   "nav": "Dashboard",
+   "title": "Seeing the business",
+   "tone": "cream",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "The dashboard answers a simple question: how is my business doing?"
+    },
+    {
+     "k": "scene",
+     "name": "dashboard"
+    },
+    {
+     "k": "list",
+     "items": [
+      "**Four figures first.** Customers, revenue, profit and invoices, each with its change since last week.",
+      "**Two pictures next.** Invoices by status, and sales through the year.",
+      "**The detail last.** Recent invoices, with a customer, date, status and price."
+     ]
+    },
+    {
+     "k": "p",
+     "text": "The order is deliberate. It runs from a glance, to a pattern, to a single record. A merchant with ten seconds gets the top row. A merchant with ten minutes can work down to the invoice that needs attention."
+    },
+    {
+     "k": "p",
+     "text": "In the table, status is written as a word, “Paid”, “Pending” or “Overdue”, with colour supporting it. A merchant who cannot tell the colours apart can still read it."
+    },
+    {
+     "k": "h",
+     "text": "The record of every movement"
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "hist"
+      }
+     ],
+     "caption": "Transaction history with balance, quick transfer and a table of movements"
+    },
+    {
+     "k": "p",
+     "text": "History keeps the balance, a quick transfer and the full table together. Transfers, deposits and withdrawals share one table, with the same columns in the same order, which is what “one account” should look like in practice."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "n": "09",
+   "nav": "Money",
+   "title": "Moving money",
+   "tone": "navy",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "Transact offers transfer, deposit, withdraw, request payment and payment by QR code. A merchant may use any of them in the middle of something else, often with a customer waiting."
+    },
+    {
+     "k": "decision",
+     "n": "05",
+     "title": "Move money beside the page, not away from it",
+     "rows": [
+      {
+       "t": "Challenge",
+       "x": "Sending money needs full attention, but the merchant should not feel lost"
+      },
+      {
+       "t": "Requirement",
+       "x": "Five money tasks that are easy to start and easy to leave"
+      },
+      {
+       "t": "Approach",
+       "x": "Open each task in a panel on the right, with the page dimmed behind it"
+      },
+      {
+       "t": "Reasoning",
+       "x": "The dimmed page removes distraction and still shows where the merchant came from"
+      },
+      {
+       "t": "Alternative",
+       "x": "Give every task a page of its own"
+      },
+      {
+       "t": "Trade-off",
+       "x": "A panel is narrower, so each step has to hold less"
+      },
+      {
+       "t": "Result",
+       "x": "Short steps with one clear button, and a close control in the same corner"
+      },
+      {
+       "t": "Intended outcome",
+       "x": "Focus during the task, and an easy way back after it"
+      }
+     ],
+     "visual": {
+      "k": "fig",
+      "layout": "full",
+      "items": [
+       {
+        "id": "who"
+       }
+      ],
+      "caption": "Choosing a beneficiary in a panel over the Transact page"
+     }
+    },
+    {
+     "k": "h",
+     "text": "Follow one payment"
+    },
+    {
+     "k": "scene",
+     "name": "payment"
+    },
+    {
+     "k": "p",
+     "text": "A merchant sends R300 to Sipho Nkosi. The panel shows the available balance beside the amount, asks for a PIN, then gives a receipt that separates the R302 paid, the R2 fee and the R300 that arrives."
+    },
+    {
+     "k": "p",
+     "text": "The receipt does the most important work on the journey. It has to settle any doubt: who was paid, how much, what it cost, when it will arrive and where to go if something is wrong."
+    },
+    {
+     "k": "lead",
+     "text": "With money, “successful” is not enough. The numbers have to prove it."
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "n": "10",
+   "nav": "Phone",
+   "title": "From desktop to phone",
+   "tone": "cream",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "A desktop suits a merchant who is reviewing the week. A phone suits one who is standing in the shop. I treated them as two situations, not two sizes."
+    },
+    {
+     "k": "decision",
+     "n": "06",
+     "title": "Build the phone around payment",
+     "rows": [
+      {
+       "t": "Challenge",
+       "x": "The desktop portal holds more than a phone can show well"
+      },
+      {
+       "t": "Requirement",
+       "x": "Merchants need to pay and be paid while on their feet"
+      },
+      {
+       "t": "Approach",
+       "x": "Lead with balance, four money tasks and recent activity, with Scan in the centre of the tab bar"
+      },
+      {
+       "t": "Reasoning",
+       "x": "The most immediate task deserves the easiest place to reach"
+      },
+      {
+       "t": "Alternative",
+       "x": "Shrink the full dashboard and menu to fit"
+      },
+      {
+       "t": "Trade-off",
+       "x": "Product applications and business charts stay on the desktop"
+      },
+      {
+       "t": "Result",
+       "x": "A focused payment companion with five tabs"
+      },
+      {
+       "t": "Intended outcome",
+       "x": "Paying or being paid in a few taps"
+      }
+     ],
+     "visual": {
+      "k": "scene",
+      "name": "hand"
+     }
+    },
+    {
+     "k": "table",
+     "head": [
+      "What stayed the same",
+      "What changed"
+     ],
+     "rows": [
+      [
+       "Purple, lime and navy",
+       "The side menu became a tab bar"
+      ],
+      [
+       "Balance before action",
+       "Side panels became full screens"
+      ],
+      [
+       "Amount, PIN, receipt",
+       "The keypad came onto the screen"
+      ],
+      [
+       "Receipts with the same facts",
+       "Scan took the centre of the tab bar"
+      ]
+     ]
+    },
+    {
+     "k": "h",
+     "text": "When something goes wrong"
+    },
+    {
+     "k": "fig",
+     "layout": "narrow",
+     "items": [
+      {
+       "id": "bad"
+      }
+     ],
+     "caption": "Wrong PIN message"
+    },
+    {
+     "k": "p",
+     "text": "A wrong PIN clears the entry and says so in one calm sentence: “Sorry, you entered the wrong PIN. Please try again.” The keypad stays in place, so the merchant can correct it at once."
+    },
+    {
+     "k": "p",
+     "text": "The phone screens began with a UI kit. I adapted them to the eZiTransact brand, its money tasks and the South African rand. Starting from proven phone patterns left more attention for the parts that were particular to this product."
+    }
+   ]
+  },
+  {
+   "id": "identity",
+   "n": "11",
+   "nav": "Identity",
+   "title": "A visual identity with rhythm",
+   "tone": "black",
+   "blocks": [
+    {
+     "k": "p",
+     "text": "Financial products often look cautious. I wanted eZiTransact to feel like the places it serves: colourful, busy and confident."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "welcome"
+      }
+     ],
+     "caption": "Sign-up welcome with the tile pattern and logo"
+    },
+    {
+     "k": "p",
+     "text": "**The logo** pairs a sweeping lime “eZi” with a solid purple “Transact”. The first half is quick and informal. The second is steady."
+    },
+    {
+     "k": "p",
+     "text": "**The tiles** are made from circles, quarter circles and squares on a simple grid. Because they follow a grid, they can frame a photograph, fill a corner of a panel or run along a header, and always look related."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "system-top"
+      }
+     ],
+     "caption": "Colours and type, from the design system described in the next chapter"
+    },
+    {
+     "k": "p",
+     "text": "**The colours** each have a job. Purple marks action. Lime brings energy. Navy gives weight, and cream softens the space between them."
+    },
+    {
+     "k": "p",
+     "text": "The identity is strongest at the edges: around pictures, at the foot of the menu, behind the welcome screens. Near forms and figures it steps back. A merchant entering a bank account number needs quiet."
+    }
+   ]
+  },
+  {
+   "id": "system",
+   "n": "12",
+   "nav": "System",
+   "title": "From patterns to a system",
+   "tone": "paper",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "Looking across the finished screens, the visual language is clear, but its details had drifted as the product grew."
+    },
+    {
+     "k": "table",
+     "head": [
+      "What drifted",
+      "What was found",
+      "What the system does"
+     ],
+     "rows": [
+      [
+       "Text sizes on desktop",
+       "46",
+       "Eight sizes, none under 12"
+      ],
+      [
+       "Purples, limes and creams",
+       "Several near-copies of each",
+       "One of each"
+      ],
+      [
+       "Menu text contrast",
+       "2.38 to 1",
+       "At least 4.5 to 1"
+      ],
+      [
+       "White text on lime",
+       "1.71 to 1",
+       "Navy on lime, at 8.92 to 1"
+      ]
+     ]
+    },
+    {
+     "k": "scene",
+     "name": "drift"
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "before-after"
+      }
+     ],
+     "caption": "Before and after: outline button and menu text"
+    },
+    {
+     "k": "p",
+     "text": "The design system consolidates recurring interface patterns into a structured component library, retrospectively documented from the original product interfaces."
+    },
+    {
+     "k": "fig",
+     "layout": "full",
+     "items": [
+      {
+       "id": "system-components"
+      }
+     ],
+     "caption": "Buttons, fields and lists in their different states"
+    },
+    {
+     "k": "p",
+     "text": "It defines colours by purpose, one type scale, and the parts merchants meet most: buttons, fields, lists, uploads, progress, status labels and receipts, with focus, disabled and error states where they apply."
+    },
+    {
+     "k": "lead",
+     "text": "A shared look makes a product recognisable. A shared system keeps it that way as more people work on it."
+    }
+   ]
+  },
+  {
+   "id": "outcomes",
+   "n": "13",
+   "nav": "Outcomes",
+   "title": "Outcomes and evaluation",
+   "tone": "black",
+   "blocks": [
+    {
+     "k": "h",
+     "text": "What the work delivered"
+    },
+    {
+     "k": "list",
+     "items": [
+      "A merchant portal that was built and launched",
+      "One account and menu for cash, online and card products",
+      "Two complete product applications that share one structure",
+      "Money movement designed for both desktop and phone",
+      "One identity across the logo, website and product"
+     ]
+    },
+    {
+     "k": "p",
+     "text": "These outcomes describe what was delivered. Usage and business impact are the next things to measure."
+    },
+    {
+     "k": "h",
+     "text": "What I think works best"
+    },
+    {
+     "k": "p",
+     "text": "**The applications.** They take the hardest part of the product, the paperwork, and make it orderly. ePay is the stronger of the two: it prepares the merchant, moves in clear steps, ends with a review and says what happens next."
+    },
+    {
+     "k": "p",
+     "text": "**The first question.** Starting with a goal costs one click and sets the tone for everything after it."
+    },
+    {
+     "k": "p",
+     "text": "**The panels.** They give money tasks focus without taking the merchant away from the page."
+    },
+    {
+     "k": "h",
+     "text": "What I would improve next"
+    },
+    {
+     "k": "table",
+     "head": [
+      "Finding",
+      "What I would do"
+     ],
+     "rows": [
+      [
+       "Most journeys show only the path where everything goes right",
+       "Design the errors, empty pages, rejected documents and failed payments first"
+      ],
+      [
+       "A transfer reaches the PIN without showing the fee",
+       "Add a review step that repeats the person, amount and fee before the PIN"
+      ],
+      [
+       "“Order Devices” also leads to ePay, which is not a device",
+       "Test a clearer name, such as “Products”"
+      ],
+      [
+       "Settlements sit apart from other money tasks in the menu",
+       "Bring everything about moving money together"
+      ],
+      [
+       "Some text and buttons were too pale",
+       "Keep the stronger pairings, then check them with people who have low vision"
+      ],
+      [
+       "The phone and desktop cover different tasks",
+       "Decide with merchants which desktop tasks are worth bringing to the phone"
+      ]
+     ]
+    },
+    {
+     "k": "h",
+     "text": "What I would measure"
+    },
+    {
+     "k": "p",
+     "text": "How many merchants finish an application, which step they leave at, how often they return after saving, and how often a transfer is corrected or queried. Those answers would show whether the design does what it set out to do."
+    }
+   ]
+  },
+  {
+   "id": "experience",
+   "n": "14",
+   "nav": "Experience",
+   "title": "Five journeys to explore",
+   "tone": "navy",
+   "blocks": [
+    {
+     "k": "scene",
+     "name": "row"
+    },
+    {
+     "k": "p",
+     "text": "Each one shows a different part of the product."
+    },
+    {
+     "k": "table",
+     "head": [
+      "Journey",
+      "What to look for"
+     ],
+     "rows": [
+      [
+       "Open an account",
+       "The goal question, and the track that shows progress"
+      ],
+      [
+       "Apply for ePay",
+       "The document list at the start and the review at the end"
+      ],
+      [
+       "Apply for eXpress",
+       "How closely it follows ePay"
+      ],
+      [
+       "Send money",
+       "One amount, followed from panel to receipt to history"
+      ],
+      [
+       "Pay with QR on a phone",
+       "The wrong PIN, and how easily it is corrected"
+      ]
+     ]
+    },
+    {
+     "k": "demo"
+    },
+    {
+     "k": "h",
+     "text": "Looking back"
+    },
+    {
+     "k": "p",
+     "text": "eZiTransact taught me how much of a financial product is really about confidence. Merchants are asked for documents, then for trust, then for their money. Each request has to be clear about what it needs, why the next step exists and what has just happened."
+    },
+    {
+     "k": "p",
+     "text": "The tiles turned out to be a fair picture of the work: separate pieces, each with its own shape, that only make sense once they sit on the same grid."
+    },
+    {
+     "k": "scene",
+     "name": "wall"
+    },
+    {
+     "k": "close"
+    }
+   ]
+  }
+ ],
+ "pictures": {
+  "bizList": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Sign-up with the store type list open, starting with Spaza Shop",
+   "kind": "desktop"
+  },
+  "x4": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "The eXpress application asking for business documents",
+   "kind": "desktop"
+  },
+  "menu": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "The Order Devices menu open on the dashboard, showing ePOS, ePay and eXpress",
+   "kind": "desktop"
+  },
+  "tr": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "The Transact page with six picture cards",
+   "kind": "desktop"
+  },
+  "id": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Identity step, offering a South African ID or a passport",
+   "kind": "desktop"
+  },
+  "cam": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Camera step for capturing the identity document",
+   "kind": "desktop"
+  },
+  "ready": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Sign-up complete: You’re All Set!",
+   "kind": "desktop"
+  },
+  "eWelcome": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "The ePay welcome screen, listing what the merchant will need",
+   "kind": "desktop"
+  },
+  "safe": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Choosing between eZiSafe and The Boss Safe",
+   "kind": "desktop"
+  },
+  "e8": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "ePay review, with each section ticked and editable",
+   "kind": "desktop"
+  },
+  "hist": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Transaction history with balance, quick transfer and a table of movements",
+   "kind": "desktop"
+  },
+  "who": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Choosing a beneficiary in a panel over the Transact page",
+   "kind": "desktop"
+  },
+  "bad": {
+   "w": 375,
+   "h": 812,
+   "small": false,
+   "alt": "Wrong PIN message",
+   "kind": "mobile"
+  },
+  "welcome": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Sign-up welcome with the tile pattern and logo",
+   "kind": "desktop"
+  },
+  "system-top": {
+   "w": 1360,
+   "h": 1020,
+   "small": true,
+   "alt": "Colours and type, from the design system described in the next chapter",
+   "kind": "desktop"
+  },
+  "before-after": {
+   "w": 1942,
+   "h": 780,
+   "small": true,
+   "alt": "Before and after: outline button and menu text",
+   "kind": "desktop"
+  },
+  "system-components": {
+   "w": 1360,
+   "h": 1110,
+   "small": true,
+   "alt": "Buttons, fields and lists in their different states",
+   "kind": "desktop"
+  },
+  "goal3": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Open an account: Say what you want from eZiTransact. This comes before any form.",
+   "kind": "desktop"
+  },
+  "bizDone": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Open an account: Add the business name, the type of store and how to reach you.",
+   "kind": "desktop"
+  },
+  "addrDone": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Open an account: Say where the business trades.",
+   "kind": "desktop"
+  },
+  "code": {
+   "w": 1200,
+   "h": 675,
+   "small": true,
+   "alt": "Open an account: Enter the code sent to the phone.",
+   "kind": "desktop"
+  },
+  "e2d": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for ePay: Choose the type of business and the industry.",
+   "kind": "desktop"
+  },
+  "e5d": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for ePay: Say where settlements should go, and how often.",
+   "kind": "desktop"
+  },
+  "e6d": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for ePay: Describe how the business trades.",
+   "kind": "desktop"
+  },
+  "e7": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for ePay: Choose the payment types to accept.",
+   "kind": "desktop"
+  },
+  "eEnd": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for ePay: Find out what happens next, and when.",
+   "kind": "desktop"
+  },
+  "x2d": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for eXpress: Describe the business.",
+   "kind": "desktop"
+  },
+  "x6b": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for eXpress: Say who owns the business.",
+   "kind": "desktop"
+  },
+  "x10": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for eXpress: Upload the owner’s documents.",
+   "kind": "desktop"
+  },
+  "xEnd": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Apply for eXpress: The application is in for review.",
+   "kind": "desktop"
+  },
+  "amt": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Send money: Enter R300.",
+   "kind": "desktop"
+  },
+  "pin": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Send money: Confirm with a PIN.",
+   "kind": "desktop"
+  },
+  "paid": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Send money: The receipt shows R302 paid, the R2 fee and R300 received.",
+   "kind": "desktop"
+  },
+  "tr2": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "Send money: The balance is now R23,898.",
+   "kind": "desktop"
+  },
+  "home": {
+   "w": 375,
+   "h": 812,
+   "small": false,
+   "alt": "Pay with QR on a phone: Scan sits in the centre of the tab bar.",
+   "kind": "mobile"
+  },
+  "scan": {
+   "w": 375,
+   "h": 812,
+   "small": false,
+   "alt": "Pay with QR on a phone: Place the code between the guides.",
+   "kind": "mobile"
+  },
+  "pay": {
+   "w": 375,
+   "h": 812,
+   "small": false,
+   "alt": "Pay with QR on a phone: Pay R25 to the shop.",
+   "kind": "mobile"
+  },
+  "p2": {
+   "w": 375,
+   "h": 812,
+   "small": false,
+   "alt": "Pay with QR on a phone: Try again.",
+   "kind": "mobile"
+  },
+  "ok": {
+   "w": 375,
+   "h": 812,
+   "small": false,
+   "alt": "Pay with QR on a phone: The receipt gives the same facts as on the desktop.",
+   "kind": "mobile"
+  },
+  "x3": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "The eXpress application, business details",
+   "kind": "desktop"
+  },
+  "dash": {
+   "w": 1200,
+   "h": 854,
+   "small": true,
+   "alt": "The eZiTransact dashboard with four business figures, two charts and recent invoices",
+   "kind": "desktop"
+  }
+ },
+ "demo": [
+  {
+   "t": "Open an account",
+   "steps": [
+    {
+     "id": "welcome",
+     "text": "Choose to sign up."
+    },
+    {
+     "id": "goal3",
+     "text": "Say what you want from eZiTransact. This comes before any form."
+    },
+    {
+     "id": "bizDone",
+     "text": "Add the business name, the type of store and how to reach you."
+    },
+    {
+     "id": "addrDone",
+     "text": "Say where the business trades."
+    },
+    {
+     "id": "code",
+     "text": "Enter the code sent to the phone."
+    },
+    {
+     "id": "id",
+     "text": "Prove who you are with a South African ID or a passport."
+    },
+    {
+     "id": "cam",
+     "text": "Take a picture of the document."
+    },
+    {
+     "id": "ready",
+     "text": "The account is open."
+    }
+   ]
+  },
+  {
+   "t": "Apply for ePay",
+   "steps": [
+    {
+     "id": "eWelcome",
+     "text": "See which documents are needed before starting."
+    },
+    {
+     "id": "e2d",
+     "text": "Choose the type of business and the industry."
+    },
+    {
+     "id": "e5d",
+     "text": "Say where settlements should go, and how often."
+    },
+    {
+     "id": "e6d",
+     "text": "Describe how the business trades."
+    },
+    {
+     "id": "e7",
+     "text": "Choose the payment types to accept."
+    },
+    {
+     "id": "e8",
+     "text": "Check every section, then confirm and sign."
+    },
+    {
+     "id": "eEnd",
+     "text": "Find out what happens next, and when."
+    }
+   ]
+  },
+  {
+   "t": "Apply for eXpress",
+   "steps": [
+    {
+     "id": "safe",
+     "text": "Compare the two safes by the same facts."
+    },
+    {
+     "id": "x2d",
+     "text": "Describe the business."
+    },
+    {
+     "id": "x4",
+     "text": "See which business documents to upload."
+    },
+    {
+     "id": "x6b",
+     "text": "Say who owns the business."
+    },
+    {
+     "id": "x10",
+     "text": "Upload the owner’s documents."
+    },
+    {
+     "id": "xEnd",
+     "text": "The application is in for review."
+    }
+   ]
+  },
+  {
+   "t": "Send money",
+   "steps": [
+    {
+     "id": "tr",
+     "text": "Start with the balance: R24,200."
+    },
+    {
+     "id": "who",
+     "text": "Choose who to pay."
+    },
+    {
+     "id": "amt",
+     "text": "Enter R300."
+    },
+    {
+     "id": "pin",
+     "text": "Confirm with a PIN."
+    },
+    {
+     "id": "paid",
+     "text": "The receipt shows R302 paid, the R2 fee and R300 received."
+    },
+    {
+     "id": "tr2",
+     "text": "The balance is now R23,898."
+    },
+    {
+     "id": "hist",
+     "text": "The transfer is the first line in the history."
+    }
+   ]
+  },
+  {
+   "t": "Pay with QR on a phone",
+   "steps": [
+    {
+     "id": "home",
+     "text": "Scan sits in the centre of the tab bar."
+    },
+    {
+     "id": "scan",
+     "text": "Place the code between the guides."
+    },
+    {
+     "id": "pay",
+     "text": "Pay R25 to the shop."
+    },
+    {
+     "id": "bad",
+     "text": "A wrong PIN is explained, and the entry is cleared."
+    },
+    {
+     "id": "p2",
+     "text": "Try again."
+    },
+    {
+     "id": "ok",
+     "text": "The receipt gives the same facts as on the desktop."
+    }
+   ]
+  }
+ ]
+}

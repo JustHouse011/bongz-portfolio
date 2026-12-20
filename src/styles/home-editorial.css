@@ -1,0 +1,11 @@
+.home-exhibition{--heading-shadow-strength:1;--heading-shadow-near:.35;--heading-shadow-far:.25}
+.home-exhibition .animated-heading{text-shadow:0 2px 8px rgb(0 0 0 / calc(var(--heading-shadow-near)*var(--heading-shadow-strength))),0 6px 24px rgb(0 0 0 / calc(var(--heading-shadow-far)*var(--heading-shadow-strength)))}
+.home-exhibition #project-enl-mutual-bank{--heading-shadow-near:.4;--heading-shadow-far:.29}
+.home-exhibition #project-ezitransact{--heading-shadow-near:.43;--heading-shadow-far:.3}
+.home-exhibition #project-qalo-enl-crm{--heading-shadow-near:.36;--heading-shadow-far:.26}
+.home-exhibition #project-apricity-hr{--heading-shadow-near:.45;--heading-shadow-far:.32}
+.home-exhibition :is(.hero-description,.project-category,.project-cta){text-shadow:0 1px 5px #0008,0 3px 12px #0005}
+.home-exhibition :is(.hero-label,.project-label,.portfolio-label,.slide-index){text-shadow:0 1px 4px #0009,0 3px 10px #0005}
+.homepage-shell .header .menu-trigger{text-shadow:0 1px 5px #0008,0 3px 12px #0005}
+.character-editorial{display:inline-block;vertical-align:baseline;transform-origin:50% 100%}
+@media(prefers-reduced-motion:reduce){.home-exhibition .character-editorial{transform:none!important;opacity:1!important}}

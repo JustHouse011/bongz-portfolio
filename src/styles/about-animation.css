@@ -1,0 +1,59 @@
+.about-page{--about-gold:#FFB912;--hero-exit:0;background:#050505}
+.about-animation-engine{position:fixed;inset:0;z-index:2;opacity:1;pointer-events:none}
+.about-animation-engine:before{display:none}
+.about-animation-engine[data-fallback="static"]{background:none}
+.about-animation-engine canvas{display:block;width:100%;height:100%}
+.about-dark-section{z-index:auto;background:transparent}
+.about-hero{z-index:auto;background:#ecece7}
+.about-hero:after{inset:auto 0 0;width:100%;height:32%;border:0;transform:none;background:linear-gradient(transparent,#050505);opacity:var(--hero-exit);z-index:3}
+.about-hero-copy{z-index:4}
+.about-portrait-mask{z-index:auto}
+/* Phase 9.3.2: the raw photograph (studio backdrop, no matte) is never shown while loading. WebGL reveals the prepared, matted portrait itself. */
+.about-page:not([data-about-engine="fallback"]) .about-portrait picture{opacity:0}
+/* Static fallback (no WebGL): the same subject matte as the shader, multiplied onto the page, faded in once. */
+.about-page[data-about-engine="fallback"] .about-portrait-mask{mix-blend-mode:multiply}
+.about-page[data-about-engine="fallback"] .about-portrait:after{display:none}
+.about-page[data-about-engine="fallback"] .about-portrait img{-webkit-mask:url(/images/about/bongz-portrait-matte.png) center bottom/contain no-repeat;mask:url(/images/about/bongz-portrait-matte.png) center bottom/contain no-repeat}
+.about-page[data-about-engine="fallback"] .about-portrait picture{animation:about-portrait-fallback-in .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes about-portrait-fallback-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.about-page[data-about-engine="fallback"] .about-portrait picture{animation-duration:.4s;animation-timing-function:ease-out}}
+.about-portrait figcaption{z-index:4}
+.about-hero-support{z-index:4}
+.about-philosophy>.about-section-label,.about-philosophy-grid,.about-experience-grid,.about-technology-grid,.about-closing h2,.about-closing-logo{position:relative;z-index:3}
+.about-experience-counter{position:relative}
+.about-experience-counter strong{position:relative;z-index:3}
+.about-closing-logo{transition:none}
+.about-page[data-about-engine="webgl"] .about-closing-logo{opacity:0}
+.about-marquee{z-index:auto;background:transparent}
+.about-marquee-track{position:relative;z-index:3}
+.about-marquee-word{will-change:transform}
+.about-marquee-label{display:inline-flex;position:relative;gap:0}
+.about-marquee-glyph{display:inline-block}
+.about-marquee-word i{box-shadow:none;border-color:var(--about-gold)}
+.about-marquee-word.outline{-webkit-text-fill-color:rgba(255,255,255,var(--outline-fill,0))}
+.about-fingerprint{height:340px;margin:32px 0 0;position:relative;pointer-events:none;color:var(--about-gold)}
+.about-fingerprint figcaption{position:absolute;bottom:0;left:0;font-size:8px;letter-spacing:.18em;color:#999}
+.about-fingerprint-fallback{width:100%;height:100%;opacity:.6}
+.about-page[data-about-engine="webgl"] .about-fingerprint-fallback{visibility:hidden}
+.about-pencil{position:absolute;right:0;top:clamp(-140px,-10vh,-70px);width:min(36vw,560px);aspect-ratio:1;margin:0;pointer-events:none}
+.about-pencil-fallback{display:block;width:100%;height:100%}
+.about-page[data-about-engine="webgl"] .about-pencil-fallback{visibility:hidden}
+.about-pencil-source{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre;font-family:'IBM Plex Mono',monospace}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-400.woff2') format('woff2')}
+.about-tech-item{padding:0;color:#fff;font-family:inherit;cursor:pointer;border-radius:0;box-shadow:none;transform:none;transition:border-color .35s,background .35s,--tech-rel .35s;opacity:calc(var(--tech-rel,1) * var(--motion-reveal,1))}
+.about-tech-item:focus-visible{outline:1px solid var(--about-gold);outline-offset:4px}
+.about-tech-item:hover,.about-tech-item:focus-visible,.about-tech-item[aria-pressed="true"]{box-shadow:none;border-color:var(--about-gold);background:rgba(255,185,18,.045)}
+.about-tech-item:hover .technology-logo,.about-tech-item:focus-visible .technology-logo,.about-tech-item[aria-pressed="true"] .technology-logo{filter:sepia(1) saturate(4.5) hue-rotate(358deg) brightness(1.08);transform:scale(1.08)}
+.about-tech-item[data-related="false"]{--tech-rel:.4}
+.about-hero-heading .headline-line{position:relative}
+.about-hero-heading .headline-line:nth-child(1) .heading-line-content{transform:scaleX(calc(1 + var(--line-influence,0)*.012));transform-origin:left}
+.about-hero-heading .headline-line:nth-child(2):after{content:'';position:absolute;left:0;right:5%;bottom:-5%;height:110%;border:1px solid rgba(10,10,10,.17);border-left:0;border-right:0;transform:scaleX(calc(.2 + var(--line-influence,0)*.8));transform-origin:left;opacity:calc(.15 + var(--line-influence,0)*.5);pointer-events:none}
+.about-hero-heading .headline-line:nth-child(3) .character-slot:nth-child(2n){transform:translateY(calc(var(--line-influence,0)*-2px))}
+.about-hero-heading .headline-line:nth-child(3) .character-slot:nth-child(2n + 1){transform:translateY(calc(var(--line-influence,0)*2px))}
+.about-hero-heading .headline-line:nth-child(4) .character-slot{transform:translateY(var(--line-wave,0px));color:var(--about-gold)}
+@media(min-width:601px) and (max-width:1100px){.about-technology-grid{grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);gap:6%}.about-tech-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.about-tech-item{min-width:0}}
+@media(max-width:600px){.about-fingerprint{height:300px;margin-top:24px}.about-technology-grid{gap:42px}.about-animation-engine{opacity:1}.about-pencil{position:relative;top:auto;right:auto;width:100%;grid-row:2;min-width:0}}
+@media(prefers-reduced-motion:reduce){.about-animation-engine canvas{display:block}.about-marquee-word,.about-marquee-glyph{transform:none!important}.about-hero-heading .headline-line:after{display:none}.about-hero-heading .heading-line-content,.about-hero-heading .character-slot{transform:none!important}.about-tech-item{transition:none}}
+/* Phase 9.3: Technology & Tools scroll choreography. Card opacity = related-tools state x scroll reveal (src/motion/scrollChoreography.ts); the icon rises slightly later through the independent translate property, leaving the hover scale on transform untouched. */
+@property --tech-rel{syntax:"<number>";inherits:false;initial-value:1}
+.about-tech-item .technology-logo,.about-tech-item svg{translate:0 calc((1 - var(--motion-detail,1)) * 10px)}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bongz.co.za/sitemap.xml
