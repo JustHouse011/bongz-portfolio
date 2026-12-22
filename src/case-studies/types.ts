@@ -1,4 +1,4 @@
-import type {ComponentType} from 'react';
+import type {ComponentType,ReactNode} from 'react';
 /**
  * Reusable case study model. A study is typed content plus assets; the page, navigation, reading levels
  * and opening scene are shared. To add a project: create src/case-studies/<id>/ and register it.
@@ -93,9 +93,13 @@ export interface CaseStudy{
  id:string;index:string;title:string;headingLines:string[];summary:string;/** Opens the text, above the first chapter. */intro?:string;role:string;platform:string;
  /** Colour of the homepage photograph, so the opening continues from the project card. */
  field:{base:string;light:string};
- opening:{context:string;statement:string;devices:ViewportImage[];disclosure:string;
+ opening:{Experience?:ComponentType<{children?:ReactNode}>;context:string;statement:string;devices:ViewportImage[];disclosure:string;
+  /** The label of the link that skips to the first chapter; "Read the case study" when not given. */
+  action?:string;
   /** A project's own opening stage and its description, in place of the shared devices. */
-  picture?:string;stage?:()=>Promise<typeof import('../components/case-study/createDeviceStage').createDeviceStage>};
+  picture?:string;stage?:()=>Promise<typeof import('../components/case-study/createDeviceStage').createDeviceStage>;
+  /** A project's own choreography of the title, field and caption. Progress stays at 0 with reduced motion or without WebGL, so the title shows. */
+  frame?:(progress:number)=>import('../components/case-study/openingTimeline').OpeningFrame};
  sections:CaseStudySection[];
  /** Pictures, diagrams and walkthroughs shared by every story section. */
  storyData?:StoryData;

@@ -1,0 +1,7 @@
+import {readFile,open} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
+const start=Date.now();while(true){const log=await readFile('artifacts/phase90/browser-tests.log','utf8');if(/\d+ failed/.test(log))throw Error('Regression failures need investigation');if(/89 passed/.test(log))break;if(Date.now()-start>25*60000)throw Error('Regression timeout');await new Promise(r=>setTimeout(r,10000))}
+async function command(args,log){const out=await open(`artifacts/phase90/${log}`,'w');try{execFileSync(process.execPath,args,{stdio:['ignore',out.fd,out.fd]})}finally{await out.close()}}
+console.log('Running interruption and visibility checks');await command(['node_modules/@playwright/test/cli.js','test','tests/navigation-interrupt.spec.ts','--timeout=90000'],'interrupt-tests.log');
+console.log('Running final compiler,lint and unit suite');await command(['node_modules/typescript/bin/tsc','-b'],'typecheck.log');await command(['node_modules/vite/bin/vite.js','build'],'build.log');await command(['node_modules/eslint/bin/eslint.js','.'],'lint.log');await command(['node_modules/vitest/vitest.mjs','run','src'],'unit.log');
+for(const [script,args]of [['profile-phase90',['--after']],['mobile-phase90',[]],['mobile-phase90',['--after']],['cold-phase90',[]],['quick-phase90',[]],['resources-phase90',[]]]){console.log(`Running ${script} ${args.join(' ')}`);execFileSync(process.execPath,[`scripts/${script}.mjs`,...args],{stdio:'inherit'})}
+console.log('Performance evidence complete');

@@ -1,0 +1,6 @@
+// Records the About portrait reveal on every frame inside the page. node scripts/phase1092/reveal-frames.mjs <runs>
+import {chromium} from 'playwright';const b=await chromium.launch();let good=0;const n=+(process.argv[2]??10);
+for(let i=0;i<n;i++){const p=await b.newPage();await p.addInitScript(()=>{window.__r=[];const f=()=>{const c=document.querySelector('.about-animation-engine canvas'),u=c?.__aboutPortrait;const v=u?.uReveal?.value;if(typeof v==='number')window.__r.push([Math.round(performance.now()),v,document.querySelector('.about-page')?.dataset.aboutEngine]);requestAnimationFrame(f)};requestAnimationFrame(f)});
+ await p.goto('http://127.0.0.1:5199/about');await p.waitForFunction(()=>window.__r.at(-1)?.[1]===1,null,{timeout:25000}).catch(()=>{});const r=await p.evaluate(()=>window.__r),mid=r.filter(x=>x[1]>0&&x[1]<1),mono=r.every((x,i)=>!i||x[1]>=r[i-1][1]);
+ const ok=mid.length>0&&mono&&r.at(-1)?.[1]===1;if(ok)good++;console.log(ok?'progressive':'NOT PROGRESSIVE',mid.length,'part-way frames over',mid.length?mid.at(-1)[0]-mid[0][0]:0,'ms; page marked ready',mid.filter(x=>x[2]==='webgl').length?`with ${mid.filter(x=>x[2]==='webgl').length} of them left`:'after the reveal');await p.close()}
+console.log(good,'of',n);await b.close();

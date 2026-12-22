@@ -4,5 +4,5 @@ import {Link} from 'react-router-dom';
 export class AssetBoundary extends Component<{children:ReactNode;fallback?:ReactNode},{failed:boolean}>{
  state={failed:false};
  static getDerivedStateFromError(){return{failed:true}}
- render(){return this.state.failed?this.props.fallback??<main className="not-found" role="alert"><p>This page could not finish loading.</p><Link to="/">Return home</Link></main>:this.props.children}
+ render(){return this.state.failed?this.props.fallback??<main className="not-found" role="alert"><h1 className="type-h2">This page could not finish loading.</h1><Link to="/">Return home</Link></main>:this.props.children}
 }

@@ -1,17 +1,17 @@
-.about-page{--about-gold:#FFB912;--hero-exit:0;background:#050505}
+.about-page{--about-gold:var(--accent-primary);--hero-exit:0;background:#050505}
 .about-animation-engine{position:fixed;inset:0;z-index:2;opacity:1;pointer-events:none}
 .about-animation-engine:before{display:none}
 .about-animation-engine[data-fallback="static"]{background:none}
 .about-animation-engine canvas{display:block;width:100%;height:100%}
 .about-dark-section{z-index:auto;background:transparent}
-.about-hero{z-index:auto;background:#ecece7}
+.about-hero{z-index:auto;background:var(--surface-elevated)}
 .about-hero:after{inset:auto 0 0;width:100%;height:32%;border:0;transform:none;background:linear-gradient(transparent,#050505);opacity:var(--hero-exit);z-index:3}
 .about-hero-copy{z-index:4}
 .about-portrait-mask{z-index:auto}
 /* Phase 9.3.2: the raw photograph (studio backdrop, no matte) is never shown while loading. WebGL reveals the prepared, matted portrait itself. */
 .about-page:not([data-about-engine="fallback"]) .about-portrait picture{opacity:0}
 /* Static fallback (no WebGL): the same subject matte as the shader, multiplied onto the page, faded in once. */
-.about-page[data-about-engine="fallback"] .about-portrait-mask{mix-blend-mode:multiply}
+.about-page[data-about-engine="fallback"] .about-portrait-mask{mix-blend-mode:normal}
 .about-page[data-about-engine="fallback"] .about-portrait:after{display:none}
 .about-page[data-about-engine="fallback"] .about-portrait img{-webkit-mask:url(/images/about/bongz-portrait-matte.png) center bottom/contain no-repeat;mask:url(/images/about/bongz-portrait-matte.png) center bottom/contain no-repeat}
 .about-page[data-about-engine="fallback"] .about-portrait picture{animation:about-portrait-fallback-in .6s cubic-bezier(.22,1,.36,1) both}
@@ -38,9 +38,8 @@
 .about-pencil{position:absolute;right:0;top:clamp(-140px,-10vh,-70px);width:min(36vw,560px);aspect-ratio:1;margin:0;pointer-events:none}
 .about-pencil-fallback{display:block;width:100%;height:100%}
 .about-page[data-about-engine="webgl"] .about-pencil-fallback{visibility:hidden}
-.about-pencil-source{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre;font-family:'IBM Plex Mono',monospace}
-@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-400.woff2') format('woff2')}
-.about-tech-item{padding:0;color:#fff;font-family:inherit;cursor:pointer;border-radius:0;box-shadow:none;transform:none;transition:border-color .35s,background .35s,--tech-rel .35s;opacity:calc(var(--tech-rel,1) * var(--motion-reveal,1))}
+.about-pencil-source{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre;font-family:var(--font-mono)}
+.about-tech-item{padding:0;color:var(--text-primary);font-family:inherit;cursor:pointer;border-radius:0;box-shadow:none;transform:none;transition:border-color var(--motion-hover-long),background var(--motion-hover-long),--tech-rel var(--motion-hover-long);opacity:calc(var(--tech-rel,1) * var(--motion-reveal,1))}
 .about-tech-item:focus-visible{outline:1px solid var(--about-gold);outline-offset:4px}
 .about-tech-item:hover,.about-tech-item:focus-visible,.about-tech-item[aria-pressed="true"]{box-shadow:none;border-color:var(--about-gold);background:rgba(255,185,18,.045)}
 .about-tech-item:hover .technology-logo,.about-tech-item:focus-visible .technology-logo,.about-tech-item[aria-pressed="true"] .technology-logo{filter:sepia(1) saturate(4.5) hue-rotate(358deg) brightness(1.08);transform:scale(1.08)}

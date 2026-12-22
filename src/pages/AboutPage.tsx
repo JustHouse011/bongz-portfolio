@@ -1,3 +1,4 @@
+import {tokens} from '../design-system';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -92,7 +93,7 @@ export function AboutPage() {
           scrollTrigger: { trigger: '.about-philosophy', start: 'top 72%', end: 'bottom 62%', scrub: 1 },
         });
         philosophyWords.forEach((word, index) => {
-          philosophy.to(word, { color: word.classList.contains('highlight') ? '#FFB912' : '#ffffff', duration: .25 }, index * .018);
+          philosophy.to(word, { color: word.classList.contains('highlight') ? tokens.colors['accent-highlight'] : tokens.colors['text-primary'], duration: .25 }, index * .018);
         });
 
         const experience = { value: 0 };

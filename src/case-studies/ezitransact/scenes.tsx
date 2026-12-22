@@ -18,7 +18,7 @@ const size={desktop:[1440,1024.8],signup:[1920,1080]} as const;
 /** Part of a real screen, at its true proportions. */
 function Crop({id,box:[x,y,w,h],from='desktop',alt='',className=''}:{id:string;box:Box;from?:keyof typeof size;alt?:string;className?:string}){
  const [W,H]=size[from];
- return <span className={`ezi-crop ${className}`} style={{aspectRatio:`${w}/${h}`}}><img src={files.picture(id)} alt={alt} loading="lazy" decoding="async" style={{width:`${W/w*100}%`,left:`${-x/w*100}%`,top:`${-y/h*100}%`,height:`${H/h*100}%`}}/></span>;
+ return <span data-client-artifact="screen-crop" className={`ezi-crop ${className}`} style={{aspectRatio:`${w}/${h}`}}><img src={files.picture(id)} alt={alt} loading="lazy" decoding="async" style={{width:`${W/w*100}%`,left:`${-x/w*100}%`,top:`${-y/h*100}%`,height:`${H/h*100}%`}}/></span>;
 }
 
 /** Between chapters, one row of tiles turns over. */
@@ -34,7 +34,7 @@ export function EcosystemScene(){
   <ul>
    <li><Crop id="safe" box={[545,395,285,335]} className="ezi-eco-safe"/><b>eXpress</b><span>Cash, in a smart safe</span></li>
    <li><Crop id="eWelcome" box={[375,360,340,239]}/><b>ePay</b><span>Cards, transfers and vouchers, online</span></li>
-   <li><span className="ezi-eco-tile"><Tile n={1}/></span><b>ePOS</b><span>Cards, at the counter</span></li>
+   <li><span data-client-artifact="brand-artwork" className="ezi-eco-tile"><Tile n={1}/></span><b>ePOS</b><span>Cards, at the counter</span></li>
   </ul>
   <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V20H250V0M150 0V40" pathLength="1"/></svg>
   <p><b>One merchant account</b><span>One sign-up, one menu, one history</span></p>
@@ -98,7 +98,7 @@ const reading:[string,string,Box,Box][]=[
 export function DashboardScene(){
  const ref=useRef<HTMLElement>(null),reduced=useReducedMotion();useSceneProgress(ref,reduced);
  return <figure ref={ref} className="case-scene ezi-dash">
-  <div className="ezi-dash-whole"><img src={files.picture('dash')} width="1440" height="1025" alt="The dashboard: four figures, two charts and recent invoices" loading="lazy" decoding="async"/>
+  <div data-client-artifact="product-reveal" className="ezi-dash-whole"><img src={files.picture('dash')} width="1440" height="1025" alt="The dashboard: four figures, two charts and recent invoices" loading="lazy" decoding="async"/>
    {reading.map(([t,,[x,y,w,h]],i)=><i key={t} aria-hidden="true" style={css({'--i':i,left:`${x/14.4}%`,top:`${y/10.248}%`,width:`${w/14.4}%`,height:`${h/10.248}%`})}/>)}</div>
   <ol>{reading.map(([t,x,,small],i)=><li key={t} style={css({'--i':i})}><b>{t}</b><span>{x}</span><Crop id="dash" box={small}/></li>)}</ol>
   <figcaption>From a glance, to a pattern, to a single record.</figcaption>
@@ -147,7 +147,7 @@ const sizes:[number,number][]=[[16.99,40],[29.94,36],[12.37,32],[20.25,24],[9.21
 export function DriftScene(){
  const ref=useRef<HTMLElement>(null),reduced=useReducedMotion();useSceneProgress(ref,reduced);
  return <figure ref={ref} className="case-scene ezi-drift">
-  <div className="ezi-drift-colours">{families.map((f,i)=><div key={names[i]} style={css({'--n':f.length})}><p>{f.map((c,n)=><i key={c} style={css({background:c,'--k':n})}/>)}</p><b>{names[i]}</b><span>Near-copies gathered into one</span></div>)}</div>
+  <div className="ezi-drift-colours">{families.map((f,i)=><div key={names[i]} style={css({'--n':f.length})}><p data-client-artifact="colour-reference">{f.map((c,n)=><i key={c} style={css({background:c,'--k':n})}/>)}</p><b>{names[i]}</b><span>Near-copies gathered into one</span></div>)}</div>
   <ol aria-label="Eight of the 46 text sizes found, and the eight sizes kept">{sizes.map(([a,b])=><li key={b} style={css({'--a':a,'--b':b})}><b aria-hidden="true">Aa</b><span><del>{a}</del> <ins>{b}</ins></span></li>)}</ol>
   <figcaption>Eight of the 46 text sizes found in the original file, and the eight that replace them in the documented system.</figcaption>
  </figure>;

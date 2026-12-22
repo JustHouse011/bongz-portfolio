@@ -18,8 +18,10 @@ test('five fullscreen sections, correct source image, semantic type and safe CTA
     expect(await image.getAttribute('src')).toBe('/images/hero/eNL Mutual Bank.png');
     await expect(page.locator(project).getByRole('link',{name:'VIEW CASE STUDY'})).toHaveAttribute('href','/work/enl-mutual-bank');
     await expect(page.locator('#project-ezitransact').getByRole('link',{name:'VIEW CASE STUDY'})).toHaveAttribute('href','/work/ezitransact');await expect(page.locator('#project-ezitransact').getByText('Coming soon')).toHaveCount(0);
+    // The CRM study opens in development builds only (Phase 13.6); scripts/phase136/check-build.mjs proves production keeps Coming Soon.
+    await expect(page.locator('#project-qalo-enl-crm').getByRole('link',{name:'VIEW CASE STUDY'})).toHaveAttribute('href','/work/enl-qalo-crm');
     // Projects without a case study keep the approved Coming Soon state.
-    const waiting='#project-qalo-enl-crm',cta=page.locator(waiting).getByRole('button',{name:'VIEW CASE STUDY'});await expect(cta).toHaveAttribute('aria-disabled','true');
+    const waiting='#project-apricity-hr',cta=page.locator(waiting).getByRole('button',{name:'VIEW CASE STUDY'});await expect(cta).toHaveAttribute('aria-disabled','true');
     await cta.focus();await page.keyboard.press('Enter');expect(new URL(page.url()).pathname).toBe('/');
     await expect(page.locator(waiting).getByText('Coming soon',{exact:true})).toBeVisible();
     await expect(page.getByRole('button',{name:'Menu',exact:true})).toBeInViewport();

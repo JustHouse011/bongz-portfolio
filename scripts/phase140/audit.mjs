@@ -1,0 +1,13 @@
+import {readFileSync,readdirSync,statSync,mkdirSync,writeFileSync} from 'node:fs';
+const walk=d=>readdirSync(d).flatMap(n=>{const p=`${d}/${n}`;return statSync(p).isDirectory()?walk(p):[p]});
+const files=walk('src').filter(p=>/\.(css|tsx?|json)$/.test(p)),css=files.filter(p=>p.endsWith('.css'));
+const inventory={},selectors=new Map();
+for(const file of css){const text=readFileSync(file,'utf8');for(const rule of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)){const selector=rule[1].trim(),line=text.slice(0,rule.index).split('\n').length;const declarations=[...rule[2].matchAll(/([\w-]+)\s*:\s*([^;{}]+)(?:;|$)/g)].map(m=>({property:m[1],value:m[2].trim()}));for(const d of declarations)(inventory[d.property]??=[]).push({file,line,selector,value:d.value});const previous=selectors.get(selector)??[];selectors.set(selector,[...previous,{file,line,declarations}])}}
+const app=readFileSync('src/App.tsx','utf8'),registry=readFileSync('src/case-studies/registry.ts','utf8');
+const routes=[...new Set([...app.matchAll(/path="([^"*]+)"/g),...registry.matchAll(/path:'([^']+)'/g)].map(m=>m[1]))];
+const motion=files.filter(p=>/\.(tsx?|json)$/.test(p)).flatMap(file=>readFileSync(file,'utf8').split('\n').flatMap((text,i)=>/duration:|stagger:|ease:|scrub:|ScrollTrigger|gsap\.timeline|useFrame|requestAnimationFrame|Lenis|Framer/.test(text)?[{file,line:i+1,text:text.trim()}]:[]));
+const properties=['font-family','font','font-size','font-weight','line-height','letter-spacing','word-spacing','background','background-color','color','border','border-radius','box-shadow','max-width','width','padding','gap','grid-template-columns','transition','animation'];
+const summary=Object.fromEntries(properties.map(p=>[p,{declarations:(inventory[p]??[]).length,uniqueValues:[...new Set((inventory[p]??[]).map(d=>d.value))]}]));
+const breakpoints=[...new Set(css.flatMap(p=>[...readFileSync(p,'utf8').matchAll(/@media\s*([^{}]+)/g)].map(m=>m[1].trim())))];
+mkdirSync('docs/phase140',{recursive:true});writeFileSync(`docs/phase140/${process.argv[2]??'initial-audit'}.json`,JSON.stringify({baseline:'9c152b4',routes,notFound:'*',navigation:readFileSync('src/config/navigation.ts','utf8'),summary,breakpoints,inventory,duplicateSelectors:[...selectors].filter(([,v])=>v.length>1).map(([selector,locations])=>({selector,locations})),motion,libraries:JSON.parse(readFileSync('package.json','utf8')).dependencies},null,2));
+console.log(JSON.stringify({routes,stylesheets:css.length,styleDeclarations:Object.values(inventory).reduce((n,v)=>n+v.length,0),motionSites:motion.length,breakpoints:breakpoints.length},null,2));

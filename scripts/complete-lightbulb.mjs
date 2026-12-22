@@ -1,0 +1,3 @@
+import {readFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
+const start=Date.now();while(true){const log=await readFile('artifacts/expertise-lightbulb/browser-tests.log','utf8');if(/\d+ failed/.test(log))throw Error('Browser failures require inspection');if(/30 passed/.test(log))break;if(Date.now()-start>15*60000)throw Error('Regression timeout');await new Promise(r=>setTimeout(r,10000))}
+for(const script of ['verify-lightbulb-preservation','capture-lightbulb','publish-lightbulb']){console.log(`Running ${script}`);execFileSync(process.execPath,[`scripts/${script}.mjs`],{stdio:'inherit'})}

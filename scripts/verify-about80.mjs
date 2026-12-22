@@ -1,0 +1,10 @@
+import {readFile,writeFile,stat} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const dir='artifacts/phase80',hash=b=>createHash('sha256').update(b).digest('hex'),before=JSON.parse(await readFile(`${dir}/protected-sources.json`,'utf8')),changed=[];
+for(const [p,h]of Object.entries(before))if(hash(await readFile(p))!==h)changed.push(p);
+if(changed.some(p=>p!=='src/pages/AboutPage.tsx'))throw Error(`Unexpected protected source change: ${changed}`);
+const homepage=JSON.parse(await readFile('artifacts/phase78/checkpoint.json','utf8'));if(hash(await readFile(homepage.path))!==homepage.sha256)throw Error('Approved homepage checkpoint changed');
+const archive='checkpoints/about-me-pre-phase80.zip',entries=execFileSync('tar',['-tf',archive],{encoding:'utf8'}).split(/\r?\n/).filter(Boolean);for(const p of ['src/pages/AboutPage.tsx','public/images/hero/Bongz.jpg','package-lock.json','vite.config.ts'])if(!entries.includes(p))throw Error(`Missing baseline entry ${p}`);
+if(hash(execFileSync('tar',['-xOf',archive,'src/pages/AboutPage.tsx']))!==before['src/pages/AboutPage.tsx'])throw Error('Baseline About page mismatch');
+const report={changedExistingFiles:changed,homepageCheckpointUnchanged:true,homepageCheckpointSha256:homepage.sha256,expertiseAndSharedInfrastructureUnchanged:true,originalPortraitUnchanged:true,preCheckpoint:{path:archive,bytes:(await stat(archive)).size,sha256:hash(await readFile(archive)),entries:entries.length,readable:true},scope:'8.0A and 8.0B only',portraitApproval:'pending',threeJSIntegration:false};await writeFile(`${dir}/source-verification.json`,JSON.stringify(report,null,2));console.log(JSON.stringify(report));

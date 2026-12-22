@@ -23,9 +23,9 @@
 .project-cta-group{display:flex;align-items:center;gap:20px}
 .project-cta{display:inline-flex;align-items:center;gap:16px;position:relative;font-size:10px;font-weight:500;letter-spacing:.15em;line-height:1.4;padding:10px 0;min-height:44px}
 .project-cta-line{display:block;width:46px;height:1px;background:rgba(255,255,255,.65)}
-.project-cta-group a.project-cta::after{content:'';position:absolute;height:1px;bottom:6px;left:62px;right:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--motion-ease-out)}
+.project-cta-group a.project-cta::after{content:'';position:absolute;height:1px;bottom:6px;left:62px;right:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-support) var(--motion-ease-out)}
 .project-cta-group a.project-cta:hover::after,.project-cta-group a.project-cta:focus-visible::after{transform:scaleX(1)}
-.unavailable-cta{cursor:default;color:#fff}
+.unavailable-cta{cursor:default;color:var(--text-primary)}
 .project-coming-soon{font-size:9px;font-weight:300;letter-spacing:.08em;color:rgba(255,255,255,.58)}
 @media(min-width:1800px){.project-content{bottom:9%}}
 @media(max-width:1024px){.project-content{left:7%;right:7%;bottom:8%}.project-heading{font-size:clamp(60px,8.8vw,110px)}.project-label{font-size:10px;margin-bottom:22px}.project-metadata{gap:18px}}

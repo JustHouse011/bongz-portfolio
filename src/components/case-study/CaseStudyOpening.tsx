@@ -26,7 +26,7 @@ export function CaseStudyOpening({study,ready,paused}:{study:CaseStudy;ready:boo
   page.dataset.caseEngine='loading';
   const fallback=()=>{stage?.dispose();stage=null;page.dataset.caseEngine='fallback'};
   const target=()=>reduced||page.dataset.caseEngine==='fallback'?0:Math.max(0,Math.min(1,(scrollY-root.offsetTop)/Math.max(1,root.offsetHeight-innerHeight)));
-  const paint=(p:number)=>{const f=openingFrame(p);root.style.setProperty('--case-title',String(f.title));root.style.setProperty('--case-field',String(f.field));root.style.setProperty('--case-caption',String(f.caption));root.style.setProperty('--case-labels',String(f.dimensions));root.dataset.phase=f.title>.05?'title':'elevation';root.dataset.progress=p.toFixed(3)};
+  const paint=(p:number)=>{const f=(study.opening.frame??openingFrame)(p);root.style.setProperty('--case-title',String(f.title));root.style.setProperty('--case-field',String(f.field));root.style.setProperty('--case-caption',String(f.caption));root.style.setProperty('--case-labels',String(f.dimensions));root.dataset.phase=f.title>.05?'title':'elevation';root.dataset.progress=p.toFixed(3)};
   const tick=()=>{
    if(document.hidden||pausedRef.current&&stage&&last)return;
    const now=performance.now(),dt=Math.min(.05,previous?(now-previous)/1000:.016);previous=now;
@@ -53,7 +53,7 @@ export function CaseStudyOpening({study,ready,paused}:{study:CaseStudy;ready:boo
   <div className="case-opening-stage">
    <div className="case-field" aria-hidden="true"/>
    <div ref={host} className="case-canvas" role="img" aria-label={study.opening.picture??`${study.title} on desktop, tablet and phone`}/>
-   <div className="case-fallback" aria-hidden="true">{study.opening.devices.map(d=><img key={d.kind} data-kind={d.kind} src={d.src} width={d.width} height={d.height} alt=""/>)}</div>
+   <div className="case-fallback" aria-hidden="true">{study.opening.devices.map((d,i)=><img key={i} data-kind={d.kind} src={d.src} width={d.width} height={d.height} alt=""/>)}</div>
    <div className="case-title-block">
     <p className="project-label">{study.index} <span aria-hidden="true">—</span> CASE STUDY</p>
     <AnimatedHeading id="case-title" focusable className="project-heading" options={heading} scopeRef={section} ready paused={paused||!visible}/>
@@ -62,8 +62,8 @@ export function CaseStudyOpening({study,ready,paused}:{study:CaseStudy;ready:boo
     <dl className="case-facts"><div><dt>Role</dt><dd>{study.role}</dd></div><div><dt>Platform</dt><dd>{study.platform}</dd></div><div><dt>Status</dt><dd>{study.opening.disclosure}</dd></div></dl>
    </div>
    <p className="case-elevation-caption">{study.opening.statement}</p>
-   <div className="case-viewport-labels">{study.opening.devices.map(d=><p key={d.kind} className="case-viewport-label">{d.label} <span>{d.width} × {d.height}</span></p>)}</div>
-   <a className="case-skip" href={`#${study.sections[0].id}`} onClick={event=>{event.preventDefault();jump(study.sections[0].id,()=>document.getElementById(`${study.sections[0].id}-title`)?.focus({preventScroll:true}))}}>Read the case study <ArrowDown size={15} aria-hidden="true"/></a>
+   <div className="case-viewport-labels">{study.opening.devices.map((d,i)=><p key={i} className="case-viewport-label">{d.label} <span>{d.width} × {d.height}</span></p>)}</div>
+   <a className="case-skip" href={`#${study.sections[0].id}`} onClick={event=>{event.preventDefault();jump(study.sections[0].id,()=>document.getElementById(`${study.sections[0].id}-title`)?.focus({preventScroll:true}))}}>{study.opening.action??'Read the case study'} <ArrowDown size={15} aria-hidden="true"/></a>
   </div>
  </section>;
 }

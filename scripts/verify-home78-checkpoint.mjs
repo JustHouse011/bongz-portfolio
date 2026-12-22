@@ -1,0 +1,10 @@
+import {readFile,writeFile,stat} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const path=process.argv[2]||'checkpoints/homepage-v1-approved.zip',entries=execFileSync('tar',['-tf',path],{encoding:'utf8',maxBuffer:4000000}).split(/\r?\n/).filter(Boolean);
+const required=['src/App.tsx','src/components/hero/HeroAboutLink.tsx','src/styles/home-final.css','public/images/hero/Bongz.png','public/images/logo/bongz-logo.svg','package.json','package-lock.json','vite.config.ts','tsconfig.json','docs/phase78-homepage-final.md','home7-asset-audit.json','artifacts/phase77/before.json','artifacts/phase78/validation.json'];
+for(const file of required)if(!entries.includes(file))throw Error(`Missing checkpoint entry: ${file}`);
+const packageData=JSON.parse(execFileSync('tar',['-xOf',path,'package.json'],{encoding:'utf8'}));if(packageData.name!=='bongani-portfolio')throw Error('Incorrect checkpoint project');
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+for(const file of ['src/App.tsx','public/images/hero/Bongz.png','package-lock.json'])if(hash(execFileSync('tar',['-xOf',path,file],{maxBuffer:50000000}))!==hash(await readFile(file)))throw Error(`Checkpoint content mismatch: ${file}`);
+const result={path,bytes:(await stat(path)).size,sha256:hash(await readFile(path)),entryCount:entries.length,requiredFiles:required,readable:true,sourcePhotoAndLockfileVerified:true,excludedDependencyAndCacheDirectories:!entries.some(e=>/^(node_modules|dist|test-results|checkpoints)\//.test(e))};await writeFile('artifacts/phase78/checkpoint.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

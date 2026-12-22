@@ -20,7 +20,7 @@ function ExpertiseHeading({text,id,hero=false,root,paused}:{text:readonly string
   const holder=useRef<HTMLDivElement>(null),section=useRef<HTMLElement|null>(null),visible=useInViewport(holder);
   useLayoutEffect(()=>{section.current=holder.current?.closest('section')??root.current;return()=>{section.current=null}},[root]);
   const options=useMemo(()=>({...heroTypography,as:hero?'h1' as const:'h2' as const,text,variant:'static' as const,delay:0,magneticTranslation:5,maxTranslation:{x:3,y:5},maxRotation:1.5,scroll:false}),[text,hero]);
-  return <div ref={holder}><AnimatedHeading options={options} id={id} focusable className={hero?'expertise-headline':'expertise-heading'} scopeRef={section} ready paused={paused||!visible}/></div>;
+  return <div ref={holder}><AnimatedHeading options={options} id={id} focusable className={hero?'expertise-headline':'expertise-heading heading-adaptive'} scopeRef={section} ready paused={paused||!visible}/></div>;
 }
 const heroLines=['BEYOND DESIGN.','BEYOND CODE.','BEYOND LIMITS.'];
 const finaleLines=["I DON'T JUST DESIGN.","I DON'T JUST CODE.",'I CREATE SOLUTIONS.'];

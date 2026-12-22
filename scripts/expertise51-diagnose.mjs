@@ -1,0 +1,4 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:502,height:568}});await p.goto('http://127.0.0.1:5173/expertise');await p.waitForTimeout(3500);await p.evaluate(()=>window.scrollTo(0,509));await p.waitForTimeout(800);
+console.log(await p.locator('.expertise-canvas canvas').evaluate(c=>({metrics:c.__expertiseMetrics,extremes:c.__expertiseTracks.map(paths=>paths.filter(Boolean).map(p=>({id:p.id,min:Math.min(...p.points),max:Math.max(...p.points),pivot:p.pivot})).filter(p=>p.min < -1.4 || p.max>1.4 || p.pivot?.some(v=>Math.abs(v)>1.4))),badAttributes:Object.fromEntries(['aFromStart','aFromEnd','aToStart','aToEnd','aPivot'].map(n=>{const a=c.__expertiseGeometry.getAttribute(n).array;return[n,{min:Math.min(...a),max:Math.max(...a)}]}))})));
+await p.screenshot({path:'expertise51-mobile-mid-debug.png'});await b.close();

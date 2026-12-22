@@ -34,7 +34,7 @@ test('eZiTransact adds a reversible third scene with safe coverage and working n
   expect(await heading.evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Inter');
   expect(await page.locator(`${ezi} img`).evaluate((el:HTMLImageElement)=>el.currentSrc)).toContain('/images/hero/ezitransact-');
   await expect(page.locator(`${ezi} .scroll-indicator`)).toHaveCount(1);
-  await page.locator(ezi).getByRole('link',{name:'Scroll to Qalo & eNL CRM'}).click();
+  await page.locator(ezi).getByRole('link',{name:'Scroll to eNL × Qalo CRM'}).click();
   await expect.poll(()=>page.evaluate(()=>Math.round(scrollY))).toBe(2700);await page.waitForTimeout(1000);
   await expect(page.locator(`${crm} h2`)).toBeFocused();
   const crmState=await geometry(page);
@@ -42,15 +42,16 @@ test('eZiTransact adds a reversible third scene with safe coverage and working n
   expect(crmState[2].opacity).toBeCloseTo(1,1);
   await expect(page.locator(`${crm} .scroll-indicator`)).toHaveCount(1);
   await expect(page.locator(ezi).getByRole('link',{name:'VIEW CASE STUDY'})).toHaveAttribute('href','/work/ezitransact');
-  await expect(page.locator(crm).getByRole('button',{name:'VIEW CASE STUDY'})).toHaveAttribute('aria-disabled','true');
+  // Development builds open the CRM study (Phase 13.6); production keeps Coming Soon, checked by scripts/phase136/check-build.mjs.
+  await expect(page.locator(crm).getByRole('link',{name:'VIEW CASE STUDY'})).toHaveAttribute('href','/work/enl-qalo-crm');
   await expect(page.locator(crm).getByText('Enterprise CRM / UX/UI / Frontend Engineering')).toBeVisible();
   expect(await page.locator(`${crm} img`).evaluate((el:HTMLImageElement)=>el.currentSrc)).toContain('/images/hero/crm-');
-  await page.locator(crm).getByRole('button',{name:'VIEW CASE STUDY'}).focus();await page.keyboard.press('Enter');expect(new URL(page.url()).pathname).toBe('/');
+  // (The Coming Soon keyboard check is made on Apricity HR in projects.spec.ts.)
   await page.screenshot({path:'qalo-enl-crm-desktop-preview.png'});
   await expect(page.locator(`${crm} .heading-anchor`)).toHaveAttribute('data-entrance-complete','true');
   expect(await page.locator(`${crm} h2`).evaluate(el=>getComputedStyle(el).fontWeight)).toBe('900');
   expect(await page.locator(`${crm} h2`).evaluate(el=>getComputedStyle(el).fontFamily)).toContain('Inter');
-  await expect(page.locator(`${crm} h2`)).toHaveAccessibleName('Qalo & eNL CRM.');
+  await expect(page.locator(`${crm} h2`)).toHaveAccessibleName('eNL × Qalo CRM.');
   await page.locator(crm).getByRole('link',{name:'Scroll to Apricity HR'}).click();
   await page.waitForTimeout(3000);
   await expect(page.locator(`${apri} h2`)).toBeFocused();
@@ -84,7 +85,7 @@ test('mobile eZiTransact retains independent scroll movement with a touch pointe
   await page.getByRole('link',{name:'Scroll to eZiTransact',exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>Math.round(scrollY))).toBe(1688);await page.waitForTimeout(1000);
   await settle(page,1688);
-  await page.getByRole('link',{name:'Scroll to Qalo & eNL CRM',exact:true}).click();
+  await page.getByRole('link',{name:'Scroll to eNL × Qalo CRM',exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>Math.round(scrollY))).toBe(2532);await page.waitForTimeout(1000);
   await settle(page,2532);const crmBefore=(await geometry(page))[3];
   await page.getByRole('link',{name:'Scroll to Apricity HR',exact:true}).click();

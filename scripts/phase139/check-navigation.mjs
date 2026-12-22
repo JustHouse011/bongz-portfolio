@@ -1,0 +1,33 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+await page.addInitScript(()=>sessionStorage.setItem('bongani-intro-seen','1'));
+const url='http://127.0.0.1:5173/work/enl-qalo-crm?fallback=1';
+await page.goto(url,{waitUntil:'networkidle'});
+assert.equal(await page.locator('main').count(),1);assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.header').count(),1);
+assert.equal(await page.locator('.case-section').count(),12);assert.equal(await page.locator('.case-opening').count(),0);
+for(const id of ['pitch','product','challenge','ownership','architecture','decisions','operations','visual-language','engineering','outcomes','experience','reflection']){
+ await page.locator(`#${id}`).evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-70));
+ await page.waitForTimeout(200);
+ const light=['pitch','challenge','ownership','architecture','decisions','operations','visual-language','engineering','outcomes','experience'].includes(id);
+ const tone=await page.locator(`#${id}`).getAttribute('data-tone');
+ const color=await page.locator('.menu-trigger').evaluate(e=>getComputedStyle(e).color);
+ if(['warm','grey','white','enl','paper'].includes(tone))assert.notEqual(color,'rgb(255, 255, 255)',id);else assert.equal(color,'rgb(255, 255, 255)',`${id} ${tone}`);
+ void light;
+}
+await page.locator('.case-nav a[href="#outcomes"]').click();
+await page.waitForFunction(()=>Math.abs(document.querySelector('#outcomes').getBoundingClientRect().top-110)<80);
+await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('.case-section').count(),12);
+await page.locator('#architecture').evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-110));await page.waitForTimeout(250);
+ const savedScroll=await page.evaluate(()=>scrollY);assert.ok(savedScroll>1000,'Exercise a real reading position');
+ await page.getByRole('button',{name:'Menu',exact:true}).click();await page.getByRole('link',{name:'About Me',exact:true}).click();
+await page.waitForURL('**/about');await page.waitForFunction(()=>document.documentElement.dataset.creativeEngine==='idle');
+assert.equal(await page.locator('.duality-polish').count(),0);assert.equal(await page.locator('.duality-webgl canvas').count(),0);
+await page.goBack();await page.waitForFunction(()=>document.documentElement.dataset.creativeEngine==='idle');assert.equal(await page.locator('.case-section').count(),12);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-savedScroll)<=3,'Reading position must be restored on Back');
+await page.goForward();await page.waitForFunction(()=>document.documentElement.dataset.creativeEngine==='idle');assert.equal(await page.locator('.duality-polish').count(),0);
+await page.goBack();await page.waitForFunction(()=>document.documentElement.dataset.creativeEngine==='idle');assert.equal(await page.locator('main').count(),1);
+assert.deepEqual(errors,[]);
+await browser.close();writeFileSync('docs/phase139/navigation.json',JSON.stringify({singleMainHeaderAndHeading:true,allTwelveChapters:true,chapterHeaderContrast:true,chapterJump:true,refresh:true,sharedMenuTransition:true,historyBackForward:true,readingPositionRestored:true,savedReadingPosition:savedScroll,unmount:true,errors},null,2));
+console.log('Integrated shell, chapter tones/jump, refresh, menu transition and browser history passed.');

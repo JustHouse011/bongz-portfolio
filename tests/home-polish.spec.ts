@@ -15,7 +15,7 @@ test('settled typography is idle, hover owns its inner layer, and scheduler disp
  await open(page);const root=page.locator('.home-exhibition');const writes=()=>root.evaluate(e=>(e as HTMLElement&{__editorialMetrics:{writes:number}}).__editorialMetrics.writes);
  await page.waitForTimeout(400);const before=await writes();await page.waitForTimeout(700);expect(await writes()).toBe(before);
  const char=page.locator('#home .interactive-character').first(),b=(await char.boundingBox())!;await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.waitForTimeout(350);
- expect(await char.evaluate(e=>getComputedStyle(e).color)).not.toBe('rgb(255, 255, 255)');expect((await groups(page))[0].y).toBe(0);
+ expect(await char.evaluate(e=>getComputedStyle(e).color)).not.toBe('rgb(237, 234, 228)');expect((await groups(page))[0].y).toBe(0);
  await page.evaluate(()=>{history.pushState({},'','/missing');dispatchEvent(new PopStateEvent('popstate'))});await expect(page.getByText('Page not found',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>(window as unknown as {__homeScheduler:{clients:number}}).__homeScheduler.clients)).toBe(0);
 });

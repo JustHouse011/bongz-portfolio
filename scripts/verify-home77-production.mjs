@@ -1,0 +1,4 @@
+import {chromium} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const browser=await chromium.launch(),page=await browser.newPage({reducedMotion:'reduce'}),report={errors:[],routes:[]};page.on('pageerror',e=>report.errors.push(e.message));
+try{for(const route of ['/','/about','/expertise','/cinematic-lab','/cinematic-studio']){await page.goto(`http://127.0.0.1:4173${route}`);await page.waitForTimeout(1200);const missing=await page.getByText('Page not found',{exact:true}).count();report.routes.push({route,missing:!!missing,headings:await page.locator('h1').allTextContents()});if(!!missing!==route.startsWith('/cinematic-'))throw Error(`Unexpected production route: ${route}`)}if(report.errors.length)throw Error(report.errors.join('\n'));await writeFile('artifacts/phase77/production-review.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));}finally{await browser.close()}

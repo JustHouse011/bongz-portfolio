@@ -1,0 +1,12 @@
+import {readFile,writeFile,readdir,stat} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const path='checkpoints/about-me-phase81-review.zip',hash=b=>createHash('sha256').update(b).digest('hex');
+const files=['src','public','scripts','tests','docs','index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','eslint.config.js','playwright.config.ts','README.md','.gitignore','home7-asset-audit.json','artifacts/phase77/before.json','artifacts/phase80/approval.json'];
+for(const directory of ['artifacts/phase81','artifacts/phase81/before','artifacts/phase81/after','artifacts/phase81/probe'])for(const name of await readdir(directory))if(/\.(json|html|png|log)$/.test(name)&&name!=='checkpoint.json')files.push(`${directory}/${name}`);
+try{await stat(path);throw Error('Review checkpoint already exists; preserve it')}catch(e){if(e.code!=='ENOENT')throw e}
+execFileSync('tar',['-a','-cf',path,...files],{maxBuffer:5e6});const entries=execFileSync('tar',['-tf',path],{encoding:'utf8',maxBuffer:5e6}).split(/\r?\n/).filter(Boolean);execFileSync('tar',['-xOf',path],{stdio:'ignore'});
+const required=['src/pages/AboutPage.tsx','src/components/about/GoldenThreadDirector.ts','src/components/about/GoldenThread.ts','public/images/about/bongz-line-portrait.svg','public/images/logo/bongz-logo.svg','public/images/hero/Bongz.jpg','public/images/hero/Bongz.png','package-lock.json','vite.config.ts','docs/phase81-golden-thread-choreography.md','home7-asset-audit.json','artifacts/phase77/before.json'];
+for(const name of required){if(!entries.includes(name))throw Error(`Missing ${name}`);if(hash(execFileSync('tar',['-xOf',path,name],{maxBuffer:5e7}))!==hash(await readFile(name)))throw Error(`Byte mismatch ${name}`)}
+if(entries.some(e=>/^(node_modules|dist|checkpoints|test-results)\//.test(e)||/(^|\/)\.env(?:\.|$)/.test(e)))throw Error('Unexpected dependency/cache/credential entry');
+const report={path,bytes:(await stat(path)).size,sha256:hash(await readFile(path)),entryCount:entries.length,allMembersReadSuccessfully:true,requiredFilesByteVerified:true,required,creativeStatus:'Phase 8.0 compositions owner-approved; Phase 8.1 choreography presented for review',videoExclusion:'Six transition recordings and forward/reverse walkthroughs remain in artifacts/phase81/after outside the source archive'};await writeFile('artifacts/phase81/checkpoint.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

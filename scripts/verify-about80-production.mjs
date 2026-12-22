@@ -1,0 +1,7 @@
+import {chromium} from '@playwright/test';
+import {writeFile} from 'node:fs/promises';
+const browser=await chromium.launch(),page=await browser.newPage({reducedMotion:'reduce'}),report={errors:[],routes:[],about:null};page.on('pageerror',e=>report.errors.push(e.message));
+try{for(const path of ['/about','/','/expertise','/cinematic-lab','/cinematic-studio']){
+ await page.goto(`http://127.0.0.1:4173${path}`);await page.waitForTimeout(1200);const missing=!!await page.getByText('Page not found',{exact:true}).count();if(missing!==path.startsWith('/cinematic-'))throw Error('Unexpected production route');report.routes.push({path,missing});
+ if(path==='/about'){await page.getByRole('heading',{name:'Beyond Design. Beyond Code.',exact:true}).waitFor();report.about={paragraphs:await page.locator('.about-bio>p:not(.about-section-label)').count(),tools:await page.locator('.about-tech-item').count(),fingerprint:await page.locator('.about-fingerprint').count(),integratedPortraitImages:await page.locator('.about-page img[src*="bongz-line-portrait"]').count()};if(report.about.paragraphs!==3||report.about.tools!==10||report.about.fingerprint!==1||report.about.integratedPortraitImages)throw Error('About approval gate or content failed');}
+ }if(report.errors.length)throw Error(report.errors.join('\n'));await writeFile('artifacts/phase80/production-review.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));}finally{await browser.close()}

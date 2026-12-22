@@ -1,3 +1,4 @@
+import {motionFoundation} from '../design-system';
 import {availableCaseStudies} from '../case-studies/registry';
 
 export interface TransitionRouteConfig {
@@ -15,4 +16,4 @@ export const getTransitionRouteTitle = (pathname: string) =>
   transitionRoutes[pathname]?.title ?? pathname.replace(/^\//, '').replace(/[-_]/g, ' ').toUpperCase() + '.';
 
 export const transitionDuration = (mobile: boolean, reduced: boolean) =>
-  reduced ? .38 : mobile ? 1.65 : 2.2;
+  reduced ? motionFoundation['transition-reduced'] : mobile ? motionFoundation['transition-mobile'] : motionFoundation['transition-desktop'];

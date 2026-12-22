@@ -90,7 +90,7 @@ export function Story({blocks,data,internal}:{blocks:StoryBlock[];data:StoryData
   case 'stats':return <><div className="story-stats" data-many={b.items.length>4||undefined}>{b.items.map(i=><div key={i.l}><b>{i.v}</b><span>{i.l}</span></div>)}</div>{b.note&&<p className="story-note">{b.note}</p>}</>;
   case 'cards':return <div className="story-cards">{b.items!.map(i=><div key={i.t}><h4>{i.t}</h4><p>{i.x}</p></div>)}</div>;
   case 'story':return <dl className="story-five">{b.rows!.map(r=><div key={r.t}><dt>{r.t}</dt><dd>{rich(r.x)}</dd></div>)}</dl>;
-  case 'table':return <div className="story-table" role="region" aria-label={b.head.join(', ')} tabIndex={0}><table><thead><tr>{b.head.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.rows.map(r=><tr key={r[0]}>{r.map((x,i)=><td key={i} data-h={b.head[i]}>{x}</td>)}</tr>)}</tbody></table></div>;
+  case 'table':return <div className="story-table" role="region" aria-label={b.head.join(', ')} tabIndex={0}><table><thead><tr>{b.head.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.rows.map((r,k)=><tr key={k}>{r.map((x,i)=><td key={i} data-h={b.head[i]}>{x}</td>)}</tr>)}</tbody></table></div>;
   case 'exp':return <div className="story-exp" id={`experience-${b.n}`}><i aria-hidden="true">{+b.n}</i><h3>{b.title}</h3><p>{b.line}</p></div>;
   case 'decision':return <section className="story-dec"><h3><i>Decision {+b.n}</i>{b.title}</h3><dl>{b.rows.map(r=><div key={r.t}><dt>{r.t}</dt><dd>{rich(r.x)}</dd></div>)}</dl>{block(b.visual)}</section>;
   case 'finding':return <section className="story-finding"><h3>{b.title}</h3><div>{b.text.map(t=><p key={t}>{t}</p>)}<p className="story-next"><b>Next step</b>{b.next}</p></div></section>;

@@ -73,7 +73,7 @@ for (const size of sizes) {
     await expect(page.locator('.about-closing h2')).toHaveAccessibleName(slogan);
     const result = await page.evaluate(inspect);
     expect(result.text).toEqual(['Designer by instinct.', 'Engineer by discipline.', 'Nerd by nature.']);
-    expect(result.lead).toBe('rgb(255, 255, 255)');
+    expect(result.lead).toBe('rgb(237, 234, 228)');
     expect(result.accent).toBe('rgb(255, 185, 18)');
     expect(result.weight).toBe('900');
     expect(parseFloat(result.letterSpacing) || 0).toBe(0);

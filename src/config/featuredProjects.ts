@@ -46,14 +46,16 @@ export const featuredProjects: FeaturedProject[] = [{
   ctaLabel: 'VIEW CASE STUDY', textColour: '#ffffff', overlayOpacity: .35,
   mobileOverlayOpacity: .45, parallaxIntensity: 1,
 }, {
-  id: 'qalo-enl-crm', index: '03', title: 'Qalo & eNL CRM',
-  headingLines: ['Qalo & eNL CRM.'], category: 'Enterprise CRM / UX/UI / Frontend Engineering',
+  // Phase 13.6: the approved identity. The id stays, so the card's place, effects and styles are unchanged.
+  // Development builds open the study; a production build keeps Coming Soon until publication is approved (Phase 13.8).
+  id: 'qalo-enl-crm', index: '03', title: 'eNL × Qalo CRM',
+  headingLines: ['eNL × Qalo CRM.'], category: 'Enterprise CRM / UX/UI / Frontend Engineering',
   backgroundImage: '/images/hero/crm.png',
   backgroundSrcSet: [768,1280,1920,2560,3200,3800].map(width=>`/images/hero/crm-${width}.webp ${width}w`).join(', '),
   backgroundSizes: 'max(calc(106vw + 81px), calc(216.2svh + 121px))',
-  backgroundAlt: 'Qalo and eNL CRM dashboard presentation against the original dark cinematic background',
+  backgroundAlt: 'eNL × Qalo CRM dashboard presentation against the original dark cinematic background',
   backgroundPosition: '64% center', mobileBackgroundPosition: '72% center',
-  caseStudyPath: '/work/qalo-enl-crm', caseStudyAvailable: false,
+  caseStudyPath: '/work/enl-qalo-crm', caseStudyAvailable: isCaseStudyAvailable('/work/enl-qalo-crm'),
   ctaLabel: 'VIEW CASE STUDY', textColour: '#ffffff', overlayOpacity: .38,
   mobileOverlayOpacity: .48, parallaxIntensity: 1,
 }, {

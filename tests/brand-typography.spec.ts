@@ -54,7 +54,7 @@ for (const size of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, {
     expect(result.text).toEqual(slogan);
     expect(result.overflow).toBe(false);
     expect(result.rowsPerSentence).toEqual(size.width <= 600 ? [2, 2, 2] : [1, 1, 1]);
-    expect(result.firstColor).toBe('rgb(255, 255, 255)');
+    expect(result.firstColor).toBe('rgb(237, 234, 228)');
     expect(result.thirdColor).toBe('rgb(255, 185, 18)');
     expect(result.weight).toBe('900');
     const spaces = await page.evaluate(spaceWidths, '.engine-slogan-char');

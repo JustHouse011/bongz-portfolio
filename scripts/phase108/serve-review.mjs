@@ -1,0 +1,5 @@
+/** Local preview of the Phase 10.8 review. This computer only, and only the review folder. node scripts/phase108/serve-review.mjs */
+import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'../../docs/phase108-enl-review'),port=+(process.argv[2]??5208);
+const type={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json'};
+http.createServer(async(q,r)=>{try{const p=decodeURIComponent(new URL(q.url,'http://x').pathname),f=path.join(root,p==='/'?'index.html':p);if(!f.startsWith(root+path.sep))throw 0;const b=await fs.readFile(f);r.writeHead(200,{'content-type':type[path.extname(f)]??'application/octet-stream','cache-control':'no-cache'}).end(b)}catch{r.writeHead(404,{'content-type':'text/plain'}).end('Not found')}}).listen(port,'127.0.0.1',()=>console.log(`http://127.0.0.1:${port}/`));

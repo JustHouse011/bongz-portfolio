@@ -1,0 +1,5 @@
+import {writeFile} from 'node:fs/promises';
+const corners=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]],paths=new Set();
+const project=([x,y,z])=>[300+(x-z)*118,290-y*130+(x+z)*49];
+for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)for(const [a,b]of edges){const p=corners[a].map((v,i)=>[x,y,z][i]*.56+v*.28),q=corners[b].map((v,i)=>[x,y,z][i]*.56+v*.28),points=[project(p),project(q)];paths.add(`M${points[0].map(v=>v.toFixed(2)).join(' ')}L${points[1].map(v=>v.toFixed(2)).join(' ')}`)}
+await writeFile('public/images/about/thought-architecture.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none" stroke="#FFB912" stroke-width="1" stroke-linecap="round"><title>Procedural three by three by three architectural lattice</title>${[...paths].map(d=>`<path d="${d}"/>`).join('')}<path opacity=".5" d="M80 465L300 560L520 465M80 455V475M300 550V570M520 455V475"/></svg>`);

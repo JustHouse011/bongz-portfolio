@@ -1,0 +1,6 @@
+import {chromium} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+const dir='artifacts/phase81/probe';await mkdir(dir,{recursive:true});const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:900}}),report={errors:[],states:[]};page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())});
+try{await page.goto('http://127.0.0.1:5173/about');await page.waitForFunction(()=>document.querySelector('.about-page')?.dataset.aboutEngine!=='loading');console.log(await page.locator('.about-page').getAttribute('data-about-engine'));
+ const windows=await page.locator('.about-animation-engine canvas').evaluate(c=>c.__aboutLayout.windows);
+ for(const i of [0,1,2,3,4,5])for(const p of i>=4?[.25,.5,.75,1]:[.5]){await page.evaluate(y=>scrollTo(0,y),windows[i].start+(windows[i].end-windows[i].start)*p);await page.waitForTimeout(350);await page.screenshot({path:`${dir}/${i}-${p}.png`});report.states.push({i,p,metrics:await page.locator('.about-animation-engine canvas').evaluate(c=>c.__aboutMetrics)})}await writeFile(`${dir}/review.json`,JSON.stringify(report,null,2));console.log(JSON.stringify({errors:report.errors,frames:report.states.length}));}finally{await browser.close()}

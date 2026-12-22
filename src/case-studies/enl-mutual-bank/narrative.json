@@ -1,3 +1,505 @@
 {
- "disciplines": "Digital Banking · Frontend Engineering · UX/UI · Design Systems"
+ "title": "eNL Mutual Bank",
+ "summary": "Engineering simplicity within financial complexity.",
+ "disciplines": "Digital Banking · Frontend Engineering · UX/UI · Design Systems",
+ "intro": "Creating a unified digital banking experience that balances customer needs, financial complexity and scalable frontend architecture.",
+ "chapters": [
+  {
+   "number": 1,
+   "label": "Context",
+   "title": "Establishing a digital foundation for modern banking.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Digital banking has fundamentally changed the relationship between financial institutions and their customers. Customers expect immediate access to financial services, greater autonomy and the ability to manage their finances across multiple devices."
+    },
+    {
+     "kind": "p",
+     "text": "For eNL Mutual Bank, the customer-facing banking portal represents a digital foundation for delivering these services within a unified environment."
+    },
+    {
+     "kind": "p",
+     "text": "The platform needed to accommodate individual and business customers, each with different financial needs, account structures and onboarding requirements."
+    },
+    {
+     "kind": "p",
+     "text": "The challenge extended beyond digitising banking services. It involved translating complex financial processes into a coherent customer experience while accommodating the operational and regulatory considerations inherent to banking."
+    },
+    {
+     "kind": "question",
+     "lead": "The central question",
+     "text": "How might we make complex banking processes more understandable and accessible without compromising the controls, accuracy and structure that financial services require?"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "label": "Understanding the problem",
+   "title": "Complexity was not something we could simply remove.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Financial products operate within a fundamentally different environment from conventional consumer applications."
+    },
+    {
+     "kind": "p",
+     "text": "Customer identification, business ownership declarations, transaction confirmations and financial information requirements introduce necessary complexity."
+    },
+    {
+     "kind": "p",
+     "text": "Removing these requirements in pursuit of a shorter journey would not necessarily result in a better product."
+    },
+    {
+     "kind": "p",
+     "text": "The opportunity was to distinguish between necessary financial complexity and unnecessary interface complexity."
+    },
+    {
+     "kind": "p",
+     "text": "Three interconnected challenges informed the approach."
+    },
+    {
+     "kind": "h3",
+     "text": "Customer complexity"
+    },
+    {
+     "kind": "p",
+     "text": "Individual and business customers require different account origination journeys. Business applications introduce additional requirements involving directors, authorised representatives and ownership structures."
+    },
+    {
+     "kind": "h3",
+     "text": "Product complexity"
+    },
+    {
+     "kind": "p",
+     "text": "Account origination, account management, payments and other financial services must coexist within a single environment without creating fragmented customer experiences."
+    },
+    {
+     "kind": "h3",
+     "text": "Technical complexity"
+    },
+    {
+     "kind": "p",
+     "text": "The frontend must accommodate conditional journeys, reusable interaction patterns and responsive behaviour while remaining extensible as the bank introduces additional capabilities."
+    },
+    {
+     "kind": "break"
+    },
+    {
+     "kind": "p",
+     "text": "These challenges required a system-level approach rather than a screen-by-screen solution."
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "label": "My role and ownership",
+   "title": "Operating at the intersection of design and engineering.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "My primary role was frontend engineering, supported by my professional background in UX/UI design and design systems."
+    },
+    {
+     "kind": "p",
+     "text": "My contribution extended beyond implementing visual interfaces. It required interpreting product requirements, understanding customer journeys and considering how interface decisions would affect the consistency and maintainability of the platform."
+    },
+    {
+     "kind": "p",
+     "text": "My area of ownership included the customer-facing frontend, covering account applications, payments, transfers, the banking dashboard, shared navigation and responsive behaviour."
+    },
+    {
+     "kind": "p",
+     "text": "I approached the implementation from three interconnected perspectives:"
+    },
+    {
+     "kind": "h3",
+     "text": "Customer experience"
+    },
+    {
+     "kind": "p",
+     "text": "Ensuring that complex financial requirements were presented through understandable and consistent interactions."
+    },
+    {
+     "kind": "h3",
+     "text": "Product architecture"
+    },
+    {
+     "kind": "p",
+     "text": "Considering how different banking capabilities relate to one another within a unified customer experience."
+    },
+    {
+     "kind": "h3",
+     "text": "Frontend engineering"
+    },
+    {
+     "kind": "p",
+     "text": "Translating these requirements into functional interfaces supported by reusable components and shared application structures."
+    },
+    {
+     "kind": "break"
+    },
+    {
+     "kind": "p",
+     "text": "This multidisciplinary perspective allowed me to consider not only how the product should look, but how it should behave, evolve and support future development."
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "label": "Product strategy",
+   "title": "Designing an ecosystem rather than a collection of features.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "One of the central considerations was how customers would transition between becoming a customer and managing their ongoing financial relationship with the bank."
+    },
+    {
+     "kind": "p",
+     "text": "Account origination is an information-intensive process. Everyday banking, by contrast, requires immediate access to financial information and frequently performed actions."
+    },
+    {
+     "kind": "p",
+     "text": "Treating these experiences identically would introduce unnecessary friction."
+    },
+    {
+     "kind": "p",
+     "text": "The product architecture therefore accommodates three distinct customer needs:"
+    },
+    {
+     "kind": "list",
+     "items": [
+      {
+       "text": "Becoming a customer."
+      },
+      {
+       "text": "Managing financial products."
+      },
+      {
+       "text": "Performing financial transactions."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Each serves a different purpose but operates within a consistent product language."
+    },
+    {
+     "kind": "p",
+     "text": "This establishes a balance between specialised customer journeys and a recognisable banking experience."
+    },
+    {
+     "kind": "p",
+     "text": "The strategic objective was to avoid creating isolated interfaces that customers would need to relearn whenever they accessed a different financial service."
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Product decisions and trade-offs",
+   "blocks": [
+    {
+     "kind": "h3",
+     "text": "Decision 01 — Structure complexity rather than conceal it."
+    },
+    {
+     "kind": "p",
+     "text": "Personal and business account applications have different information requirements."
+    },
+    {
+     "kind": "p",
+     "text": "A single universal application journey could simplify implementation, but it would risk exposing customers to irrelevant information and unnecessary steps."
+    },
+    {
+     "kind": "p",
+     "text": "Conversely, developing entirely independent experiences could introduce inconsistencies and increase maintenance requirements."
+    },
+    {
+     "kind": "p",
+     "text": "The implemented approach accommodates customer-specific application journeys while retaining shared interaction conventions."
+    },
+    {
+     "kind": "p",
+     "text": "Information is progressively introduced according to the requirements of each application."
+    },
+    {
+     "kind": "p",
+     "text": "This balances the need for specialised financial journeys with the benefits of a consistent interface architecture."
+    },
+    {
+     "kind": "p",
+     "text": "The objective was not to make every application equally short, but to make each application understandable within its own context."
+    },
+    {
+     "kind": "h3",
+     "text": "Decision 02 — Prioritise transaction confidence over interaction speed."
+    },
+    {
+     "kind": "p",
+     "text": "Reducing the number of interactions is often considered an indicator of improved usability."
+    },
+    {
+     "kind": "p",
+     "text": "In transactional banking, however, speed cannot be the only measure of success."
+    },
+    {
+     "kind": "p",
+     "text": "Customers need sufficient opportunity to review the amount, source account, destination account and transaction reference before committing to a financial action."
+    },
+    {
+     "kind": "p",
+     "text": "The transfer experience therefore retains a confirmation stage rather than prioritising immediate submission."
+    },
+    {
+     "kind": "p",
+     "text": "This introduces an additional interaction but creates a deliberate opportunity to identify potential errors."
+    },
+    {
+     "kind": "p",
+     "text": "The trade-off reflects a broader product principle: efficiency should not come at the expense of customer confidence or financial accuracy."
+    },
+    {
+     "kind": "h3",
+     "text": "Decision 03 — Establish consistency through shared architecture."
+    },
+    {
+     "kind": "p",
+     "text": "As banking platforms expand, independently developed services can introduce different navigation structures, visual conventions and interaction behaviours."
+    },
+    {
+     "kind": "p",
+     "text": "Although this approach may offer greater flexibility within individual modules, it can create fragmentation across the wider customer experience."
+    },
+    {
+     "kind": "p",
+     "text": "The portal uses a shared application structure across its banking services."
+    },
+    {
+     "kind": "p",
+     "text": "Navigation, page hierarchy and recurring interface patterns provide continuity as customers move between different financial activities."
+    },
+    {
+     "kind": "p",
+     "text": "From an engineering perspective, shared structures also establish a foundation for reducing duplication and supporting future product expansion."
+    },
+    {
+     "kind": "h3",
+     "text": "Decision 04 — Balance information density with accessibility across devices."
+    },
+    {
+     "kind": "p",
+     "text": "Banking interfaces frequently contain large volumes of financial information."
+    },
+    {
+     "kind": "p",
+     "text": "A desktop-first experience offers greater space for displaying account information, navigation and transactional activity. However, directly reproducing that information density on smaller screens can undermine usability."
+    },
+    {
+     "kind": "p",
+     "text": "The responsive implementation adapts the presentation of information and navigation according to the available screen space."
+    },
+    {
+     "kind": "p",
+     "text": "The objective was to maintain continuity across devices without requiring identical layouts."
+    },
+    {
+     "kind": "p",
+     "text": "This balances visual consistency with the practical requirements of different interaction contexts."
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "label": "Designing for scale",
+   "title": "Establishing a shared interface language.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "A financial platform must be capable of evolving beyond its initial feature set."
+    },
+    {
+     "kind": "p",
+     "text": "As additional financial products and services are introduced, inconsistencies can emerge when each feature is approached as an independent design and engineering exercise."
+    },
+    {
+     "kind": "p",
+     "text": "The interface architecture establishes recurring patterns across forms, navigation, account cards, transactional interfaces and confirmation states."
+    },
+    {
+     "kind": "p",
+     "text": "These patterns provide a foundation for consistency across the product while supporting reusable frontend implementation."
+    },
+    {
+     "kind": "p",
+     "text": "The design system was subsequently reconstructed in Figma from the implemented frontend, creating a documented visual reference for the existing product."
+    },
+    {
+     "kind": "p",
+     "text": "This reverse-engineering approach helps establish visibility into the relationship between the working application and its design foundations."
+    },
+    {
+     "kind": "p",
+     "text": "It also creates opportunities for identifying inconsistencies, formalising reusable patterns and improving future design-to-engineering collaboration."
+    },
+    {
+     "kind": "p",
+     "text": "The long-term opportunity is to evolve these foundations into a more formally governed design system with documented component behaviour, design tokens and implementation standards."
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "label": "Engineering the experience",
+   "title": "Translating product decisions into functional architecture.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The effectiveness of a digital banking experience depends on how successfully product and design decisions are translated into implementation."
+    },
+    {
+     "kind": "p",
+     "text": "The frontend brings together multi-stage application journeys, conditional information requirements, financial service interfaces and responsive application structures."
+    },
+    {
+     "kind": "p",
+     "text": "The engineering approach considers the relationship between individual components and the wider product architecture."
+    },
+    {
+     "kind": "p",
+     "text": "Rather than treating visual fidelity as the final measure of success, the implementation also considers consistency, maintainability and the ability to accommodate future requirements."
+    },
+    {
+     "kind": "p",
+     "text": "This relationship between design and engineering is particularly important in financial services, where seemingly small interface decisions can have wider implications for customer understanding and transaction behaviour."
+    },
+    {
+     "kind": "p",
+     "text": "The project demonstrates how frontend engineering can contribute to product quality beyond the visual presentation of an interface."
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "label": "Outcome",
+   "title": "From complex requirements to a unified banking experience.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "The project establishes a functional, responsive frontend that brings customer origination, account management and transactional banking into a shared digital environment."
+    },
+    {
+     "kind": "p",
+     "text": "The delivered experience demonstrates:"
+    },
+    {
+     "kind": "h3",
+     "text": "A more coherent product structure"
+    },
+    {
+     "kind": "p",
+     "text": "Multiple banking capabilities are presented within a recognisable application architecture."
+    },
+    {
+     "kind": "h3",
+     "text": "Structured customer journeys"
+    },
+    {
+     "kind": "p",
+     "text": "Personal and business account applications accommodate different information requirements while maintaining consistent interaction conventions."
+    },
+    {
+     "kind": "h3",
+     "text": "Deliberate transactional interactions"
+    },
+    {
+     "kind": "p",
+     "text": "Confirmation stages provide customers with an opportunity to review financial information before completing sensitive actions."
+    },
+    {
+     "kind": "h3",
+     "text": "Reusable interface foundations"
+    },
+    {
+     "kind": "p",
+     "text": "Shared components and application structures establish a basis for future product development."
+    },
+    {
+     "kind": "h3",
+     "text": "Cross-device continuity"
+    },
+    {
+     "kind": "p",
+     "text": "The banking experience adapts across desktop, tablet and mobile environments."
+    },
+    {
+     "kind": "break"
+    },
+    {
+     "kind": "p",
+     "text": "These are demonstrated implementation outcomes rather than measured customer or commercial results."
+    },
+    {
+     "kind": "p",
+     "text": "The portfolio version operates with simulated financial information. Production adoption, transaction performance and customer satisfaction have not been measured within the scope of this case study."
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "label": "Reflection and future direction",
+   "title": "Building a product that can continue to evolve.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "One of the most important considerations emerging from this project is that simplicity in financial services is not achieved by removing complexity indiscriminately."
+    },
+    {
+     "kind": "p",
+     "text": "It is achieved by understanding which complexities are necessary, which can be absorbed by the system and which must be communicated clearly to customers."
+    },
+    {
+     "kind": "p",
+     "text": "The next stage of product maturity would benefit from:"
+    },
+    {
+     "kind": "list",
+     "items": [
+      {
+       "text": "Usability validation with representative personal and business customers."
+      },
+      {
+       "text": "Accessibility testing across critical banking journeys."
+      },
+      {
+       "text": "Measurement of application completion and abandonment rates."
+      },
+      {
+       "text": "Evaluation of transaction errors and confirmation-stage effectiveness."
+      },
+      {
+       "text": "Formal design system governance and component documentation."
+      },
+      {
+       "text": "Continued alignment between design, engineering and banking stakeholders."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "These activities would provide the evidence needed to evaluate the implemented decisions against real customer behaviour and operational requirements."
+    },
+    {
+     "kind": "p",
+     "text": "For me, the project reinforces the value of working across design and engineering disciplines."
+    },
+    {
+     "kind": "p",
+     "text": "The responsibility is not simply to deliver an attractive interface. It is to understand the system behind the interface and make considered decisions about how people interact with it."
+    },
+    {
+     "kind": "p",
+     "text": "The interface is the visible outcome. The thinking behind it is the real work."
+    }
+   ]
+  }
+ ]
 }

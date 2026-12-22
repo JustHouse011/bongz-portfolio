@@ -1,3 +1,4 @@
+import {motionFoundation} from '../design-system';
 import {requestScrollRefresh,cancelScrollRefresh} from '../lib/scrollRefresh';
 import {createContext,useCallback,useContext,useEffect,useMemo,useRef,type ReactNode} from 'react';
 import Lenis from 'lenis';
@@ -16,7 +17,7 @@ export function SmoothScrollProvider({children}:{children:ReactNode}){
     if(typeof target==='string'&&!element)return;
     if(instance.current&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       programmatic.current=!options.immediate;
-      instance.current.scrollTo(element??target,{immediate:options.immediate,force:true,duration:1.3,onComplete:()=>{programmatic.current=false;options.onComplete?.()}});
+      instance.current.scrollTo(element??target,{immediate:options.immediate,force:true,duration:motionFoundation['scroll-duration'],onComplete:()=>{programmatic.current=false;options.onComplete?.()}});
     }else{
       window.scrollTo({top:typeof target==='number'?target:element!.getBoundingClientRect().top+scrollY,behavior:'instant'});
       options.onComplete?.();

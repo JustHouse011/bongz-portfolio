@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {chromium} from '@playwright/test';import {mkdirSync,writeFileSync} from 'node:fs';
+mkdirSync('docs/phase138a',{recursive:true});const b=await chromium.launch(),report=[];
+for(const [width,height]of [[1440,900],[768,1024],[390,844]]){const p=await b.newPage({viewport:{width,height}}),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>sessionStorage.setItem('bongani-intro-seen','1'));await p.goto('http://127.0.0.1:5173/crm-duality-lab',{waitUntil:'networkidle'});await p.waitForTimeout(1200);
+for(const n of [0,1,2,3,4,5,4,2,0]){await p.getByRole('button',{name:new RegExp(`^${n+1}\\.`)}).click();await p.waitForTimeout(150);const state=await p.locator('.duality-stage').getAttribute('data-scene');report.push({width,scene:n,state,overflow:await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),brokenImages:await p.locator('.duality-lab img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||!i.naturalWidth).length)});if(n===0||n===2||n===4||n===5)await p.screenshot({path:`docs/phase138a/${width}-scene-${n+1}.png`})}
+report.push({width,errors});await p.close()}
+const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});await p.goto('http://127.0.0.1:5173/crm-duality-lab',{waitUntil:'networkidle'});report.push({reduced:await p.locator('.duality-lab').getAttribute('data-static')});await p.screenshot({path:'docs/phase138a/mobile-reduced.png'});await b.close();writeFileSync('docs/phase138a/browser-checks.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+
+for(const r of report){if('scene' in r){assert.equal(r.state,String(r.scene));assert.equal(r.overflow,false);assert.equal(r.brokenImages,0)}if(r.errors)assert.equal(r.errors.length,0);if('reduced' in r)assert.equal(r.reduced,'true')}console.log('27 forward/reverse scene checks and reduced-motion check passed');

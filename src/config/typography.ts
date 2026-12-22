@@ -1,3 +1,4 @@
+import {motionFoundation} from '../design-system';
 export type TextAnimationVariant =
   | 'character-reveal' | 'word-reveal' | 'line-reveal' | 'masked-reveal'
   | 'magnetic' | 'proximity' | 'scroll-reveal' | 'static';
@@ -45,7 +46,7 @@ export function proximityInfluence(distance: number, radius: number) {
 
 /** Shared reveal language (Phase 9.2): the master homepage heading values. */
 export const typographyReveal = {
-  ease: 'power4.out',
+  ease: motionFoundation.ease,
   yPercent: 110,
   tilt: -35,
   transformOrigin: '50% 100%',

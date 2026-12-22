@@ -1,3 +1,4 @@
+import {useEditorialReveal} from '../motion/useEditorialReveal';
 import {Fragment,useEffect,useRef,useState} from 'react';
 import {Header} from '../components/navigation/Header';
 import {CustomCursor} from '../components/motion/CustomCursor';
@@ -23,11 +24,10 @@ export function CaseStudyPage({study,internal:review}:LoadedCaseStudy){
  const detailed=study.sections.filter(s=>s.chapter.detail),everything=detailed.every(s=>opened[s.id]);
  useEffect(()=>{setLocked(menuOpen||busy);return()=>{if(document.documentElement.dataset.creativeEngine!=='active')setLocked(false)}},[menuOpen,busy,setLocked]);
  useEffect(()=>{if(busy)return;const frame=requestAnimationFrame(()=>root.current?.querySelector('h1')?.focus({preventScroll:true}));return()=>cancelAnimationFrame(frame)},[busy]);
- return <>
-  <Header open={menuOpen} onOpen={()=>setMenuOpen(true)} onClose={()=>setMenuOpen(false)}/>
-  <main ref={root} className="case-study-page" data-study={study.id} inert={menuOpen}>
-   <CaseStudyOpening study={study} ready={!busy} paused={menuOpen||busy}/>
-   <div className="case-body">
+ const editorialRoot=useRef<HTMLDivElement>(null);
+ useEditorialReveal(editorialRoot,busy||menuOpen);
+ const body=(
+<div ref={editorialRoot} className="case-body">
     <ChapterNav sections={study.sections}/>
     <div className="case-sections">
      {study.intro&&<p className="case-intro">{study.intro}</p>}
@@ -46,8 +46,16 @@ export function CaseStudyPage({study,internal:review}:LoadedCaseStudy){
      <a className="project-cta case-return" href="/" onClick={event=>{event.preventDefault();navigate('/')}}><i className="project-cta-line" aria-hidden="true"/>Back to the homepage</a>
     </div>
    </div>
+ );
+ const Experience=study.opening.Experience;
+ const content=<>
+  <Header open={menuOpen} onOpen={()=>setMenuOpen(true)} onClose={()=>setMenuOpen(false)}/>
+  <main ref={root} className="case-study-page" data-study={study.id} inert={menuOpen}>
+   {!Experience&&<CaseStudyOpening study={study} ready={!busy} paused={menuOpen||busy}/>}
+   {body}
    {review&&<div className="case-review" role="group" aria-label="Local review view"><span>Local review</span><button type="button" aria-pressed={showInternal} onClick={()=>setShowInternal(true)}>Internal</button><button type="button" aria-pressed={!showInternal} onClick={()=>setShowInternal(false)}>Public preview</button></div>}
   </main>
   <CustomCursor/>
  </>;
+ return Experience?<><Experience>{body}</Experience><CustomCursor/></>:content;
 }

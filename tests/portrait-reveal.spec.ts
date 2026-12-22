@@ -6,7 +6,7 @@ const record=(page:Page)=>page.addInitScript(()=>{const w=window as unknown as {
 const samples=(page:Page)=>page.evaluate(()=>(window as unknown as {__pictureSamples:Sample[]}).__pictureSamples);
 const reveal=(page:Page)=>page.locator('.about-animation-engine canvas').evaluate(c=>(c as HTMLCanvasElement&{__aboutMetrics:{portraitReveal:number}}).__aboutMetrics.portraitReveal);
 test('the document never paints the browser-default white before the stylesheet',async({page})=>{
- await page.goto('/about');expect(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(0, 0, 0)');
+ await page.goto('/about');expect(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor)).toBe('rgb(5, 5, 5)');
 });
 test('the raw About photograph stays hidden while WebGL prepares, then the portrait is revealed progressively',async({page})=>{
  await record(page);await page.goto('/about');

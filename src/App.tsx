@@ -20,6 +20,10 @@ import { caseStudyRoutes } from './pages/caseStudyRoutes';
 import { PageTransitionProvider } from './providers/PageTransitionProvider';
 
 const ExpertisePage = lazy(loadExpertisePage);
+const CrmDualityPolish = import.meta.env.DEV ? lazy(() => import('./pages/CrmDualityPolish')) : null;
+const CrmDualityWorlds = import.meta.env.DEV ? lazy(() => import('./pages/CrmDualityWorlds')) : null;
+const CrmDualityCinema = import.meta.env.DEV ? lazy(() => import('./pages/CrmDualityCinema')) : null;
+const CrmDualityLab = import.meta.env.DEV ? lazy(() => import('./pages/CrmDualityLab')) : null;
 const CinematicLab = import.meta.env.DEV ? lazy(() => import('./pages/CinematicLab')) : null;
 const CinematicStudio = import.meta.env.DEV ? lazy(() => import('./pages/CinematicStudio')) : null;
 const CinematicIntro = lazy(() => import('./components/intro/CinematicIntro').then(module => ({ default: module.CinematicIntro })));
@@ -85,11 +89,15 @@ export default function App() {
       <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<AboutPage />} />
+      {CrmDualityPolish && <Route path="/crm-duality-polish" element={<Suspense fallback={<main className="not-found">Preparing Duality…</main>}><CrmDualityPolish /></Suspense>} />}
+      {CrmDualityWorlds && <Route path="/crm-duality-worlds" element={<Suspense fallback={<main className="not-found">Preparing two worlds…</main>}><CrmDualityWorlds /></Suspense>} />}
+      {CrmDualityCinema && <Route path="/crm-duality-cinema" element={<Suspense fallback={<main className="not-found">Preparing Duality…</main>}><CrmDualityCinema /></Suspense>} />}
+      {CrmDualityLab && <Route path="/crm-duality-lab" element={<Suspense fallback={<main className="not-found">Preparing Duality…</main>}><CrmDualityLab /></Suspense>} />}
       {CinematicLab && <Route path="/cinematic-lab" element={<Suspense fallback={<main className="not-found" aria-busy="true">Preparing the dimension…</main>}><CinematicLab /></Suspense>} />}
       {CinematicStudio && <Route path="/cinematic-studio" element={<Suspense fallback={<main className="not-found" aria-busy="true">Setting the scene…</main>}><CinematicStudio /></Suspense>} />}
       <Route path="/expertise" element={<AssetBoundary><Suspense fallback={<main className="not-found" aria-busy="true">Loading expertise…</main>}><ExpertisePage /></Suspense></AssetBoundary>} />
       {caseStudyRoutes.map(({path,Page}) => <Route key={path} path={path} element={<AssetBoundary><Suspense fallback={<main className="not-found" aria-busy="true">Loading case study…</main>}><Page /></Suspense></AssetBoundary>} />)}
-      <Route path="*" element={<main className="not-found"><p>Page not found</p><Link to="/">Return home</Link></main>} />
+      <Route path="*" element={<main className="not-found"><h1 className="type-h1">Page not found</h1><Link to="/">Return home</Link></main>} />
       </Routes>
     </PageTransitionProvider>
   </SmoothScrollProvider></BrowserRouter>;

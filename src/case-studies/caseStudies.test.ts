@@ -54,4 +54,5 @@ describe('the editorial standard of Phase 11.8',()=>{
  });
 });
 // Both studies are published. scripts/phase117/check-release.mjs proves that the production build holds them.
-it('only lists studies that really exist',()=>{expect(caseStudies.map(c=>c.path)).toEqual(['/work/enl-mutual-bank','/work/ezitransact']);for(const path of ['/work/enl-mutual-bank','/work/ezitransact'])expect(isCaseStudyAvailable(path),path).toBe(true);expect(isCaseStudyAvailable('/work/qalo-enl-crm')).toBe(false);expect(isCaseStudyAvailable('/work/apricity-hr')).toBe(false)});
+// The CRM study (Phase 13.6) loads in development only; scripts/phase136/check-build.mjs proves a production build leaves it out.
+it('only lists studies that really exist',()=>{expect(caseStudies.map(c=>c.path)).toEqual(['/work/enl-mutual-bank','/work/ezitransact','/work/enl-qalo-crm']);expect(isCaseStudyAvailable('/work/enl-qalo-crm')).toBe(import.meta.env.DEV);for(const path of ['/work/enl-mutual-bank','/work/ezitransact'])expect(isCaseStudyAvailable(path),path).toBe(true);expect(isCaseStudyAvailable('/work/qalo-enl-crm')).toBe(false);expect(isCaseStudyAvailable('/work/apricity-hr')).toBe(false)});

@@ -1,0 +1,13 @@
+import {chromium} from '@playwright/test';
+import {mkdir,writeFile,readFile,readdir,stat} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const before=process.argv.includes('--before'),dir=`artifacts/phase81/${before?'before':'after'}`;await mkdir(dir,{recursive:true});
+const hash=b=>createHash('sha256').update(b).digest('hex');
+if(before){const hashes={};async function scan(d){for(const e of await readdir(d,{withFileTypes:true})){const p=`${d}/${e.name}`;if(e.isDirectory())await scan(p);else hashes[p]=hash(await readFile(p))}}await scan('src');await scan('public');await writeFile('artifacts/phase81/protected-sources.json',JSON.stringify(hashes,null,2));const checkpoint='checkpoints/about-me-pre-phase81.zip';await writeFile('artifacts/phase81/pre-checkpoint.json',JSON.stringify({path:checkpoint,bytes:(await stat(checkpoint)).size,sha256:hash(await readFile(checkpoint))},null,2));}
+const browser=await chromium.launch(),context=await browser.newContext({viewport:{width:1440,height:900},recordVideo:{dir:`${dir}/video`,size:{width:1440,height:900}}}),page=await context.newPage(),report={errors:[],boundaries:[]};page.on('pageerror',e=>report.errors.push(e.message));
+try{await page.goto('http://127.0.0.1:5173/about');await page.waitForFunction(()=>document.querySelector('.about-page')?.dataset.aboutEngine==='webgl');await page.waitForTimeout(1500);
+ const layout=await page.locator('.about-animation-engine canvas').evaluate(c=>c.__aboutLayout),positions=layout.centres.map(y=>Math.max(0,y-450));positions[5]=layout.principleCentres[3]-900*.58;
+ for(let i=0;i<6;i++){const a=positions[i],b=positions[i+1];for(const t of [0,.25,.5,.75,1]){await page.evaluate(y=>scrollTo(0,y),a+(b-a)*t);await page.waitForTimeout(240);await page.screenshot({path:`${dir}/transition-${i+1}-${t}.png`});report.boundaries.push({transition:i+1,t,metrics:await page.locator('.about-animation-engine canvas').evaluate(c=>c.__aboutMetrics)})}}
+ async function travel(a,b,duration){await page.evaluate(async({a,b,duration})=>{const start=performance.now();await new Promise(resolve=>{function tick(now){const t=Math.min(1,(now-start)/duration);scrollTo(0,a+(b-a)*t);if(t<1)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)})},{a,b,duration})}
+ const max=await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight);await travel(0,max,before?12000:24000);await travel(max,0,before?10000:20000);await writeFile(`${dir}/review.json`,JSON.stringify(report,null,2));const video=page.video();await page.close();await video.saveAs(`${dir}/walkthrough.webm`);await context.close();console.log(JSON.stringify({errors:report.errors,captures:report.boundaries.length}));
+}finally{await browser.close()}

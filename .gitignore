@@ -3,15 +3,16 @@ dist/
 test-results/
 playwright-report/
 *.tsbuildinfo
-.env*
 
-# Pictures, recordings and reports written by the tests
+# Keep local recovery, internal review material and runtime credentials out of source pushes.
+/artifacts/
+/checkpoints/
+/recordings/
+/*-recordings/
+/docs/phase*
+/docs/codex-*
+/duality-*.html
 /*.png
 /*.webm
-/artifacts/*
-!/artifacts/phase77/
-
-# Private documents never belong here
-*.docx
-*.pdf
-*.zip
+.env*
+!.env.example

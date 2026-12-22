@@ -1,0 +1,8 @@
+import {chromium} from '@playwright/test';
+import sharp from 'sharp';
+import {writeFile} from 'node:fs/promises';
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1440,height:1000}}),report={};
+try{await p.goto('http://127.0.0.1:5173/about');await p.waitForFunction(()=>document.querySelector('.about-page')?.dataset.aboutEngine==='webgl');await p.waitForTimeout(1600);await p.addStyleTag({content:'.custom-cursor{display:none!important}'});const rect=await p.locator('.about-animation-engine canvas').evaluate(c=>{const r=c.__aboutPortrait.uImageRect.value;return{x:r.x,y:r.y,width:r.z,height:r.w}});
+ const capture=async(name)=>{const metrics=await p.locator('.about-animation-engine canvas').evaluate(c=>({width:c.width,height:c.height,frames:c.__aboutMetrics.frames,time:c.__aboutMetrics.time,handovers:c.__aboutMetrics.handovers}));const image=await p.screenshot({path:`artifacts/phase81/face-${name}.png`});return{metrics,face:await sharp(image).extract({left:Math.round(rect.x+rect.width*.42),top:Math.round(rect.y+rect.height*.21),width:Math.round(rect.width*.10),height:Math.round(rect.height*.08)}).raw().toBuffer()}};
+ const a=await capture('before');await p.mouse.move(rect.x+rect.width*.65,rect.y+rect.height*.52);await p.waitForTimeout(300);const c=await capture('after');let changed=0;for(let i=0;i<a.face.length;i+=3)if(Math.abs(a.face[i]-c.face[i])>10)changed++;Object.assign(report,{a:a.metrics,b:c.metrics,changedPixels:changed});await writeFile('artifacts/phase81/face-check.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}finally{await b.close()}

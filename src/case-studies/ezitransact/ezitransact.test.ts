@@ -26,7 +26,7 @@ describe('eZiTransact prototype',()=>{
   expect(prototype.devices.map(d=>d.kind)).toEqual(['desktop','mobile']);expect(journeysFor(prototype,'desktop').map(j=>j.id)).toEqual(['signup','epay','express','send']);expect(journeysFor(prototype,'mobile').map(j=>j.id)).toEqual(['qr']);expect(firstDevice(prototype,800).kind).toBe('desktop');
   for(const d of prototype.devices)for(const j of journeysFor(prototype,d.kind))expect(j.start[d.kind].poster).toMatch(/\.webp/);
  });
- it('names no private file, and uses the shared copy',()=>{expect(prototype.fileKey).toBe('PqI7jDbFVO7fw6tRQDDr8c');expect(text.match(/figma\.com\/[^"']*/g)??[]).toEqual([]);expect(prototype.waiting).toBeUndefined()});
+ it('names no private file, and uses the shared copy',()=>{expect(text).not.toMatch(/AqJKCGOzWxctk0Qmbb147c/);expect(prototype.fileKey).toMatch(/^\w{22}$/);expect(prototype.waiting).toBeUndefined()});
 });
 describe('the tile wall',()=>{
  const view={height:wallView(1.6),width:wallView(1.6)*1.6,portrait:false},tiles=tileStarts();

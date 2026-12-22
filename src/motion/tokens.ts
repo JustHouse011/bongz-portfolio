@@ -1,3 +1,4 @@
+import {motionPresets} from '../design-system';
 import { typographyReveal } from '../config/typography';
 import { transitionDuration } from '../config/transitionConfig';
 
@@ -7,6 +8,7 @@ import { transitionDuration } from '../config/transitionConfig';
  * See docs/global-motion-system.md.
  */
 export const motionTokens = {
+  ui:motionPresets,
   /**
    * Responsive choreography. At or below `singleColumn` px, layouts stack: an illustration must never slide
    * over text, so long sections use a sticky band (CSS position: sticky with an opaque background) instead of

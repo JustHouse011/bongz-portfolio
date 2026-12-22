@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {heroImage} from '../src/config/heroImage.ts';
+const index=new URL('../index.html',import.meta.url);
+let html=await readFile(index,'utf8');
+html=html.replace(/<link\b(?=[^>]*rel="preload")(?=[^>]*as="image")[^>]*>/g,'');
+const links=[['(max-width: 600px)',heroImage.mobileSrcSet],['(min-width: 601px) and (max-width: 1024px)',heroImage.tabletSrcSet],['(min-width: 1025px)',heroImage.srcSet]].map(([media,srcset])=>`<link rel="preload" as="image" href="${heroImage.master}" media="${media}" imagesrcset="${srcset}" imagesizes="${heroImage.sizes}" fetchpriority="high">`).join('');
+html=html.replace('</head>',links+'</head>');
+const image=`<picture class="static-picture"><source media="(max-width: 600px)" srcset="${heroImage.mobileSrcSet}" sizes="${heroImage.sizes}"><source media="(max-width: 1024px)" srcset="${heroImage.tabletSrcSet}" sizes="${heroImage.sizes}"><img class="static-photo" src="${heroImage.master}" srcset="${heroImage.srcSet}" sizes="${heroImage.sizes}" alt="Bongani Nombamba in a monochrome portrait with smoke and a horizontal beam of light"></picture>`;
+html=html.replace(/<picture class="static-picture">.*?<\/picture>|<img class="static-photo"[^>]*>/s,image);
+await writeFile(index,html);
+console.log('Responsive preload and no-JavaScript photograph synchronized');

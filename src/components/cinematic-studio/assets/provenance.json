@@ -1,0 +1,27 @@
+{
+  "source": "public/images/hero/Bongz-hero-4000.webp",
+  "sha256": "b4a7e3f3fbdc87f13d420df84fe2d79d17aeab592e39606d3980d29917182cfe",
+  "regions": [
+    [
+      0.16,
+      0.16,
+      0.23,
+      0.23
+    ],
+    [
+      0.16,
+      0.48,
+      0.23,
+      0.3
+    ],
+    [
+      0.65,
+      0.14,
+      0.23,
+      0.24
+    ]
+  ],
+  "method": "Background-only photographic smoke crops, feathered alpha; no portrait segmentation, source image unchanged",
+  "density": "Seeded low-resolution smooth noise baked into smoke alpha; no runtime density mask",
+  "comparison": "Phase 7.5 actual rendered review screenshots"
+}

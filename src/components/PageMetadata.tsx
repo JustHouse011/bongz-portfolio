@@ -17,6 +17,15 @@ export function PageMetadata() {
       if (!meta) { meta = document.createElement('meta'); meta.setAttribute(attribute, key); document.head.append(meta); }
       meta.content = value;
     }
+    // A study may name a sharing image (Phase 13.8). Elsewhere the image tags are removed, so none goes stale between pages.
+    const image = study?.image ? new URL(study.image, location.origin).href : '';
+    for (const [key, attribute] of [['og:image', 'property'], ['twitter:image', 'name']] as const) {
+      let meta = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+      if (!image) { meta?.remove(); continue; }
+      if (!meta) { meta = document.createElement('meta'); meta.setAttribute(attribute, key); document.head.append(meta); }
+      meta.content = image;
+    }
+    if (image) document.head.querySelector<HTMLMetaElement>('meta[name="twitter:card"]')?.setAttribute('content', 'summary_large_image');
     let data = document.head.querySelector<HTMLScriptElement>('#professional-identity');
     if (!data) { data = document.createElement('script'); data.id = 'professional-identity'; data.type = 'application/ld+json'; document.head.append(data); }
     data.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Bongani Nombamba', jobTitle: identity, description: homeDescription, knowsAbout: disciplines });

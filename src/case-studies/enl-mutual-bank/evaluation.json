@@ -1,0 +1,181 @@
+{
+ "chapters": [
+  {
+   "number": 9,
+   "label": "Critical evaluation and product maturity",
+   "title": "Identifying opportunities beyond the initial implementation.",
+   "blocks": [
+    {
+     "kind": "p",
+     "text": "Delivering a functional banking frontend is an important milestone, but it does not represent the conclusion of the product development process."
+    },
+    {
+     "kind": "p",
+     "text": "A critical evaluation of the implemented experience revealed several opportunities to strengthen interaction consistency, customer confidence and operational reliability."
+    },
+    {
+     "kind": "h3",
+     "text": "01 — Transaction verification and confirmation"
+    },
+    {
+     "kind": "p",
+     "text": "The transfer journey presents transaction information alongside the verification code, allowing customers to review relevant financial details before proceeding."
+    },
+    {
+     "kind": "p",
+     "text": "However, the beneficiary payment journey does not provide the same level of contextual information during verification."
+    },
+    {
+     "kind": "p",
+     "text": "Additionally, verification requirements vary across purchase journeys, with some requesting an authorisation code and others proceeding without one."
+    },
+    {
+     "kind": "h4",
+     "text": "Product implications"
+    },
+    {
+     "kind": "p",
+     "text": "Inconsistent verification experiences may create uncertainty around transaction authorisation and customer expectations."
+    },
+    {
+     "kind": "h4",
+     "text": "Recommended direction"
+    },
+    {
+     "kind": "p",
+     "text": "Establish a consistent transaction confirmation framework, supported by appropriate risk-based authentication requirements. Customers should understand what they are authorising, while verification requirements should reflect the nature and risk of each transaction."
+    },
+    {
+     "kind": "h3",
+     "text": "02 — Onboarding progress and journey accuracy"
+    },
+    {
+     "kind": "p",
+     "text": "The account origination experience uses progressive disclosure and multi-stage application forms to manage complex customer information requirements."
+    },
+    {
+     "kind": "p",
+     "text": "However, some application stages do not accurately correspond with the displayed progress indicator."
+    },
+    {
+     "kind": "h4",
+     "text": "Product implications"
+    },
+    {
+     "kind": "p",
+     "text": "Inaccurate progress indicators can undermine customer confidence, create uncertainty about remaining requirements and potentially contribute to application abandonment."
+    },
+    {
+     "kind": "h4",
+     "text": "Recommended direction"
+    },
+    {
+     "kind": "p",
+     "text": "Connect progress indicators directly to the application journey state, accounting for conditional requirements across personal and business account applications."
+    },
+    {
+     "kind": "p",
+     "text": "Progress should reflect the customer’s actual position within the journey rather than a predetermined sequence that may not accommodate every application scenario."
+    },
+    {
+     "kind": "h3",
+     "text": "03 — Application persistence and recovery"
+    },
+    {
+     "kind": "p",
+     "text": "The Save for Later functionality is intended to support customers who cannot complete their account application in a single session."
+    },
+    {
+     "kind": "p",
+     "text": "The current implementation does not consistently restore every application stage when a customer resumes an incomplete application."
+    },
+    {
+     "kind": "h4",
+     "text": "Product implications"
+    },
+    {
+     "kind": "p",
+     "text": "Incomplete state restoration can introduce duplicated effort, increase frustration and undermine confidence in the reliability of the application process."
+    },
+    {
+     "kind": "p",
+     "text": "This is particularly significant for business account applications, where customers may need additional time to gather supporting information and documentation."
+    },
+    {
+     "kind": "h4",
+     "text": "Recommended direction"
+    },
+    {
+     "kind": "p",
+     "text": "Strengthen application state persistence through structured draft management, reliable data restoration and validation of previously completed stages."
+    },
+    {
+     "kind": "p",
+     "text": "Customers should be able to resume an application without unnecessarily repeating completed activities."
+    },
+    {
+     "kind": "h3",
+     "text": "04 — Design system and interaction governance"
+    },
+    {
+     "kind": "p",
+     "text": "These findings highlight the importance of extending design system governance beyond visual consistency."
+    },
+    {
+     "kind": "p",
+     "text": "A mature banking design system should establish standards for interaction behaviour, including:"
+    },
+    {
+     "kind": "list",
+     "items": [
+      {
+       "text": "Transaction confirmation and authorisation."
+      },
+      {
+       "text": "Conditional authentication requirements."
+      },
+      {
+       "text": "Multi-stage application progression."
+      },
+      {
+       "text": "Application persistence and recovery."
+      },
+      {
+       "text": "Error handling and recovery states."
+      },
+      {
+       "text": "Customer feedback and system status communication."
+      },
+      {
+       "text": "Accessibility across critical financial journeys."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "text": "Formalising these patterns would provide a stronger foundation for consistency across existing and future banking services."
+    },
+    {
+     "kind": "h3",
+     "text": "Reflection"
+    },
+    {
+     "kind": "p",
+     "text": "The evaluation reinforces an important distinction between delivering functional interfaces and achieving product maturity."
+    },
+    {
+     "kind": "p",
+     "text": "A successful banking experience requires continuous alignment between customer expectations, financial requirements, technical implementation and operational controls."
+    },
+    {
+     "kind": "p",
+     "text": "Recognising implementation limitations is not separate from the design and engineering process. It is an essential part of responsible product development."
+    },
+    {
+     "kind": "p",
+     "text": "The next phase should prioritise validating these findings, resolving interaction inconsistencies and establishing measurable criteria for evaluating improvements."
+    }
+   ]
+  }
+ ]
+}

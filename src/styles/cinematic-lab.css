@@ -1,4 +1,4 @@
-.cinematic-lab{--lab-hero:1;--lab-bank:0;--lab-progress:0%;position:relative;min-height:430svh;background:#09090c;color:#f4f3f5;font-family:'Inter Variable',Inter,sans-serif;isolation:isolate;cursor:auto}
+.cinematic-lab{--lab-hero:1;--lab-bank:0;--lab-progress:0%;position:relative;min-height:430svh;background:#09090c;color:var(--text-primary);font-family:var(--font-primary);isolation:isolate;cursor:auto}
 .cinematic-lab button,.cinematic-lab a{cursor:pointer}
 .lab-surface{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#09090c}
 .lab-surface canvas{display:block;width:100%;height:100%}
@@ -7,25 +7,25 @@
 .lab-brand img{width:76px;height:70px;object-fit:contain}
 .lab-edition{display:flex;flex-direction:column;gap:7px;font-size:10px;letter-spacing:.18em;font-weight:650}
 .lab-edition small{color:#aaa5b3;font-weight:400;font-size:9px;letter-spacing:.1em}
-.lab-exit{margin-left:auto;font-size:12px;display:flex;gap:22px;align-items:center}.lab-exit span{font-size:22px;color:#ffb912}
+.lab-exit{margin-left:auto;font-size:12px;display:flex;gap:22px;align-items:center}.lab-exit span{font-size:22px;color:var(--accent-primary)}
 .lab-selector{position:fixed;z-index:5;right:4vw;top:138px;text-align:right}
 .lab-selector-label{display:block;color:#b0a9b9;font-size:8px;letter-spacing:.23em;margin-bottom:12px}
 .lab-selector>div{display:flex;gap:4px;border:1px solid #ffffff24;padding:4px;background:#0d0b11c9;backdrop-filter:blur(8px)}
 .lab-selector button{font:inherit;font-size:10px;color:#b9b3c3;border:0;background:transparent;padding:10px 14px;transition:color .2s,background .2s}
-.lab-selector button[aria-pressed=true]{background:#eeeaf2;color:#151019}.lab-selector button:disabled{opacity:.4;cursor:default}
-.cinematic-lab :is(a,button):focus-visible{outline:2px solid #ffb912;outline-offset:5px}
+.lab-selector button[aria-pressed=true]{background:#eeeaf2;color:var(--text-on-accent)}.lab-selector button:disabled{opacity:.4;cursor:default}
+.cinematic-lab :is(a,button):focus-visible{outline:2px solid var(--accent-primary);outline-offset:5px}
 .lab-copy{position:fixed;left:6.7vw;bottom:15vh;z-index:2;max-width:360px;pointer-events:none}
 .lab-introduction{opacity:var(--lab-hero)}.lab-banking{opacity:var(--lab-bank)}
 .lab-copy button{pointer-events:auto}.lab-introduction:not(:hover) button{pointer-events:auto}
 .lab-eyebrow{font-size:8px;letter-spacing:.21em;color:#c7b793;line-height:1.8;margin:0 0 20px}
 .lab-role{font-size:17px;letter-spacing:-.035em;line-height:1.6;font-weight:550;margin:0 0 15px}.lab-role span{color:#b8b2c1;font-weight:400}
 .lab-description{font-size:11px;color:#a39baa;line-height:1.8;margin-bottom:22px}
-.lab-enter{display:flex;align-items:center;gap:25px;padding:10px 0;background:transparent;border:0;border-bottom:1px solid #ffffff3b;color:#e5dfeb;font:inherit;font-size:10px;text-align:left}.lab-enter span{color:#ffb912;font-size:17px}
+.lab-enter{display:flex;align-items:center;gap:25px;padding:10px 0;background:transparent;border:0;border-bottom:1px solid #ffffff3b;color:#e5dfeb;font:inherit;font-size:10px;text-align:left}.lab-enter span{color:var(--accent-primary);font-size:17px}
 .lab-project-status{font-size:9px;letter-spacing:.06em;color:#c8bdcf}.lab-project-status span{display:block;font-size:8px;color:#91859e;margin-top:6px}
 .lab-ready .lab-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lab-ready .lab-introduction .lab-name{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:26px;font-weight:900;letter-spacing:-.065em;margin:0 0 12px}
 .lab-footer{position:fixed;bottom:30px;left:4vw;right:4vw;display:flex;align-items:center;gap:30px;font-size:8px;letter-spacing:.18em;z-index:4;color:#a49aa9}
-.lab-progress{width:140px;height:1px;background:#ffffff24;margin-left:auto}.lab-progress i{display:block;height:1px;width:var(--lab-progress);background:#ffb912}
+.lab-progress{width:140px;height:1px;background:#ffffff24;margin-left:auto}.lab-progress i{display:block;height:1px;width:var(--lab-progress);background:var(--accent-primary)}
 .lab-status{position:fixed;bottom:60px;left:4vw;font-size:10px;z-index:5;color:#c6b6cf}
 .lab-fallback-art{display:none}
 .lab-loading .lab-copy{visibility:hidden}

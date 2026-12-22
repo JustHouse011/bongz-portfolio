@@ -1,0 +1,17 @@
+/* Only the integrated CRM shell: the approved development composition keeps its own layout. */
+.duality-polish .duality-integrated{background:#100c18}
+.duality-polish .duality-integrated-editorial{padding:0;background:var(--surface-elevated);color:var(--text-primary);isolation:isolate}
+.duality-polish[data-static=false] .duality-integrated-editorial{margin-top:calc(-50svh - var(--editorial-lift,0)*18svh);margin-bottom:0;transform:none;padding:0}
+.duality-integrated-editorial .case-body{padding-top:28px}
+.duality-integrated-editorial #pitch::before{top:-28px;background:var(--surface-elevated)}
+.duality-integrated-editorial #pitch>h2{margin-bottom:28px;font-weight:300;max-width:16em}
+.duality-integrated-editorial #pitch .story-lead{margin-bottom:22px;font-size:19px;line-height:1.7}
+.duality-integrated-editorial #pitch .story-p{margin-bottom:22px}
+.duality-integrated-editorial .case-nav a{margin-top:0}
+.duality-polish:has(.duality-integrated) .header::before{opacity:0}
+.duality-polish:has(.duality-integrated) .header .menu-trigger{color:var(--text-primary)}
+.duality-polish:has(.duality-integrated) .header .hamburger i{background:var(--text-primary)}
+.duality-polish:has(.duality-integrated):has(.duality-stage[data-editorial=true]) .header .menu-trigger{color:var(--text-primary)}
+.duality-polish:has(.duality-integrated):has(.case-section[data-header-active=dark]) .header .menu-trigger{color:var(--text-primary)}
+.duality-polish:has(.duality-integrated):has(.case-section[data-header-active=dark]) .header .hamburger i{background:var(--text-primary)}
+@media(max-width:600px){.duality-polish[data-static=false] .duality-integrated-editorial{margin-top:calc(-42svh - var(--editorial-lift,0)*26svh)}.duality-integrated-editorial #pitch .story-lead{font-size:17px}}

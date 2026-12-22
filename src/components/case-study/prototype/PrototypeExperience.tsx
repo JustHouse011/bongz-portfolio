@@ -24,8 +24,14 @@ export function PrototypeExperience({config}:{config:PrototypeConfig}){
  const start=()=>{document.body.style.setProperty('--proto-scrollbar',`${innerWidth-document.documentElement.clientWidth}px`);place.current=launch.current!.getBoundingClientRect().top;setAttempt(n=>n+1);setOpen(true)};
  const close=useCallback(()=>box.current?.close(),[]);
  // Pictures above may still arrive while the prototype is open, so the button's place on screen is kept, not a scroll number.
- const closed=()=>{if(document.fullscreenElement)void document.exitFullscreen();setFull(false);setOpen(false);setLocked(false);document.body.style.removeProperty('--proto-scrollbar');
-  const moved=launch.current!.getBoundingClientRect().top-place.current;if(Math.abs(moved)>1)scrollTo(scrollY+moved,{immediate:true});launch.current!.focus({preventScroll:true})};
+ // Leaving full screen finishes after the dialog has closed, and the browser then moves focus to the page. So focus is given back
+ // to the launch button once full screen has ended, and again on the next frame if the browser has taken it to the page.
+ const back=()=>{const button=launch.current,now=document.activeElement;if(!button||box.current?.open)return;
+  if(now===button||now&&now!==document.body&&now!==document.documentElement&&now.tagName!=='MAIN'&&!box.current?.contains(now))return;
+  button.focus({preventScroll:true})};
+ const closed=()=>{const leaving=document.fullscreenElement?document.exitFullscreen().catch(()=>undefined):null;setFull(false);setOpen(false);setLocked(false);document.body.style.removeProperty('--proto-scrollbar');
+  const moved=launch.current!.getBoundingClientRect().top-place.current;if(Math.abs(moved)>1)scrollTo(scrollY+moved,{immediate:true});launch.current!.focus({preventScroll:true});
+  void leaving?.then(()=>{back();requestAnimationFrame(back)})};
  // The picture in the page grows into the open device, so the visitor follows one screen from the story into the prototype.
  useLayoutEffect(()=>{if(!open)return;const d=box.current!,from=preview.current!.getBoundingClientRect();d.showModal();stage.current!.focus({preventScroll:true});setLocked(true);
   const target=d.querySelector<HTMLElement>('.proto-device')!,to=target.getBoundingClientRect();if(still()||!to.width)return;

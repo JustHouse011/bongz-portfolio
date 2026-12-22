@@ -1,0 +1,14 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {writeFileSync,readFileSync,readdirSync} from 'node:fs';
+const browser=await chromium.launch(),page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:5200/work/enl-qalo-crm?controls=1',{waitUntil:'networkidle'});
+assert.equal(await page.locator('.duality-polish').count(),1);assert.equal(await page.locator('.case-section').count(),12);
+assert.equal(await page.locator('.duality-review').count(),0);assert.equal(await page.locator('.case-opening').count(),0);
+assert.match(await page.locator('#pitch').innerText(),/stokvels.*entrepreneurs/s);
+assert.equal(await page.locator('canvas').count(),0);assert.deepEqual(errors,[]);
+const assets=readdirSync('artifacts/phase140-integrated-build/assets');assert.ok(assets.some(n=>n.startsWith('createPolishStage-')));
+const marker=readdirSync('dist/assets').filter(n=>n.endsWith('.js')).some(n=>/compositionBounds|brandRasterSize|crm-duality-polish/.test(readFileSync(`dist/assets/${n}`,'utf8')));assert.equal(marker,false);
+await browser.close();writeFileSync('docs/phase140/built-route.json',JSON.stringify({publicationEnabledBuild:'local-only artifacts/phase140-integrated-build',integratedRoute:true,chapters:12,reducedMotion:true,reviewControlsExcluded:true,oldOpeningExcluded:true,defaultBuildStillGated:true,errors},null,2));
+console.log('Local publication-enabled build contains the integrated study; default build remains gated.');

@@ -1,0 +1,13 @@
+import {readFileSync,readdirSync,statSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const walk=d=>readdirSync(d).flatMap(n=>{const p=`${d}/${n}`;return statSync(p).isDirectory()?walk(p):[p]});
+const files=walk('src').filter(p=>/\.(tsx?|json|html|svg)$/.test(p));
+const hits=files.flatMap(file=>readFileSync(file,'utf8').split('\n').flatMap((text,i)=>/retail/i.test(text)?[{file,line:i+1,text:text.trim()}]:[]));
+const allowed=hits.filter(h=>h.file.includes('/enl-mutual-bank/')||h.file.includes('/ezitransact/')||h.text.replaceAll('app-qalo-retail','').match(/retail/i)===null);
+const failures=hits.filter(h=>!allowed.includes(h));assert.deepEqual(failures,[]);
+const story=JSON.parse(readFileSync('src/case-studies/enl-qalo-crm/story.json','utf8'));
+assert.equal(story.chapters.length,12);assert.match(story.chapters[0].blocks[0].text,/stokvels.*entrepreneurs/);
+assert.match(story.chapters[0].blocks[2].text,/core banking capabilities remain exclusive to eNL/);
+assert.match(story.chapters[0].blocks[2].text,/backend enforcement remains outside/);
+writeFileSync('docs/phase139/content-audit.json',JSON.stringify({scope:'Runtime portfolio source, including structured story, metadata, labels and development previews. Historical reports and immutable archives retain their historical wording.',officialReference:'https://qaloyaafrika.co.za/about',incorrectQaloRetailDescriptions:failures,preservedLegitimateReferences:allowed,internalAssetIdentifier:'app-qalo-retail is a historical screenshot filename; it is not displayed as business positioning.',chapters:12},null,2));
+console.log('Content audit passed: no Qalo retail positioning; unrelated retail references preserved.');
