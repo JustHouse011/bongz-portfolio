@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { heroTypography, proximityInfluence } from './typography';
+import { heroTypography, proximityInfluence, caseStudyHeroTypography } from './typography';
 describe('typography interaction boundaries', () => {
   it('smoothly limits proximity to the configured radius', () => {
     expect(proximityInfluence(0, 135)).toBe(1);
@@ -14,4 +14,13 @@ describe('typography interaction boundaries', () => {
     expect(heroTypography.outline).toBe(false);
     expect(heroTypography.scroll).toBe(false);
   });
+  it('shares the approved case-study reveal contract without mutating the homepage configuration',()=>{
+    const lines=['Two worlds.','One system.'] as const;
+    const caseHero=caseStudyHeroTypography(lines);
+    expect(caseHero).toEqual({...heroTypography,text:lines,delay:.1,scroll:false});
+    caseHero.weight=400;
+    expect(heroTypography.weight).toBe(900);
+    expect(heroTypography.delay).toBe(.5);
+  });
+
 });

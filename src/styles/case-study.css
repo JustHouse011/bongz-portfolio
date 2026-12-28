@@ -125,10 +125,6 @@ body:has(.case-study-page) .header :is(a,button){pointer-events:auto}
 .case-ownership dl div{display:grid;grid-template-columns:2.5em 1fr}
 .case-ownership dt{color:var(--accent-highlight);font-weight:600}
 .case-ownership dd{margin:0}
-.case-review{position:fixed;left:16px;bottom:16px;z-index:14;display:flex;align-items:center;gap:4px;padding:4px 6px 4px 14px;border-radius:8px;background:#10151cf2;color:#c3d4e8;font-size:13px}
-.case-review span{margin-right:8px}
-.case-review button{min-height:36px;padding:0 10px;border-radius:5px;font-weight:500;color:#c3d4e8}
-.case-review button[aria-pressed=true]{background:#2a3a4f;color:var(--text-primary)}
 .case-return{width:max-content}
 
 @media(max-width:1024px){
@@ -166,8 +162,6 @@ body:has(.case-study-page) .header :is(a,button){pointer-events:auto}
  .case-table td::before{content:attr(data-label) ': ';color:var(--case-muted)}
  .case-controls{gap:4px}
  .case-controls fieldset{flex-wrap:wrap;width:100%}
- .case-review{padding:4px 5px}
- .case-review span{display:none}
  .case-fallback [data-kind=desktop]{width:78vw;right:-12vw;top:13vh}
  .case-fallback [data-kind=tablet]{width:34vw;right:46vw;top:17vh}
  .case-fallback [data-kind=mobile]{width:20vw;right:30vw;top:22vh}

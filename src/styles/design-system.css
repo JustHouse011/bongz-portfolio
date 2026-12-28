@@ -35,7 +35,6 @@ button:disabled,[aria-disabled=true]{cursor:default}
 .duality-lab .duality-editorial{background:var(--background-primary);color:var(--text-primary)}
 .duality-lab .duality-editorial::before{background:linear-gradient(transparent,var(--background-primary))}
 .duality-lab.duality-polish .duality-integrated-editorial #pitch::before{background:var(--background-primary)}
-.duality-lab.duality-polish .duality-integrated-editorial #pitch>h2{font-size:var(--type-display-cinematic-size);font-weight:var(--type-display-cinematic-weight);line-height:1.05;letter-spacing:var(--type-display-cinematic-tracking)}
 .duality-lab.duality-polish .duality-integrated-editorial #pitch .story-lead{font-size:var(--type-body-size)}
 .duality-lab.duality-polish .duality-integrated-editorial #pitch .story-p{margin-bottom:var(--space-24)}
 .duality-lab .duality-skip{background:var(--surface-card);color:var(--text-primary)}

@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import sharp from 'sharp';
-async function ready(page:Page){await page.goto('/cinematic-lab');await expect(page.locator('.lab-ready')).toBeVisible({timeout:45000});}
+async function ready(page:Page){await page.goto('/cinematic-lab?controls=1');await expect(page.locator('.lab-ready')).toBeVisible({timeout:45000});}
 async function progress(page:Page,value:number){await page.evaluate(p=>scrollTo(0,(document.querySelector('main')!.offsetHeight-innerHeight)*p),value);await expect.poll(()=>page.evaluate(()=>Math.round((document.querySelector('canvas') as HTMLCanvasElement&{__labMetrics:{progress:number}}).__labMetrics.progress*100))).toBe(Math.round(value*100));}
 test('lab has one persistent canvas and three reversible spatial camera timelines',async({page})=>{
  test.setTimeout(90000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await ready(page);
@@ -28,11 +28,11 @@ test('mobile composition supports native scrolling, keyboard mode selection and 
  await page.mouse.wheel(0,500);await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(200);await page.mouse.wheel(0,8000);await expect.poll(()=>page.evaluate(()=>scrollY/(document.querySelector('main')!.offsetHeight-innerHeight)),{timeout:15000}).toBeGreaterThan(.95);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('reduced motion preserves semantic exhibition without creating WebGL',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/cinematic-lab');await expect(page.locator('.lab-reduced')).toBeVisible();await expect(page.locator('.lab-surface canvas')).toHaveCount(0);await expect(page.getByRole('heading',{name:'Bongani Nombamba.'})).toBeVisible();await expect(page.getByRole('heading',{name:'eNL Mutual Bank.'})).toBeVisible();
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/cinematic-lab?controls=1');await expect(page.locator('.lab-reduced')).toBeVisible();await expect(page.locator('.lab-surface canvas')).toHaveCount(0);await expect(page.getByRole('heading',{name:'Bongani Nombamba.'})).toBeVisible();await expect(page.getByRole('heading',{name:'eNL Mutual Bank.'})).toBeVisible();
 });
 test('WebGL failure retains original images and navigable content',async({page})=>{
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type:string,...args:unknown[]){if(type==='webgl2')return null;return original.apply(this,[type,...args] as Parameters<typeof original>)} as typeof original});
- await page.goto('/cinematic-lab');await expect(page.locator('.lab-fallback')).toBeVisible();await expect(page.locator('.lab-fallback-art img')).toHaveCount(2);await expect(page.getByRole('link',{name:/Exit lab/})).toBeVisible();
+ await page.goto('/cinematic-lab?controls=1');await expect(page.locator('.lab-fallback')).toBeVisible();await expect(page.locator('.lab-fallback-art img')).toHaveCount(2);await expect(page.getByRole('link',{name:/Exit lab/})).toBeVisible();
 });
 test('face highlights remain identical to the unmasked photographic reference',async({page})=>{
  test.setTimeout(60000);

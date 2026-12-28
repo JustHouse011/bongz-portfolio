@@ -1,4 +1,7 @@
-import {useEffect,useRef,useState} from 'react';
+import {AnimatedHeading} from '../components/typography/AnimatedHeading';
+import {caseStudyHeroTypography} from '../config/typography';
+import '../styles/projects.css';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import type {CSSProperties,ReactNode} from 'react';
 import type {PolishStage} from '../components/duality-cinema/createPolishStage';
 import '../styles/duality-cinema.css';
@@ -20,6 +23,7 @@ const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 const smooth=(n:number)=>{const t=clamp(n);return t*t*(3-2*t)};
 export function DualityExperience({children}:{children?:ReactNode}){
  const integrated=children!==undefined,{busy}=usePageTransition();
+ const heading=useMemo(()=>caseStudyHeroTypography(['Two worlds.','One system.']),[]);
  const menuOpen=useRef(false);
  const canvasHost=useRef<HTMLDivElement>(null),engine=useRef<PolishStage|null>(null),[rendering,setRendering]=useState('loading');
  const root=useRef<HTMLElement>(null),stage=useRef<HTMLDivElement>(null),[scene,setScene]=useState(0),[menu,setMenu]=useState(false),[still,setStill]=useState(new URLSearchParams(location.search).has('still'));
@@ -62,7 +66,7 @@ export function DualityExperience({children}:{children?:ReactNode}){
    <section ref={root} className="duality-runway" aria-label="eNL × Qalo CRM product introduction">
     <div ref={stage} className="duality-stage" style={{'--intro':1,'--assembly':0,'--ecosystem':0,'--exit':0,'--align':0} as CSSProperties}>
      <div ref={canvasHost} className="duality-webgl" aria-hidden="true"/><div className="duality-atmosphere" aria-hidden="true"/><div className="duality-floor" aria-hidden="true"/>
-     <div className="duality-intro"><p className="duality-eyebrow">03 — CASE STUDY</p><h1 tabIndex={-1}><span>Two worlds.</span><span>One system.</span></h1><p className="duality-project">eNL × Qalo CRM</p><p className="duality-description">A unified enterprise experience, designed and engineered for two organisations.</p><p className="duality-role">Senior UX/UI Developer &amp; Frontend Engineer</p></div>
+     <div className="duality-intro"><p className="project-label">03 <span aria-hidden="true">—</span> CASE STUDY</p><AnimatedHeading id="duality-title" focusable className="project-heading" options={heading} scopeRef={stage} ready={!busy} paused={menu||busy||scene>0} fitWidth/><p className="duality-project">eNL × Qalo CRM</p><p className="duality-description">A unified enterprise experience, designed and engineered for two organisations.</p><p className="duality-role">Senior UX/UI Developer &amp; Frontend Engineer</p></div>
      <div className="duality-architecture" aria-label="eNL and Qalo keep distinct identities within a shared interface architecture">
       <svg className="duality-connections" viewBox="0 0 1000 600" fill="none" aria-hidden="true"><path d="M180 180H390V300H610V420H820M180 420H390V300H610V180H820"/><path d="M390 180V420M610 180V420"/></svg>
       {(['enl','qalo'] as const).map((name,index)=><div key={name} className={`duality-world duality-${name}`} style={{'--side':index===0?-1:1} as CSSProperties}>

@@ -2,7 +2,7 @@ import {useEffect,useMemo,useRef} from 'react';
 import gsap from 'gsap';
 import {ArrowDown} from 'lucide-react';
 import {AnimatedHeading} from '../typography/AnimatedHeading';
-import {heroTypography} from '../../config/typography';
+import {caseStudyHeroTypography} from '../../config/typography';
 import {useReducedMotion} from '../../hooks/useReducedMotion';
 import {useInViewport} from '../../hooks/useInViewport';
 import {useChapterJump} from './useChapterJump';
@@ -17,7 +17,7 @@ import {openingFrame} from './openingTimeline';
 export function CaseStudyOpening({study,ready,paused}:{study:CaseStudy;ready:boolean;paused:boolean}){
  const section=useRef<HTMLElement>(null),host=useRef<HTMLDivElement>(null),pausedRef=useRef(paused),readyRef=useRef(ready);
  const reduced=useReducedMotion(),visible=useInViewport(section),jump=useChapterJump();
- const heading=useMemo(()=>({...heroTypography,text:study.headingLines,delay:.1,scroll:false}),[study]);
+ const heading=useMemo(()=>caseStudyHeroTypography(study.headingLines),[study]);
  useEffect(()=>{pausedRef.current=paused;readyRef.current=ready},[paused,ready]);
  useEffect(()=>{
   const root=section.current!,page=root.closest<HTMLElement>('.case-study-page')!,surface=host.current!,abort=new AbortController();

@@ -4,7 +4,6 @@
 .duality-polish[data-static=false] .duality-integrated-editorial{margin-top:calc(-50svh - var(--editorial-lift,0)*18svh);margin-bottom:0;transform:none;padding:0}
 .duality-integrated-editorial .case-body{padding-top:28px}
 .duality-integrated-editorial #pitch::before{top:-28px;background:var(--surface-elevated)}
-.duality-integrated-editorial #pitch>h2{margin-bottom:28px;font-weight:300;max-width:16em}
 .duality-integrated-editorial #pitch .story-lead{margin-bottom:22px;font-size:19px;line-height:1.7}
 .duality-integrated-editorial #pitch .story-p{margin-bottom:22px}
 .duality-integrated-editorial .case-nav a{margin-top:0}
@@ -15,3 +14,12 @@
 .duality-polish:has(.duality-integrated):has(.case-section[data-header-active=dark]) .header .menu-trigger{color:var(--text-primary)}
 .duality-polish:has(.duality-integrated):has(.case-section[data-header-active=dark]) .header .hamburger i{background:var(--text-primary)}
 @media(max-width:600px){.duality-polish[data-static=false] .duality-integrated-editorial{margin-top:calc(-42svh - var(--editorial-lift,0)*26svh)}.duality-integrated-editorial #pitch .story-lead{font-size:17px}}
+
+/* Canonical project-heading sizing/reveal, fitted to the unchanged cinematic column. */
+.duality-polish .duality-intro{padding-inline-end:var(--space-64)}
+.duality-polish .duality-intro .project-heading{margin-bottom:20px;word-spacing:0}
+@media(min-width:601px) and (max-width:1024px){.duality-polish .duality-intro{padding-inline-end:var(--space-80)}.duality-polish .duality-intro .heading-anchor{margin-inline-end:calc(-1*var(--space-32))}}
+@media(max-width:600px){.duality-polish .duality-intro{padding-inline-end:0}.duality-polish .duality-intro .project-heading{margin-bottom:20px}}
+
+/* Supporting cinematic headings keep their measured fit while sharing the H2 treatment. */
+.duality-polish .duality-scene-copy h2,.duality-polish .worlds-static-products h2{font-weight:var(--type-h2-weight);line-height:var(--type-h2-line-height);letter-spacing:var(--type-h2-tracking)}

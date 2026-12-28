@@ -39,6 +39,11 @@ export const heroTypography: TypographyOptions = {
   scroll: false, reducedMotion: 'static',
 };
 
+/** The established case-study hero: shared by device and cinematic openings. */
+export function caseStudyHeroTypography(text:TypographyOptions['text']):TypographyOptions{
+  return {...heroTypography,text,delay:.1,scroll:false};
+}
+
 export function proximityInfluence(distance: number, radius: number) {
   const value = Math.max(0, Math.min(1, 1 - distance / Math.max(1, radius)));
   return value * value * (3 - 2 * value);

@@ -20,7 +20,7 @@ test('the homepage card opens the case study through the shared transition, and 
  await expect(page).toHaveURL('/');await expect(page.locator('#project-enl-mutual-bank')).toBeAttached();expect(errors).toEqual([]);
 });
 test('the fifteen chapters read in order, and the menu reaches each one',async({page})=>{
- await page.setViewportSize({width:1440,height:900});await page.goto(path);await ready(page);await page.getByRole('button',{name:'Public preview'}).click();
+ await page.setViewportSize({width:1440,height:900});await page.goto(path);await ready(page);await expect(page.getByRole('group',{name:'Local review view'})).toHaveCount(0);
  await expect(page.locator('.case-section')).toHaveCount(15);await expect(page.locator('.case-chapter')).toHaveText(['01. Introduction','02. Context and problem','03. Objectives','04. Discovery','05. Approach','06. Information architecture','07. My contribution','08. Decisions','09. Customer experience','10. Design system','11. Engineering','12. Validation','13. Outcomes','14. Evaluation','15. Conclusion']);
  await expect(page.getByRole('group',{name:'Reading level'})).toHaveCount(0);
  await page.getByRole('navigation',{name:'Case study sections'}).getByRole('link',{name:'Conclusion'}).click();await expect(page.locator('#conclusion-title')).toBeFocused({timeout:15000});await expect(page.locator('#conclusion-title')).toBeInViewport();
@@ -34,11 +34,11 @@ test('each decision shows its own evidence, and every image loads',async({page})
  await expect.poll(()=>images.evaluateAll(all=>all.filter(i=>!(i as HTMLImageElement).naturalWidth).length)).toBe(0);expect(await images.count()).toBeGreaterThan(100);
  await expect(page.locator('.case-path b')).toHaveCount(37);
 });
-test('the public preview hides review notes and owner marks',async({page})=>{
+test('normal previews contain no review controls, notes or owner marks',async({page})=>{
  await page.goto(path);await ready(page);
- await expect(page.locator('.case-tag')).toHaveCount(0);await expect(page.locator('.case-note')).toHaveCount(1);
+ await expect(page.locator('.case-tag')).toHaveCount(0);await expect(page.locator('.case-note')).toHaveCount(0);
  await expect(page.locator('.case-chapter').nth(13)).toHaveText('14. Evaluation');await expect(page.locator('#evaluation .story-finding')).toHaveCount(4);await expect(page.locator('.case-chapter').nth(14)).toContainText('15. Conclusion');
- await page.getByRole('button',{name:'Public preview'}).click();await expect(page.locator('.case-tag')).toHaveCount(0);await expect(page.locator('.case-note')).toHaveCount(0);
+ await expect(page.getByRole('group',{name:'Local review view'})).toHaveCount(0);await expect(page.locator('.case-tag')).toHaveCount(0);await expect(page.locator('.case-note')).toHaveCount(0);
  expect(await page.locator('.case-body').innerText()).not.toMatch(/Confirm C\d|\[C\d\]|Kept out of public/);
 });
 test('scenes work from the keyboard',async({page})=>{
@@ -122,6 +122,6 @@ for(const prototype of [true,false])for(const [width,height,motion] of [[1440,90
 test(`every chapter link lands on its title, prototype ${prototype?'shown':'absent'}, ${width} px, motion ${motion}`,async({page})=>{
  test.setTimeout(90000);await page.emulateMedia({reducedMotion:motion});await page.setViewportSize({width,height});
  if(!prototype)await page.route(/enl-mutual-bank\/prototype\.ts/,route=>route.fulfill({contentType:'text/javascript',body:'export const prototype=undefined;'}));
- await page.goto(path);await ready(page);await expect(page.locator('#prototype')).toHaveCount(prototype?1:0);await page.getByRole('button',{name:'Public preview'}).click();
+ await page.goto(path);await ready(page);await expect(page.locator('#prototype')).toHaveCount(prototype?1:0);await expect(page.getByRole('group',{name:'Local review view'})).toHaveCount(0);
  expect(await jumps(page)).toEqual([]);
 });

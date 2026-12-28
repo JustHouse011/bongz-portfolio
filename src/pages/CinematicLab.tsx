@@ -25,10 +25,10 @@ export default function CinematicLab(){
    <div className="lab-edition"><span>THE DIGITAL DIMENSION</span><small>Spatial studies / 01—02</small></div>
    <Link className="lab-exit" to="/">Exit lab <span aria-hidden="true">↗</span></Link>
   </header>
-  <nav className="lab-selector" aria-label="Experimental transition mode">
+  {import.meta.env.DEV&&new URLSearchParams(location.search).has('controls') && <nav className="lab-selector" aria-label="Experimental transition mode">
    <span className="lab-selector-label">TRANSITION STUDY</span>
    <div>{labModes.map(option=><button key={option} type="button" aria-pressed={mode===option} onClick={()=>choose(option)} disabled={reduced||state==='fallback'}>{labels[option]}</button>)}</div>
-  </nav>
+  </nav>}
   <section className="lab-copy lab-introduction" aria-labelledby="lab-name">
    <p className="lab-eyebrow">01 / THE MIND BEHIND THE MACHINE</p>
    <h1 id="lab-name" className="lab-name">Bongani Nombamba.</h1>
@@ -45,7 +45,7 @@ export default function CinematicLab(){
    <button className="lab-enter" onClick={()=>go(0)}>Return to the introduction <span aria-hidden="true">↑</span></button>
   </section>
   <div className="lab-fallback-art" aria-hidden="true"><img src="/images/hero/Bongz-hero-1920.webp" alt=""/><img src="/images/hero/eNL Mutual Bank.png" alt=""/></div>
-  <footer className="lab-footer"><span>EXPERIMENTAL / 7.5</span><div className="lab-progress" aria-hidden="true"><i/></div><span className="lab-scroll-hint">SCROLL TO EXPLORE ↕</span></footer>
+  <footer className="lab-footer"><span>BONGANI NOMBAMBA</span><div className="lab-progress" aria-hidden="true"><i/></div><span className="lab-scroll-hint">SCROLL TO EXPLORE ↕</span></footer>
   {state!=='ready'&&<p className="lab-status" role="status">{state==='loading'?'Preparing the dimension…':state==='reduced'?'Reduced motion — still exhibition':'Still exhibition — 3D rendering unavailable'}</p>}
  </main>;
 }

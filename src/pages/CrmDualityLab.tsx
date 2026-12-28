@@ -50,6 +50,6 @@ export default function CrmDualityLab(){
    </section>
    <section className="duality-editorial" id="duality-editorial"><p className="duality-eyebrow">01 / THE PITCH</p><h2>{story.chapters[0].title}</h2><p>{story.chapters[0].blocks[0].text}</p><p>{story.chapters[0].blocks[1].text}</p><a href="/work/enl-qalo-crm">Continue into the approved case study ↗</a></section>
   </main>
-  <aside inert={menu} className="duality-review" aria-label="Creative review controls"><span>13.8A / CREATIVE PREVIEW</span><nav aria-label="Storyboard scenes">{chapters.map((name,index)=><button key={name} onClick={()=>seek(index)} aria-label={`${index+1}. ${name}`} aria-current={scene===index?'step':undefined} disabled={staticView}>{String(index+1).padStart(2,'0')}</button>)}</nav><button onClick={()=>setStill(!still)} aria-pressed={staticView} disabled={reduced}>Still view</button><a href="/crm-duality-review.html">Device review ↗</a></aside>
+  {import.meta.env.DEV&&new URLSearchParams(location.search).has('controls') && <aside inert={menu} className="duality-review" aria-label="Creative review controls"><span>13.8A / CREATIVE PREVIEW</span><nav aria-label="Storyboard scenes">{chapters.map((name,index)=><button key={name} onClick={()=>seek(index)} aria-label={`${index+1}. ${name}`} aria-current={scene===index?'step':undefined} disabled={staticView}>{String(index+1).padStart(2,'0')}</button>)}</nav><button onClick={()=>setStill(!still)} aria-pressed={staticView} disabled={reduced}>Still view</button><a href="/crm-duality-review.html">Device review ↗</a></aside>}
  </div>;
 }

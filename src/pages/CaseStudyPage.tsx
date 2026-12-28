@@ -18,9 +18,9 @@ import '../styles/case-scenes.css';
 import '../styles/case-story.css';
 
 /** Shared page for every portfolio case study. All copy and images arrive through the registry. */
-export function CaseStudyPage({study,internal:review}:LoadedCaseStudy){
- const [menuOpen,setMenuOpen]=useState(false),[opened,setOpened]=useState<Record<string,boolean>>({}),[showInternal,setShowInternal]=useState(!!review);
- const root=useRef<HTMLElement>(null),{busy,navigate}=usePageTransition(),{setLocked}=useSmoothScroll(),internal=showInternal?review:undefined;
+export function CaseStudyPage({study,internal}:LoadedCaseStudy){
+ const [menuOpen,setMenuOpen]=useState(false),[opened,setOpened]=useState<Record<string,boolean>>({});
+ const root=useRef<HTMLElement>(null),{busy,navigate}=usePageTransition(),{setLocked}=useSmoothScroll();
  const detailed=study.sections.filter(s=>s.chapter.detail),everything=detailed.every(s=>opened[s.id]);
  useEffect(()=>{setLocked(menuOpen||busy);return()=>{if(document.documentElement.dataset.creativeEngine!=='active')setLocked(false)}},[menuOpen,busy,setLocked]);
  useEffect(()=>{if(busy)return;const frame=requestAnimationFrame(()=>root.current?.querySelector('h1')?.focus({preventScroll:true}));return()=>cancelAnimationFrame(frame)},[busy]);
@@ -53,7 +53,6 @@ export function CaseStudyPage({study,internal:review}:LoadedCaseStudy){
   <main ref={root} className="case-study-page" data-study={study.id} inert={menuOpen}>
    {!Experience&&<CaseStudyOpening study={study} ready={!busy} paused={menuOpen||busy}/>}
    {body}
-   {review&&<div className="case-review" role="group" aria-label="Local review view"><span>Local review</span><button type="button" aria-pressed={showInternal} onClick={()=>setShowInternal(true)}>Internal</button><button type="button" aria-pressed={!showInternal} onClick={()=>setShowInternal(false)}>Public preview</button></div>}
   </main>
   <CustomCursor/>
  </>;
