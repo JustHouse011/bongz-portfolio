@@ -5,7 +5,7 @@ Sprint start: **1 January 2027**. Launch deadline: **Thursday, 7 January 2027**.
 | Milestone | State | Gate |
 | --- | --- | --- |
 | Preserve approved homepage/About/Expertise and Phases 14.0–14.2A | Completed, frozen | No incidental redesign or reopening approved work |
-| Complete and close Phase 14.3 — eZiTransact | Owner-approved narrative integrated; closure depends on successful validation and remote SHA verification | Completion checkpoint only; no deployment |
+| Complete and close Phase 14.3 — eZiTransact | **Closed**; approved narrative integrated, applicable validation passed and remote SHA verified | Completion checkpoint only; no deployment |
 | Phase 15 — The Pink Plug | Next, initial launch scope; **not started** | Requires a new explicit owner execution instruction after Phase 14.3 closure |
 | Cross-portfolio launch readiness | Remaining milestone | Responsive/browser checks, accessibility/privacy review, metadata/link/asset verification and outstanding approvals |
 | Owner launch decision | Target **7 January 2027** | Explicit publication/deployment authorisation; this phase does not grant it |

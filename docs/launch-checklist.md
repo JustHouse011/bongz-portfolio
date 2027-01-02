@@ -8,7 +8,7 @@ The sprint commenced **1 January 2027**. The launch deadline is fixed at **Thurs
 - [x] Phase 14.1 typography/motion and approved eNL/CRM case studies are preservation boundaries.
 - [x] Owner has formally approved the revised eZiTransact narrative and its Senior UX/UI Designer ownership.
 - [x] Initial launch plan names The Pink Plug as Phase 15; ApricityZen HRM is deferred until after launch.
-- [ ] Phase 14.3 formal closure gate: completed integration, passed applicable checks, matching local/remote completion commit and final owner handover. See the completion rule in project-status.md.
+- [x] Phase 14.3 integration, applicable validation and matching local/remote completion commit verified; formal closure recorded. Final owner handover accompanies this checkpoint. See project-status.md.
 - [ ] Owner explicitly authorises Phase 15. No such work begins automatically after this checklist or phase closure.
 
 ## Remaining launch-readiness gates

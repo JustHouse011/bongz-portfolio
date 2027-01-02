@@ -11,6 +11,8 @@ The authoritative development branch is `codex/phase142-enl-editorial`. Current 
 - [Launch checklist and limitations](docs/launch-checklist.md)
 - [Phase 14.3 integration and closure record](docs/phase143/completion.md)
 
+Phase 14.3 is closed following approved integration, validation and remote checkpoint verification.
+
 The launch sprint runs **1–7 January 2027**, with a fixed deadline of **Thursday, 7 January 2027**. The Pink Plug is Phase 15 in the initial launch scope; ApricityZen HRM is deferred until after launch. Phase 15 requires a new explicit owner instruction and has not begun.
 
 ## Technology

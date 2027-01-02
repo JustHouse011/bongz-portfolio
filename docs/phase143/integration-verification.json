@@ -69,8 +69,12 @@
     }
   },
   "closure": {
-    "state": "validated-awaiting-remote-verification",
+    "state": "closed",
     "phase15Started": false,
-    "deployed": false
+    "deployed": false,
+    "verifiedIntegrationCommit": "3968069e38481984c59ff711a0170edc60445059",
+    "verifiedRemoteCommit": "3968069e38481984c59ff711a0170edc60445059",
+    "remoteMatched": true,
+    "githubCommitUrl": "https://github.com/JustHouse011/bongz-portfolio/commit/3968069e38481984c59ff711a0170edc60445059"
   }
 }

@@ -18,11 +18,11 @@ Initial launch scope now includes **The Pink Plug as Phase 15** in place of **Ap
 | Typography, motion parity and development-control cleanup, Phase 14.1 | Owner approved and frozen | Heading weights/spacing, masks, easing, timing, reversible motion, globes and product presentations |
 | eNL editorial alignment, Phases 14.2/14.2A | Formally owner approved and frozen | Fifteen chapters, verified Frontend Engineer ownership, evidence boundaries, Design to Code and prototype |
 | Consolidation checkpoint | Published and verified at `a07b4fe05f06f542c081c3077c829105c44ae15d` | Approved phases, valid typography refinements and Phase 14.3 review package consolidated without importing root-only cache history |
-| eZiTransact, Phase 14.3 | Narrative formally owner approved; integrated completion checkpoint | Senior UX/UI Designer role, short version plus fourteen chapters, six decisions, existing imagery/scenes and Figma integration |
+| eZiTransact, Phase 14.3 | Closed after approved integration, validation and remote SHA verification | Senior UX/UI Designer role, short version plus fourteen chapters, six decisions, existing imagery/scenes and Figma integration |
 
 ### Verified-completion rule for Phase 14.3
 
-Phase 14.3 is **closed only when** integration and applicable validation have passed and the local completion commit equals the commit on `origin/codex/phase142-enl-editorial`. Until remote verification, this record represents an approved completion candidate, not an assertion of closure. The final owner delivery records the exact verified completion SHA and GitHub URL. No Phase 15 action follows automatically from closure.
+Phase 14.3 is **closed**. Integration and applicable validation passed. The local integration commit `3968069e38481984c59ff711a0170edc60445059` matched `origin/codex/phase142-enl-editorial` after its successful push. This closure record was written only after that comparison. No Phase 15 action follows automatically from closure.
 
 ## Frozen case studies
 
@@ -44,6 +44,6 @@ Two exact private-key comparisons remain outstanding when the approved runtime k
 | Phase 14.0 public-source design system | [4d05602](https://github.com/JustHouse011/bongz-portfolio/commit/4d05602c7188162e5d14903137050023ac49fc97) |
 | Phase 14.1 approved headings and cleanup | [e1bfd3a](https://github.com/JustHouse011/bongz-portfolio/commit/e1bfd3a38587022543b5b4d2e8e5c944925234de) |
 | Approved-phases consolidation and Phase 14.3 review | [a07b4fe](https://github.com/JustHouse011/bongz-portfolio/commit/a07b4fe05f06f542c081c3077c829105c44ae15d) |
-| Current approved eZiTransact completion | The commit containing this record, subject to the verified-completion rule; [branch history](https://github.com/JustHouse011/bongz-portfolio/commits/codex/phase142-enl-editorial) and final delivery identify its SHA |
+| Current approved eZiTransact completion | [3968069](https://github.com/JustHouse011/bongz-portfolio/commit/3968069e38481984c59ff711a0170edc60445059) — pushed and remote-verified before formal closure |
 
 Recovery archives remain local. Only their verification documentation is committed. Main, production deployment, Figma sharing and client publication rights are separate owner-controlled gates.

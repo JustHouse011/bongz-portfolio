@@ -1,6 +1,6 @@
 # Phase 14.3 — approved eZiTransact integration and closure
 
-Status: **integration and validation complete; formal closure awaits remote checkpoint verification**. The owner formally approved the revised narrative and authorised this completion commit/push. The phase must not be marked closed until the local integration commit equals its GitHub branch commit.
+Status: **CLOSED**. The owner-approved narrative is integrated, applicable validation passed, and the integration commit was pushed and verified against the remote branch before this closure record was written.
 
 ## Integrated narrative
 
@@ -45,4 +45,6 @@ No Phase 15 workspace, Figma export, narrative preparation or creative direction
 
 ## Remote verification record
 
-The integration commit and verified remote SHA will be recorded after the first successful completion push. Formal closed status is recorded only after that verification. Existing Git identity must remain Bongani Nombamba — JustHouse011 with the verified existing noreply address; no automated authorship or attribution trailers are permitted.
+Integration checkpoint: [3968069e38481984c59ff711a0170edc60445059](https://github.com/JustHouse011/bongz-portfolio/commit/3968069e38481984c59ff711a0170edc60445059). Local and remote branch SHAs matched after the successful push. Author and committer: Bongani Nombamba <320812876+JustHouse011@users.noreply.github.com>. No automated author, committer, co-author or attribution trailer was added.
+
+This documentation-only closure record follows that verified integration checkpoint. Its final GitHub SHA and clean working-tree confirmation are supplied in the owner handover. Git operations return to read-only after the authorised closure push. Phase 15 remains not started.
