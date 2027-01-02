@@ -1,6 +1,16 @@
 # Portfolio project status and control
 
-Authoritative branch: `codex/phase142-enl-editorial`. Owner: Bongani Nombamba — JustHouse011. Git writes require explicit owner authorisation; the current authorisation covers the Phase 14.3 completion checkpoint and push only.
+Authoritative branch: `codex/phase142-enl-editorial`. Owner: Bongani Nombamba — JustHouse011. Git writes require explicit owner authorisation. The owner has now authorised merging the approved Phase 14.3 checkpoint into main for pre-launch cross-device testing through the existing Vercel Git integration.
+
+## Approved development and pre-launch testing workflow
+
+1. Development occurs on `codex/phase142-enl-editorial`.
+2. Each phase receives applicable validation and explicit owner approval.
+3. Completed, approved phases are committed and pushed using the verified owner identity.
+4. An approved checkpoint may be merged into `main` only with explicit owner authorisation. Prefer fast-forward merges; stop on conflicts. Never force-push or rewrite history.
+5. The existing Vercel Git integration serves the approved main version at https://bongz-portfolio.vercel.app for cross-device testing. Check the deployment status and live behaviour; distinguish verified results from inaccessible or incomplete checks.
+
+The owner-approved source checkpoint is `7a5148cda8e015d1198ec6e2386aee1a6719b458`. This governance update changes documentation only. The authorised main deployment is **pre-launch testing**, not the official public launch. The fixed launch deadline remains **Thursday, 7 January 2027**. Publication/privacy gates, CRM Coming soon, client rights and private Figma sharing remain unchanged. No additional features or Phase 15 work are authorised. Git returns to read-only after this authorised merge/push is complete.
 
 ## Fixed launch constraint
 

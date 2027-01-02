@@ -16,3 +16,7 @@ The Pink Plug replaces ApricityZen HRM in the initial launch plan. This roadmap 
 Remaining launch-readiness work must fit the fixed deadline without unapproved features or extensions. If a prerequisite cannot be met, record the exact blocker and obtain an owner decision rather than silently extending the sprint, weakening a gate or claiming completion.
 
 The detailed launch gates are in [launch-checklist.md](launch-checklist.md); approvals and frozen case studies are in [project-status.md](project-status.md).
+
+## Authorised pre-launch testing workflow
+
+Approved phases are validated and owner-approved on `codex/phase142-enl-editorial`, then committed and pushed. Main merges require explicit owner authorisation. The owner has authorised the approved Phase 14.3 checkpoint and this governance update to reach main through a fast-forward merge, allowing the existing Vercel integration to serve https://bongz-portfolio.vercel.app for cross-device testing. Deployment status and live validation must be reported accurately. This is pre-launch testing, not official launch; the deadline remains **Thursday, 7 January 2027**. CRM and other publication/privacy gates remain unchanged. Phase 15 is not started.
