@@ -1,0 +1,107 @@
+[
+  {
+    "id": "summary",
+    "number": "00",
+    "existingHeading": "The one-minute version",
+    "proposedHeading": "One account. A connected merchant experience.",
+    "existingNavigation": "In one minute"
+  },
+  {
+    "id": "introduction",
+    "number": "01",
+    "existingHeading": "Introduction",
+    "proposedHeading": "Designing for the whole business",
+    "existingNavigation": "Introduction"
+  },
+  {
+    "id": "world",
+    "number": "02",
+    "existingHeading": "The merchant’s world",
+    "proposedHeading": "Different payment channels. One merchant.",
+    "existingNavigation": "The merchant"
+  },
+  {
+    "id": "role",
+    "number": "03",
+    "existingHeading": "My role",
+    "proposedHeading": "My Role & Contribution",
+    "existingNavigation": "My role"
+  },
+  {
+    "id": "problem",
+    "number": "04",
+    "existingHeading": "Understanding the problem",
+    "proposedHeading": "Product strategy around merchant intent",
+    "existingNavigation": "The problem"
+  },
+  {
+    "id": "structure",
+    "number": "05",
+    "existingHeading": "Structuring the product",
+    "proposedHeading": "One account. Clear routes to the work.",
+    "existingNavigation": "Structure"
+  },
+  {
+    "id": "onboarding",
+    "number": "06",
+    "existingHeading": "Opening the door",
+    "proposedHeading": "An understandable start to a financial relationship",
+    "existingNavigation": "Sign-up"
+  },
+  {
+    "id": "applications",
+    "number": "07",
+    "existingHeading": "Applying for a product",
+    "proposedHeading": "Complex applications. A familiar structure.",
+    "existingNavigation": "Applications"
+  },
+  {
+    "id": "dashboard",
+    "number": "08",
+    "existingHeading": "Seeing the business",
+    "proposedHeading": "From a financial overview to the record behind it",
+    "existingNavigation": "Dashboard"
+  },
+  {
+    "id": "money",
+    "number": "09",
+    "existingHeading": "Moving money",
+    "proposedHeading": "Make every payment understandable",
+    "existingNavigation": "Money"
+  },
+  {
+    "id": "phone",
+    "number": "10",
+    "existingHeading": "From desktop to phone",
+    "proposedHeading": "A payment experience for the shop floor",
+    "existingNavigation": "Phone"
+  },
+  {
+    "id": "identity",
+    "number": "11",
+    "existingHeading": "A visual identity with rhythm",
+    "proposedHeading": "A distinctive identity with a practical role",
+    "existingNavigation": "Identity"
+  },
+  {
+    "id": "system",
+    "number": "12",
+    "existingHeading": "From patterns to a system",
+    "proposedHeading": "A scalable design language",
+    "existingNavigation": "System"
+  },
+  {
+    "id": "outcomes",
+    "number": "13",
+    "existingHeading": "Outcomes and evaluation",
+    "proposedHeading": "Product outcomes, quality & continuous improvement",
+    "existingNavigation": "Outcomes"
+  },
+  {
+    "id": "experience",
+    "number": "14",
+    "existingHeading": "Five journeys to explore",
+    "proposedHeading": "Explore the journeys. Understand the decisions.",
+    "existingNavigation": "Experience"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "source": {
+    "archive": "checkpoints/phase142a-final-editorial-review-20261229-100929.zip",
+    "files": 1170,
+    "sha256": "939a53eaf6d827b23745291a039153784053e37b89f94d716876f580d675addb",
+    "allMembersVerified": true
+  },
+  "baseCommit": "e1bfd3a38587022543b5b4d2e8e5c944925234de",
+  "status": "Uncommitted final editorial review. No push, merge or deployment.",
+  "evidence": {
+    "archive": "checkpoints/phase142a-review-evidence-20261229-100929.zip",
+    "files": 47,
+    "sha256": "f34aa42ecbbcc1a1e0835b2cc98c1cf96f4011df0640d0f154dfbc8abf056892",
+    "allMembersVerified": true
+  }
+}

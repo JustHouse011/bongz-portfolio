@@ -1,0 +1,30 @@
+{
+  "beforeConsolidation": {
+    "archive": "checkpoints/phase143-editorial-review-20270102-103155.zip",
+    "sha256": "f84054aa60bdcd101023d2ef84d4d9fa3f8503a299a4f5af1b227e67e8eca1f1",
+    "allMembersVerified": true,
+    "members": 2401,
+    "rootSourceFiles": 1181,
+    "approvedSourceFiles": 1170,
+    "reviewFiles": 50,
+    "gitMetadataIncluded": false,
+    "status": "Private editorial review only; existing public narrative unchanged; no Git writes, merge or deployment",
+    "enlApproval": "enl-final-approval.json"
+  },
+  "approvedEnl": {
+    "approval": "Phase 14.2A expressly approved by owner; no further eNL edits authorised",
+    "archive": "checkpoints/phase142a-final-approved-20261229-101709.zip",
+    "sha256": "939a53eaf6d827b23745291a039153784053e37b89f94d716876f580d675addb",
+    "files": 1170,
+    "allMembersVerified": true,
+    "matchesApprovedReviewSource": true,
+    "privateKeyComparisons": {
+      "passed": 0,
+      "skipped": 2,
+      "reason": "Required key unavailable through approved runtime environment at final review"
+    },
+    "applicationEditsThisPhase": 0
+  },
+  "archivesCommitted": false,
+  "note": "Archives remain local. Only verified relative filenames, hashes and member counts are version-controlled."
+}

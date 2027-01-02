@@ -1,0 +1,17 @@
+{
+  "targetBranch": "codex/phase142-enl-editorial",
+  "unpublishedTargetCommitsReviewed": [
+    "e1bfd3a38587022543b5b4d2e8e5c944925234de"
+  ],
+  "historyChangedFilesReviewed": 30,
+  "candidateFilesReviewed": 62,
+  "findings": [],
+  "rootUnpublishedHistoryExcluded": true,
+  "historyRewritten": false,
+  "rawEvidenceArchivesCredentialsAndCachesIncluded": false,
+  "privateKeyComparisons": {
+    "skipped": 2,
+    "passed": 0,
+    "reason": "Required runtime key not supplied; existing default production scan remains separate"
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "status": "Proposed prose only; no portfolio source replaced",
+  "chapters": [
+    {
+      "id": "summary",
+      "number": "00",
+      "existingHeading": "The one-minute version",
+      "proposedHeading": "One account. A connected merchant experience.",
+      "existingNavigation": "In one minute"
+    },
+    {
+      "id": "introduction",
+      "number": "01",
+      "existingHeading": "Introduction",
+      "proposedHeading": "Designing for the whole business",
+      "existingNavigation": "Introduction"
+    },
+    {
+      "id": "world",
+      "number": "02",
+      "existingHeading": "The merchant’s world",
+      "proposedHeading": "Different payment channels. One merchant.",
+      "existingNavigation": "The merchant"
+    },
+    {
+      "id": "role",
+      "number": "03",
+      "existingHeading": "My role",
+      "proposedHeading": "My Role & Contribution",
+      "existingNavigation": "My role"
+    },
+    {
+      "id": "problem",
+      "number": "04",
+      "existingHeading": "Understanding the problem",
+      "proposedHeading": "Product strategy around merchant intent",
+      "existingNavigation": "The problem"
+    },
+    {
+      "id": "structure",
+      "number": "05",
+      "existingHeading": "Structuring the product",
+      "proposedHeading": "One account. Clear routes to the work.",
+      "existingNavigation": "Structure"
+    },
+    {
+      "id": "onboarding",
+      "number": "06",
+      "existingHeading": "Opening the door",
+      "proposedHeading": "An understandable start to a financial relationship",
+      "existingNavigation": "Sign-up"
+    },
+    {
+      "id": "applications",
+      "number": "07",
+      "existingHeading": "Applying for a product",
+      "proposedHeading": "Complex applications. A familiar structure.",
+      "existingNavigation": "Applications"
+    },
+    {
+      "id": "dashboard",
+      "number": "08",
+      "existingHeading": "Seeing the business",
+      "proposedHeading": "From a financial overview to the record behind it",
+      "existingNavigation": "Dashboard"
+    },
+    {
+      "id": "money",
+      "number": "09",
+      "existingHeading": "Moving money",
+      "proposedHeading": "Make every payment understandable",
+      "existingNavigation": "Money"
+    },
+    {
+      "id": "phone",
+      "number": "10",
+      "existingHeading": "From desktop to phone",
+      "proposedHeading": "A payment experience for the shop floor",
+      "existingNavigation": "Phone"
+    },
+    {
+      "id": "identity",
+      "number": "11",
+      "existingHeading": "A visual identity with rhythm",
+      "proposedHeading": "A distinctive identity with a practical role",
+      "existingNavigation": "Identity"
+    },
+    {
+      "id": "system",
+      "number": "12",
+      "existingHeading": "From patterns to a system",
+      "proposedHeading": "A scalable design language",
+      "existingNavigation": "System"
+    },
+    {
+      "id": "outcomes",
+      "number": "13",
+      "existingHeading": "Outcomes and evaluation",
+      "proposedHeading": "Product outcomes, quality & continuous improvement",
+      "existingNavigation": "Outcomes"
+    },
+    {
+      "id": "experience",
+      "number": "14",
+      "existingHeading": "Five journeys to explore",
+      "proposedHeading": "Explore the journeys. Understand the decisions.",
+      "existingNavigation": "Experience"
+    }
+  ],
+  "visuals": [
+    {
+      "chapter": "world",
+      "scene": "row"
+    },
+    {
+      "chapter": "world",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "bizList"
+          }
+        ],
+        "caption": "Sign-up with the store type list open, starting with Spaza Shop"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "world",
+      "scene": "ecosystem"
+    },
+    {
+      "chapter": "problem",
+      "scene": "row"
+    },
+    {
+      "chapter": "problem",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "x4"
+          }
+        ],
+        "caption": "The eXpress application asking for business documents"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "problem",
+      "scene": "paper"
+    },
+    {
+      "chapter": "structure",
+      "scene": "row"
+    },
+    {
+      "chapter": "structure",
+      "scene": "menu"
+    },
+    {
+      "chapter": "structure",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "menu"
+          }
+        ],
+        "caption": "The Order Devices menu open on the dashboard, showing ePOS, ePay and eXpress"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "structure",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "tr"
+          }
+        ],
+        "caption": "The Transact page with six picture cards"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "onboarding",
+      "scene": "row"
+    },
+    {
+      "chapter": "onboarding",
+      "scene": "question"
+    },
+    {
+      "chapter": "onboarding",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "id"
+          }
+        ],
+        "caption": "Identity step, offering a South African ID or a passport"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "onboarding",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "cam"
+          }
+        ],
+        "caption": "Camera step for capturing the identity document"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "onboarding",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "ready"
+          }
+        ],
+        "caption": "Sign-up complete: You’re All Set!"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "applications",
+      "scene": "row"
+    },
+    {
+      "chapter": "applications",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "eWelcome"
+          }
+        ],
+        "caption": "The ePay welcome screen, listing what the merchant will need"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "applications",
+      "scene": "shape"
+    },
+    {
+      "chapter": "applications",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "safe"
+          }
+        ],
+        "caption": "Choosing between eZiSafe and The Boss Safe"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "applications",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "e8"
+          }
+        ],
+        "caption": "ePay review, with each section ticked and editable"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "dashboard",
+      "scene": "row"
+    },
+    {
+      "chapter": "dashboard",
+      "scene": "dashboard"
+    },
+    {
+      "chapter": "dashboard",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "hist"
+          }
+        ],
+        "caption": "Transaction history with balance, quick transfer and a table of movements"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "money",
+      "scene": "row"
+    },
+    {
+      "chapter": "money",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "who"
+          }
+        ],
+        "caption": "Choosing a beneficiary in a panel over the Transact page"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "money",
+      "scene": "payment"
+    },
+    {
+      "chapter": "phone",
+      "scene": "row"
+    },
+    {
+      "chapter": "phone",
+      "scene": "hand"
+    },
+    {
+      "chapter": "phone",
+      "figure": {
+        "k": "fig",
+        "layout": "narrow",
+        "items": [
+          {
+            "id": "bad"
+          }
+        ],
+        "caption": "Wrong PIN message"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "identity",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "welcome"
+          }
+        ],
+        "caption": "Sign-up welcome with the tile pattern and logo"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "identity",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "system-top"
+          }
+        ],
+        "caption": "Colours and type, from the design system described in the next chapter"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "system",
+      "scene": "row"
+    },
+    {
+      "chapter": "system",
+      "scene": "drift"
+    },
+    {
+      "chapter": "system",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "before-after"
+          }
+        ],
+        "caption": "Before and after: outline button and menu text"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "system",
+      "figure": {
+        "k": "fig",
+        "layout": "full",
+        "items": [
+          {
+            "id": "system-components"
+          }
+        ],
+        "caption": "Buttons, fields and lists in their different states"
+      },
+      "status": "Keep existing image, proportions, placement and behaviour"
+    },
+    {
+      "chapter": "experience",
+      "scene": "row"
+    },
+    {
+      "chapter": "experience",
+      "scene": "wall"
+    }
+  ],
+  "walkthroughs": [
+    {
+      "t": "Open an account",
+      "steps": [
+        {
+          "id": "welcome",
+          "text": "Choose to sign up."
+        },
+        {
+          "id": "goal3",
+          "text": "Say what you want from eZiTransact. This comes before any form."
+        },
+        {
+          "id": "bizDone",
+          "text": "Add the business name, the type of store and how to reach you."
+        },
+        {
+          "id": "addrDone",
+          "text": "Say where the business trades."
+        },
+        {
+          "id": "code",
+          "text": "Enter the code sent to the phone."
+        },
+        {
+          "id": "id",
+          "text": "Prove who you are with a South African ID or a passport."
+        },
+        {
+          "id": "cam",
+          "text": "Take a picture of the document."
+        },
+        {
+          "id": "ready",
+          "text": "The account is open."
+        }
+      ]
+    },
+    {
+      "t": "Apply for ePay",
+      "steps": [
+        {
+          "id": "eWelcome",
+          "text": "See which documents are needed before starting."
+        },
+        {
+          "id": "e2d",
+          "text": "Choose the type of business and the industry."
+        },
+        {
+          "id": "e5d",
+          "text": "Say where settlements should go, and how often."
+        },
+        {
+          "id": "e6d",
+          "text": "Describe how the business trades."
+        },
+        {
+          "id": "e7",
+          "text": "Choose the payment types to accept."
+        },
+        {
+          "id": "e8",
+          "text": "Check every section, then confirm and sign."
+        },
+        {
+          "id": "eEnd",
+          "text": "Find out what happens next, and when."
+        }
+      ]
+    },
+    {
+      "t": "Apply for eXpress",
+      "steps": [
+        {
+          "id": "safe",
+          "text": "Compare the two safes by the same facts."
+        },
+        {
+          "id": "x2d",
+          "text": "Describe the business."
+        },
+        {
+          "id": "x4",
+          "text": "See which business documents to upload."
+        },
+        {
+          "id": "x6b",
+          "text": "Say who owns the business."
+        },
+        {
+          "id": "x10",
+          "text": "Upload the owner’s documents."
+        },
+        {
+          "id": "xEnd",
+          "text": "The application is in for review."
+        }
+      ]
+    },
+    {
+      "t": "Send money",
+      "steps": [
+        {
+          "id": "tr",
+          "text": "Start with the balance: R24,200."
+        },
+        {
+          "id": "who",
+          "text": "Choose who to pay."
+        },
+        {
+          "id": "amt",
+          "text": "Enter R300."
+        },
+        {
+          "id": "pin",
+          "text": "Confirm with a PIN."
+        },
+        {
+          "id": "paid",
+          "text": "The receipt shows R302 paid, the R2 fee and R300 received."
+        },
+        {
+          "id": "tr2",
+          "text": "The balance is now R23,898."
+        },
+        {
+          "id": "hist",
+          "text": "The transfer is the first line in the history."
+        }
+      ]
+    },
+    {
+      "t": "Pay with QR on a phone",
+      "steps": [
+        {
+          "id": "home",
+          "text": "Scan sits in the centre of the tab bar."
+        },
+        {
+          "id": "scan",
+          "text": "Place the code between the guides."
+        },
+        {
+          "id": "pay",
+          "text": "Pay R25 to the shop."
+        },
+        {
+          "id": "bad",
+          "text": "A wrong PIN is explained, and the entry is cleared."
+        },
+        {
+          "id": "p2",
+          "text": "Try again."
+        },
+        {
+          "id": "ok",
+          "text": "The receipt gives the same facts as on the desktop."
+        }
+      ]
+    }
+  ],
+  "prototype": "Existing integration and publication configuration untouched; no master URLs copied"
+}

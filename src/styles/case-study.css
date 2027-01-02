@@ -41,10 +41,10 @@ body:has(.case-study-page) .header :is(a,button){pointer-events:auto}
 .case-body{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(40px,6vw,110px);padding:16vh 7.5% 18vh}
 .case-sections{max-width:1120px}
 .case-section{padding:0 0 clamp(110px,17vh,190px);scroll-margin-top:110px}
-.case-section>h2{font-size:var(--type-h2-size);line-height:var(--type-h2-line-height);letter-spacing:var(--type-h2-tracking);margin:0 0 clamp(28px,4vh,44px);max-width:13em;text-wrap:balance}
+.case-section>h2{font-family:var(--type-h2-family);font-size:var(--type-h2-size);font-weight:var(--type-h2-weight);line-height:var(--type-h2-line-height);letter-spacing:var(--type-h2-tracking);word-spacing:var(--type-h2-word-spacing);margin:0 0 clamp(28px,4vh,44px);max-width:13em;text-wrap:balance}
 .case-section>h2:focus{outline:none}
 .case-section>h2:focus-visible{outline:1px solid var(--gold);outline-offset:12px}
-.case-prose{max-width:66ch;font-size:var(--type-body-size);line-height:var(--type-body-line-height);font-weight:var(--type-body-weight)}
+.case-prose{max-width:66ch;font-family:var(--type-body-family);font-size:var(--type-body-size);line-height:var(--type-body-line-height);letter-spacing:var(--type-body-tracking);word-spacing:var(--type-body-word-spacing);font-weight:var(--type-body-weight)}
 .case-prose p{margin:0 0 1.15em}
 .case-level{display:inline-flex;gap:4px;margin-bottom:72px;border-bottom:1px solid var(--case-rule)}
 .case-level button,.case-controls button{min-height:44px;padding:0 4px;margin-right:22px;font-size:14px;font-weight:400;color:var(--case-muted);border-bottom:2px solid transparent;transition:color var(--motion-fast),border-color var(--motion-fast)}
@@ -64,10 +64,10 @@ body:has(.case-study-page) .header :is(a,button){pointer-events:auto}
 /* Evidence */
 .case-section :is(.case-stills,.case-scene){margin:clamp(32px,5vh,52px) 0 0}
 .case-section>.case-group+.case-group{margin-top:clamp(64px,10vh,104px)}
-.case-prose h3{font-size:var(--type-h3-size);line-height:var(--type-h3-line-height);letter-spacing:var(--type-h3-tracking);font-weight:var(--type-h3-weight);color:var(--text-primary);margin:0 0 16px;text-wrap:balance}
+.case-prose h3{font-family:var(--type-h3-family);font-size:var(--type-h3-size);line-height:var(--type-h3-line-height);letter-spacing:var(--type-h3-tracking);word-spacing:var(--type-h3-word-spacing);font-weight:var(--type-h3-weight);color:var(--text-primary);margin:0 0 16px;text-wrap:balance}
 .case-prose strong{font-weight:600;color:var(--text-primary)}
 .case-intro{font-size:clamp(22px,2.3vw,36px);font-weight:300;line-height:1.35;letter-spacing:-.02em;max-width:26em;margin:0 0 clamp(90px,15vh,160px);color:var(--text-primary);text-wrap:pretty}
-.case-chapter{font-size:15px;line-height:1.5;margin:0 0 16px;color:var(--gold)}
+.case-chapter{font-family:var(--type-eyebrow-family);font-size:var(--type-eyebrow-size);font-weight:var(--type-eyebrow-weight);line-height:var(--type-eyebrow-line-height);letter-spacing:var(--type-eyebrow-tracking);word-spacing:var(--type-eyebrow-word-spacing);text-transform:uppercase;margin:0 0 16px;color:var(--gold)}
 .case-prose h4{margin:28px 0 8px;font-size:15px;letter-spacing:0;line-height:1.5;font-weight:400;color:var(--gold)}
 .case-question{margin:clamp(36px,6vh,60px) 0 0;max-width:30em}
 .case-prose .case-question p{margin:0;font-size:clamp(22px,2.3vw,36px);font-weight:300;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);text-wrap:pretty}

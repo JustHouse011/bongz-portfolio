@@ -1,0 +1,19 @@
+{
+  "verifiedAgainst": "checkpoints/phase142-editorial-draft-20261229-095818.zip",
+  "changedFiles": [
+    "src/case-studies/caseStudies.test.ts",
+    "src/case-studies/enl-mutual-bank/story.json",
+    "src/case-studies/enl-mutual-bank/storyFiles.ts",
+    "src/case-studies/enl-mutual-bank/study.ts",
+    "tests/case-study.spec.ts"
+  ],
+  "allOtherTrackedSourceFilesIdentical": true,
+  "chapterIdsOrderAndTonePreserved": 15,
+  "decisionVisualsPreserved": 6,
+  "customerExperienceGroupsPreserved": 7,
+  "allAssetsUnchanged": true,
+  "allNonFidelityDiagramsPreserved": true,
+  "approvedVisualMotionAndGateFilesMatched": 18,
+  "preparationReferencesInNarrativeAndProductionText": 0,
+  "fidelityPresentationAbsentFromProduction": true
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "introduction",
+    "heading": "A unified digital banking experience",
+    "navigation": "Introduction"
+  },
+  {
+    "id": "context",
+    "heading": "Complex requirements. One coherent experience.",
+    "navigation": "Context and challenge"
+  },
+  {
+    "id": "objectives",
+    "heading": "Designing for moments that matter",
+    "navigation": "Design priorities"
+  },
+  {
+    "id": "discovery",
+    "heading": "Product strategy & customer intent",
+    "navigation": "Product strategy"
+  },
+  {
+    "id": "approach",
+    "heading": "From requirements to experience",
+    "navigation": "Approach"
+  },
+  {
+    "id": "architecture",
+    "heading": "One architecture. Connected services.",
+    "navigation": "Architecture"
+  },
+  {
+    "id": "contribution",
+    "heading": "My Role & Contribution",
+    "navigation": "My contribution"
+  },
+  {
+    "id": "decisions",
+    "heading": "The decisions behind the experience",
+    "navigation": "Design decisions"
+  },
+  {
+    "id": "experience",
+    "heading": "Banking through the customer’s eyes",
+    "navigation": "Customer journeys"
+  },
+  {
+    "id": "system",
+    "heading": "A scalable design language",
+    "navigation": "Design language"
+  },
+  {
+    "id": "engineering",
+    "heading": "Design to Code",
+    "navigation": "Design to Code"
+  },
+  {
+    "id": "validation",
+    "heading": "Validation & Quality Assurance",
+    "navigation": "Quality assurance"
+  },
+  {
+    "id": "outcomes",
+    "heading": "Product outcomes & impact",
+    "navigation": "Outcomes & impact"
+  },
+  {
+    "id": "evaluation",
+    "heading": "Reflection & continuous improvement",
+    "navigation": "Reflection"
+  },
+  {
+    "id": "conclusion",
+    "heading": "Designed for clarity. Engineered for continuity.",
+    "navigation": "Conclusion"
+  }
+]

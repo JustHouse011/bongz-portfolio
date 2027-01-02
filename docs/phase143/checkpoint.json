@@ -1,0 +1,12 @@
+{
+  "archive": "checkpoints/phase143-editorial-review-20270102-103155.zip",
+  "sha256": "f84054aa60bdcd101023d2ef84d4d9fa3f8503a299a4f5af1b227e67e8eca1f1",
+  "allMembersVerified": true,
+  "members": 2401,
+  "rootSourceFiles": 1181,
+  "approvedSourceFiles": 1170,
+  "reviewFiles": 50,
+  "gitMetadataIncluded": false,
+  "status": "Private editorial review only; existing public narrative unchanged; no Git writes, merge or deployment",
+  "enlApproval": "enl-final-approval.json"
+}

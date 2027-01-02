@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "width": 360,
+      "chapters": 15,
+      "decisions": 6,
+      "chapterLinks": true,
+      "reviewNavigation": true,
+      "noHorizontalOverflow": true,
+      "terminology": true
+    },
+    {
+      "width": 390,
+      "chapters": 15,
+      "decisions": 6,
+      "chapterLinks": true,
+      "reviewNavigation": true,
+      "noHorizontalOverflow": true,
+      "terminology": true
+    },
+    {
+      "width": 768,
+      "chapters": 15,
+      "decisions": 6,
+      "chapterLinks": true,
+      "reviewNavigation": true,
+      "noHorizontalOverflow": true,
+      "terminology": true
+    },
+    {
+      "width": 1440,
+      "chapters": 15,
+      "decisions": 6,
+      "chapterLinks": true,
+      "reviewNavigation": true,
+      "noHorizontalOverflow": true,
+      "terminology": true
+    }
+  ],
+  "verifiedImages": 12,
+  "errors": []
+}

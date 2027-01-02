@@ -30,8 +30,14 @@ describe('eNL case study content',()=>{
   for(const phrase of [/64 of 76/,/clipping/i,/overflow/i,/inline styling/i,/hard-?coded/i,/any 4-digit/i,/Save For Later does not/i,/NaN/])expect(publicText).not.toMatch(phrase);
  });
  it('states the limits of the evidence',()=>{
-  for(const phrase of [/runs on simulated banking data/,/research with real customers/,/Figma Make/,/retrospective design system documentation based on the original product interfaces, produced in Figma with AI assistance/])expect(publicText).toMatch(phrase);
+  for(const phrase of [/runs on simulated banking data/,/research with real customers/,/existing interface foundation/,/retrospective design system documentation based on the original product interfaces/])expect(publicText).toMatch(phrase);
  });
+ it('keeps the approved editorial headings and excludes pixel-fidelity presentation',()=>{
+  expect(study.sections.map(s=>s.chapter.title)).toEqual(["A unified digital banking experience", "Complex requirements. One coherent experience.", "Designing for moments that matter", "Product strategy & customer intent", "From requirements to experience", "One architecture. Connected services.", "My Role & Contribution", "The decisions behind the experience", "Banking through the customer’s eyes", "A scalable design language", "Design to Code", "Validation & Quality Assurance", "Product outcomes & impact", "Reflection & continuous improvement", "Designed for clarity. Engineered for continuity."]);
+  expect(publicText).not.toMatch(/pixel.by.pixel|three.per.cent|fidelity|asset exclusions|reconstruction method/i);
+  expect(study.storyData!.diagrams).not.toHaveProperty('fidelity');
+ });
+ it('keeps preparation-tool references out while preserving factual ownership',()=>{expect(publicText).not.toMatch(/AI[- ]assist|Figma Make|ChatGPT|Claude|Codex|Copilot|artificial intelligence/i)});
  it('claims only what the owner confirmed',()=>{
   expect(publicText).not.toMatch(/I (later )?rebuilt|I set the rules|chose what not to fix|I changed the (prototype|check)|Direction and judgment/);
   const credit=blocks.find(b=>b.k==='scene'&&b.scene.type==='credit');expect(credit?.k==='scene'&&credit.scene.type==='credit'&&credit.scene.items.filter(i=>i.claim).map(i=>i.title)).toEqual(['Customer Portal']);
@@ -49,7 +55,7 @@ describe('the editorial standard of Phase 11.8',()=>{
   for(const text of Object.values(texts)){expect(text.match(/Demonstration data/g)).toHaveLength(1);expect(text).toMatch(/retrospective(ly)? d(ocumented|esign system documentation)/)}
  });
  it('ends each study with its closing statement',()=>{
-  expect(study.storyData!.close.statement).toMatch(/uncompromising commitment to the customer experience\.$/);expect(ezitransact.storyData!.close.statement).toBe('Complexity is often unavoidable.\nConfusion should not be.');
+  expect(study.storyData!.close.statement).toBe('Designed for clarity. Engineered for continuity.');expect(ezitransact.storyData!.close.statement).toBe('Complexity is often unavoidable.\nConfusion should not be.');
   for(const s of [study,ezitransact])expect(s.sections.at(-1)!.story!.blocks.at(-1)!.k).toBe('close');
  });
 });

@@ -1,6 +1,6 @@
 import type {CaseStudy,Evidence,NarrativeChapter,Still,StoryBlock,StoryChapter,StoryData,ViewportImage} from '../types';
-import narrative from './narrative.json';
-import story from './story.json';
+import {disciplines} from './narrative.json';
+import {meta,chapters as storyChapters,pictures,diagrams,demo} from './story.json';
 import {effort,routeMap} from './journeys';
 import {prototype} from './prototype';
 import desktopHome from './assets/desktop-home.webp';
@@ -21,9 +21,8 @@ import transferConfirm from './assets/transfer-confirm.webp';
 import transferDone from './assets/transfer-done.webp';
 
 /**
- * The story approved on 18 December 2026 (Phase 10.8), generated into story.json by scripts/phase108/build-portfolio.mjs.
- * scripts/phase118/editorial.mjs then applies the final wording of Phase 11.8.
- * The approved scenes of Phase 10 are placed in it as the Phase 10.8 storyboard describes.
+ * Phase 14.2A editorial draft in story.json is the current narrative source.
+ * Historical generators must not overwrite it. Approved scenes retain their existing placement.
  */
 const home:ViewportImage[]=[
  {kind:'desktop',label:'Desktop',width:1440,height:900,src:desktopHome,alt:'Portal dashboard on desktop, with the menu beside the content'},
@@ -46,9 +45,9 @@ const scenes={
   through:{items:['Prove who you are','Confirm before money moves','Name who owns the company'],result:'The customer sees these, with a reason'},
   absorbed:{items:['A new layout for each service','Where did I stop?','Which step comes next?'],result:'These stop here'}},
  credit:{type:'credit',items:[
-  {title:'Figma Make project',text:'Where the code began'},
+  {title:'Interface foundation',text:'Starting point for implementation'},
   {title:'Customer Portal',text:'The working front end',claim:{title:'Frontend Engineer',text:'Account applications, payments and transfers, the dashboard, shared navigation and responsive behaviour'}},
-  {title:'Design system',text:'Rebuilt with AI assistance'},
+  {title:'Design system',text:'Retrospective interface documentation'},
  ]},
  steps:{type:'steps',label:'Five screens from a personal application',alternative:'The alternative: one long form',
   cards:[
@@ -71,7 +70,7 @@ const scenes={
   {...home[1],target:{x:0,y:0,w:70,h:1024},note:'Always in view, narrow.'},
   {...home[2],src:mobileMenu,alt:'Portal on a phone, with the menu open as a drawer over the dashboard',target:{x:0,y:0,w:177,h:844},note:'Opens when asked for.'},
  ]},
- ledger:{type:'ledger',items:[{label:'What exists',value:'32 journeys',text:'that can be followed to the end in the Figma prototype'},{label:'What does not',value:'Customer evidence',text:'There is no customer testing yet',missing:true}]},
+ ledger:{type:'ledger',items:[{label:'Prototype exploration',value:'32 journeys',text:'Task paths that can be followed from entry to result'},{label:'Next evidence',value:'Customer research',text:'Observe comprehension, recovery and task completion',missing:true}]},
  effort,routeMap,
 } satisfies Record<string,Evidence>;
 type Scene=keyof typeof scenes;
@@ -102,18 +101,18 @@ function place(chapter:StoryChapter):StoryBlock[]{
  }
  return blocks;
 }
-const chapters=story.chapters as StoryChapter[];
-export const storyData:StoryData={pictures:story.pictures as StoryData['pictures'],diagrams:story.diagrams as StoryData['diagrams'],
- demo:{title:'Walk through the portal',journeys:story.demo},uncropped:['apply-errors'],
- close:{statement:'Great digital banking experiences are built at the intersection of thoughtful design, reliable engineering and an uncompromising commitment to the customer experience.',label:'Next project',title:'eZiTransact'},
+const chapters=storyChapters as StoryChapter[];
+export const storyData:StoryData={pictures:pictures as StoryData['pictures'],diagrams:diagrams as StoryData['diagrams'],
+ demo:{title:'Walk through the portal',journeys:demo},uncropped:['apply-errors'],
+ close:{statement:'Designed for clarity. Engineered for continuity.',label:'Next project',title:'eZiTransact'},
  files:()=>import('./storyFiles'),
 };
 const emptyChapter=(c:StoryChapter):NarrativeChapter=>({number:+c.n,label:c.nav,title:c.title,blocks:[]});
 export const study:CaseStudy={
  id:'enl-mutual-bank',index:'01',title:'eNL Mutual Bank Customer Portal',headingLines:['eNL MUTUAL','BANK.'],
- summary:story.meta.headline,role:'Frontend Engineer',platform:'Responsive banking portal',
+ summary:meta.headline,role:'Frontend Engineer',platform:'Responsive banking portal',
  field:{base:'#592083',light:'#7c539c'},
- opening:{context:narrative.disciplines,statement:'One portal, three viewports, drawn at the same scale.',devices:home,disclosure:'Working frontend'},
+ opening:{context:disciplines,statement:'One portal, three viewports, drawn at the same scale.',devices:home,disclosure:'Working frontend'},
  sections:chapters.map(c=>({id:c.id,nav:c.nav,chapter:emptyChapter(c),story:{...c,blocks:place(c)}})),
  storyData,prototype:prototype&&{before:'conclusion',config:prototype},
 };
