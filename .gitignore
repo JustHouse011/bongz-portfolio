@@ -98,3 +98,7 @@ Thumbs.db
 # Owner-approved Phase 14.3 completion documentation.
 !/docs/phase143/completion.md
 !/docs/phase143/integration-verification.json
+
+# Public hosting configuration; local hosting state remains excluded.
+!/vercel.json
+/.vercel/

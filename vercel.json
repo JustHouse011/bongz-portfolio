@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/expertise", "destination": "/index.html" },
+    { "source": "/work/enl-mutual-bank", "destination": "/index.html" },
+    { "source": "/work/ezitransact", "destination": "/index.html" }
+  ]
+}

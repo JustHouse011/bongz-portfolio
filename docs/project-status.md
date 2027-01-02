@@ -14,6 +14,8 @@ The owner-approved source checkpoint is `7a5148cda8e015d1198ec6e2386aee1a6719b45
 
 ## Fixed launch constraint
 
+The first live pre-launch check found that client-side navigation worked but direct About, Expertise, eNL and eZiTransact URLs returned HTTP 404. The hosting correction in `vercel.json` rewrites only those four enabled routes to the existing application entry point. There is no catch-all rewrite: CRM, development previews, documentation and private paths remain excluded. Application source, assets, cinematic sequences and build-time publication gates are unchanged. The post-deployment owner handover records the live verification result.
+
 The seven-day launch sprint commenced on **1 January 2027**. The confirmed deadline is **Thursday, 7 January 2027**. The owner has not authorised an extension or additional features. [Roadmap](roadmap.md) and [launch checklist](launch-checklist.md) use the same deadline.
 
 Initial launch scope now includes **The Pink Plug as Phase 15** in place of **ApricityZen HRM**, which is deferred until after launch. Phase 15 has not begun and requires a new explicit owner instruction after Phase 14.3 closure. No workspace inspection, Figma export, narrative preparation or creative direction for it is included here.
