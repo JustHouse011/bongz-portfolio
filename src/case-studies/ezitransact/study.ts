@@ -3,10 +3,8 @@ import type {CaseStudy,StoryBlock,StoryChapter,StoryData} from '../types';
 import story from './story.json';
 import dashboard from './assets/story/dash.webp';
 import {prototype} from './prototype';
-/**
- * The text approved on 19 December 2026 (Phase 11.2), turned into story.json by scripts/phase114/build.py.
- * scripts/phase118/editorial.mjs then applies the final wording of Phase 11.8.
- * The scenes follow the storyboard approved the same day (Phase 11.3).
+/** Phase 14.3 owner-approved narrative is integrated in story.json from docs/phase143/ezitransact-narrative.md.
+ * Preserve the approved scenes; historical text generators must not overwrite this source.
  */
 const part=(name:keyof typeof import('./scenes'))=>lazy(async()=>({default:(await import('./scenes'))[name]}));
 export const scenes={row:part('TileRow'),ecosystem:part('EcosystemScene'),paper:part('PaperScene'),menu:part('MenuScene'),question:part('QuestionScene'),shape:part('ShapeScene'),dashboard:part('DashboardScene'),payment:part('PaymentScene'),hand:part('HandScene'),drift:part('DriftScene'),wall:part('WallScene')};
@@ -21,7 +19,7 @@ const storyData:StoryData={
 };
 export const study:CaseStudy={
  id:'ezitransact',index:'02',title:'eZiTransact',headingLines:['eZiTransact.'],
- summary:'One account for every way a shop gets paid.',role:'Senior UX/UI Designer',platform:'Merchant portal, desktop and phone',
+ summary:'One account. A connected merchant experience.',role:'Senior UX/UI Designer',platform:'Merchant portal, desktop and phone',
  field:{base:'#0a0a0a',light:'#1b1b1f'},
  opening:{context:'Merchant payments, product design and visual identity',statement:'Many separate parts. One account.',disclosure:'Built and launched',
   devices:[{kind:'desktop',label:'Desktop',width:1440,height:1024,src:dashboard,alt:story.meta.hero}],

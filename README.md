@@ -2,6 +2,17 @@
 
 A cinematic React and TypeScript portfolio for Bongani Nombamba, Digital Solutions Architect and Creative Technologist.
 
+## Current project control
+
+The authoritative development branch is `codex/phase142-enl-editorial`. Current decisions supersede the historical implementation notes below:
+
+- [Project status, approvals and verified checkpoints](docs/project-status.md)
+- [Roadmap and fixed launch deadline](docs/roadmap.md)
+- [Launch checklist and limitations](docs/launch-checklist.md)
+- [Phase 14.3 integration and closure record](docs/phase143/completion.md)
+
+The launch sprint runs **1–7 January 2027**, with a fixed deadline of **Thursday, 7 January 2027**. The Pink Plug is Phase 15 in the initial launch scope; ApricityZen HRM is deferred until after launch. Phase 15 requires a new explicit owner instruction and has not begun.
+
 ## Technology
 
 - React 19 and TypeScript
@@ -27,7 +38,7 @@ The homepage contains five fullscreen sections:
 
 Project content is typed and configured in `src/config/featuredProjects.ts`. Reusable project rendering lives in `src/components/projects/`. The shared fullscreen parallax controller is `src/hooks/useFullscreenParallax.ts`.
 
-The other case-study routes are reserved in configuration but are not implemented until explicitly requested.
+The CRM case study is implemented for local review but remains disabled in the default production build. The existing Apricity placeholder is deferred from the initial launch scope. This documentation update does not change either publication gate or the approved homepage.
 
 ## Routes
 

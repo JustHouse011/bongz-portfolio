@@ -52,7 +52,8 @@ describe('the editorial standard of Phase 11.8',()=>{
   for(const [name,text] of Object.entries(texts))for(const phrase of [/fictional|fictitious|invented|made-up|dummy|mock data|fake data/i,/for (this|the) portfolio|portfolio-only/i,/demonstration purposes|testing purposes|development preview|internal review|awaiting approval|work in progress/i,/no real money|real transaction|no live banking/i,/not part of the original delivery|reconstructed for/i,/thank you for reading/i])expect(text,name).not.toMatch(phrase);
  });
  it('gives the data notice once in each study, and keeps the design system dated honestly',()=>{
-  for(const text of Object.values(texts)){expect(text.match(/Demonstration data/g)).toHaveLength(1);expect(text).toMatch(/retrospective(ly)? d(ocumented|esign system documentation)/)}
+  for(const text of Object.values(texts))expect(text.match(/Demonstration data/g)).toHaveLength(1);
+  expect(texts.enl).toMatch(/retrospective(ly)? d(ocumented|esign system documentation)/);expect(texts.ezitransact).toMatch(/retrospective reference drawn from the product interfaces/);expect(texts.ezitransact).toMatch(/separately from the original product delivery/)
  });
  it('ends each study with its closing statement',()=>{
   expect(study.storyData!.close.statement).toBe('Designed for clarity. Engineered for continuity.');expect(ezitransact.storyData!.close.statement).toBe('Complexity is often unavoidable.\nConfusion should not be.');

@@ -94,3 +94,7 @@ Thumbs.db
 !/docs/phase143-consolidation/history/
 /docs/phase143-consolidation/history/*
 !/docs/phase143-consolidation/history/*.md
+
+# Owner-approved Phase 14.3 completion documentation.
+!/docs/phase143/completion.md
+!/docs/phase143/integration-verification.json

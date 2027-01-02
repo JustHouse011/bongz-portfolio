@@ -1,0 +1,76 @@
+{
+  "chapterIdentifiersOrderNavigationAndTone": 15,
+  "decisions": 6,
+  "visualSequencesAndFigureObjects": "identical",
+  "picturesAndWalkthroughData": "identical",
+  "approvedMarkdownUnchanged": true,
+  "approvedMarkdownSha256": "d75b75c2b12b59a1d28410d034e5b410b89213de79092f21beee2dd1caeba361",
+  "eNLAndCRMSourceFiles": "identical",
+  "typographyMotionStylesAndAssets": "identical",
+  "prototypeIntegrationFiles": "identical",
+  "sourceChanges": [
+    "src/case-studies/caseStudies.test.ts",
+    "src/case-studies/ezitransact/ezitransact.test.ts",
+    "src/case-studies/ezitransact/story.json",
+    "src/case-studies/ezitransact/study.ts"
+  ],
+  "launchDeadline": "Thursday, 7 January 2027",
+  "sprintStart": "1 January 2027",
+  "phase15": "The Pink Plug; not started; requires explicit instruction",
+  "ApricityZenHRM": "deferred until after launch",
+  "recovery": {
+    "archive": "checkpoints/phase143-before-integration-20270102-153052.zip",
+    "sha256": "d2962f8debbb1211b0c63e2e49805956689dcaee615072df9ad00f507604f5f7",
+    "files": 1221,
+    "allMembersVerified": true,
+    "baseCommit": "a07b4fe05f06f542c081c3077c829105c44ae15d"
+  },
+  "validation": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "unitTests": 143,
+    "unitFiles": 32,
+    "browserTests": 77,
+    "browserWorkers": 1,
+    "runtimeWidths": [
+      360,
+      390,
+      768,
+      844,
+      1024,
+      1280,
+      1440,
+      1920,
+      3840
+    ],
+    "approvedPassagesPerWidth": 81,
+    "runtimeErrors": [],
+    "build": "passed",
+    "privacyAssertionsPassed": 11,
+    "privateKeyComparisonsSkipped": 2,
+    "productionRuntime": {
+      "results": [
+        {
+          "width": 390,
+          "directAndReload": true,
+          "approvedPassages": 81,
+          "role": true
+        },
+        {
+          "width": 1440,
+          "directAndReload": true,
+          "approvedPassages": 81,
+          "role": true
+        }
+      ],
+      "crmHttpShellStatus": 200,
+      "crmApplicationRoute": "Page not found; no case-study content",
+      "errors": []
+    }
+  },
+  "closure": {
+    "state": "validated-awaiting-remote-verification",
+    "phase15Started": false,
+    "deployed": false
+  }
+}

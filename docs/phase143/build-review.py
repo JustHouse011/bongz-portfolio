@@ -1,3 +1,4 @@
+# Historical review authoring utility. Do not rerun against the integrated runtime: preserve the original before-and-after record.
 import hashlib,html,json,re,shutil,subprocess
 from pathlib import Path
 r=Path(__file__).resolve().parents[2];o=r/'docs/phase143';s=r

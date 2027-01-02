@@ -1,3 +1,5 @@
+> Historical editorial audit. The owner has approved the proposal and it is integrated; see [completion.md](completion.md).
+
 # Phase 14.3 editorial audit
 
 Status: complete proposal for editorial review. The existing public eZiTransact narrative has not been replaced. Senior UX/UI Designer is the sole professional role attributed to the owner for this project.

@@ -1,3 +1,5 @@
+> Historical review comparison, preserved after owner approval and integration. Do not rebuild this comparison from the now-integrated source.
+
 # Before-and-after editorial comparison
 
 

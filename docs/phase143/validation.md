@@ -1,3 +1,5 @@
+> Historical review-stage results; current integration validation and closure are recorded in [completion.md](completion.md).
+
 # Phase 14.3 validation report
 
 The actual Phase 14.3 deliverable is a private editorial review package. No application source, public eZiTransact narrative, approved eNL/CRM case study, original master, publication gate or prototype configuration was changed.

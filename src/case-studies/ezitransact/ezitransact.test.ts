@@ -5,9 +5,20 @@ import {firstDevice,journeysFor} from '../../components/case-study/prototype/lin
 import {tilePose,tileStarts,wall,wallView} from './tiles';
 import type {StoryBlock} from '../types';
 import sceneCode from './scenes.tsx?raw';
+import approvedNarrative from '../../../docs/phase143/ezitransact-narrative.md?raw';
 const text=JSON.stringify(study),pictures=new Set(Object.keys(import.meta.glob('./assets/story/*.webp'))),exists=(id:string)=>pictures.has(`./assets/story/${id}.webp`);
 const all=study.sections.flatMap(s=>s.story!.blocks).flatMap((b):StoryBlock[]=>b.k==='decision'?[b,b.visual]:[b]);
 describe('eZiTransact content',()=>{
+ it('renders every paragraph and table cell of the owner-approved Phase 14.3 narrative',()=>{
+  const normalize=(value:string)=>value.replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+  const visible=normalize(all.flatMap(b=>b.k==='p'||b.k==='lead'||b.k==='h'?[b.text]:b.k==='decision'?[b.title,...b.rows.map(r=>r.x)]:b.k==='profile'?b.rows.flat():b.k==='table'?[...b.head,...b.rows.flat()]:b.k==='close'?[study.storyData!.close.statement]:[]).join(' '));
+  for(const line of approvedNarrative.split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'))){
+   if(line.startsWith('|')){for(const cell of line.replace(/^\||\|$/g,'').split('|').map(normalize).filter(s=>s&&!/^:?-+:?$/.test(s)))expect(visible,cell).toContain(cell)}
+   else expect(visible,line).toContain(normalize(line));
+  }
+  expect(study.sections.map(s=>s.chapter.title)).toEqual([...approvedNarrative.matchAll(/^## \d{2} — (.+)$/gm)].map(m=>m[1]));
+  expect(text).not.toMatch(/AI[- ]assist|ChatGPT|Claude|Codex|Copilot|reverse.engineer|reconstruct|pixel.compar|screenshot.extract/i);
+ });
  it('tells the approved story: a short version and fourteen chapters',()=>{expect(study.sections.map(s=>s.chapter.number)).toEqual([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14])});
  it('uses every scene, and has six decisions',()=>{
   expect(new Set(all.flatMap(b=>b.k==='scene'&&b.scene.type==='project'?[b.scene.id]:[]))).toEqual(new Set(Object.keys(scenes)));expect(all.filter(b=>b.k==='decision')).toHaveLength(6);
